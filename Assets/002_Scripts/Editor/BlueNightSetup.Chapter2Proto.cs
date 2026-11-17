@@ -60,6 +60,7 @@ namespace BlueNight.EditorTools
             var exits = new List<ExitMarker>();
             var drain = LoadSprite($"{TexturesRoot}/Tiles/drain.png");
             var glow = LoadSprite($"{TexturesRoot}/Effects/fx_capture_2.png");
+            var sparkle = LoadFrames($"{TexturesRoot}/Effects/fx_sparkle_");
             for (int y = 0; y < map.Height; y++)
             {
                 for (int x = 0; x < map.Width; x++)
@@ -78,6 +79,7 @@ namespace BlueNight.EditorTools
                         marker.GetComponent<SpriteRenderer>().sortingOrder = -85; // 暗がりの上：開いているかが見える
                         var exit = marker.AddComponent<ExitMarker>();
                         exit.Configure(cell, drain, drain, glow);
+                        exit.ConfigureClosedEffect(sparkle, unlit);
                         exits.Add(exit);
                     }
                     if (ch == 'l')
@@ -103,7 +105,7 @@ namespace BlueNight.EditorTools
             var shadow = CreateGrandmaShadow(map.Find('S').Single(), player.transform, null, unlit);
             shadow.name = "Runaway Shadow (Ch2 proto)";
             shadow.Configure(player.transform, null, LoadFrames($"{TexturesRoot}/Characters/Shadows/shadow_grandma_"),
-                new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね") }, "c2p_captured", "c2p_returned");
+                new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね", "happy") }, "c2p_captured", "c2p_returned");
             shadow.ConfigureChapter2(exits: true, wait: true, notice: Chapter2ProtoMap.NoticeDistance, pauseAtCorners: 0.35f);
 
             CreateAudio("ch2_rain_alley", Ambience("rain", 0.6f));
@@ -123,13 +125,18 @@ namespace BlueNight.EditorTools
             new GameObject("Intro").AddComponent<AutoDialogue>().Configure(FlagCh2ProtoIntro,
                 N("試作：第 2 章の追いかけっこ"),
                 N("F：ランタンを置く・拾う／調べる：門灯を点ける・消す"),
-                N("C：路地全体を見渡す／R：最初からやり直す"),
+                N("C：路地全体を見渡す／R：やり直す（長押しで最初から）"),
                 Ne("抜け道をふさいでから、／近づいてね"));
 
             var puzzle = new GameObject("Chase Puzzle").AddComponent<ChasePuzzle>();
             puzzle.Configure(shadow, player, lantern, switches.ToArray(), exits.ToArray(),
                 new[] { Ne("あっ……あそこから、逃げた", "surprised") },
-                new[] { Ne("……一回、やり直す？"), Ne("R で、最初からに／もどせるよ") });
+                new[] { Ne("……一回、やり直す？"), Ne("R で、追いかける前に／もどせるよ") });
+            puzzle.ConfigureFeel(
+                new[] { Ne("あっ……看板の影が、／水たまりに映ってる", "surprised"), Ne("あの道を通って、逃げたんだ") },
+                new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね", "happy") },
+                new[] { Ne("……つかまえた！", "surprised"), Ne("一回で！ すごいよ、ルリ", "happy") },
+                sparkle, unlit);
             new GameObject("Overview").AddComponent<OverviewMode>().Configure(player, font);
 
             var follow = camera.gameObject.AddComponent<CameraFollow2D>();

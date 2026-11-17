@@ -50,6 +50,17 @@ namespace BlueNight.Interaction
             SoundEffects.Play(target.On ? "light_on" : "light_off");
         }
 
+        public bool IsOn => target != null && target.On;
+
+        /// <summary>点いている・消えているを決める（やり直しで、追いかけっこの直前の状態に戻すとき）。音は鳴らさない。</summary>
+        public void Set(bool on)
+        {
+            if (target == null)
+                return;
+            target.On = on;
+            SyncPicture();
+        }
+
         public void ResetToInitial()
         {
             if (target != null)

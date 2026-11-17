@@ -106,6 +106,19 @@ namespace BlueNight.Core
             }
         }
 
+        /// <summary>やり直しボタンを押している間（長押しで、いちばん最初からやり直す）。</summary>
+        public static bool ResetHeld
+        {
+            get
+            {
+                var keyboard = Keyboard.current;
+                if (keyboard != null && keyboard.rKey.isPressed)
+                    return true;
+                var gamepad = Gamepad.current;
+                return gamepad != null && gamepad.selectButton.isPressed;
+            }
+        }
+
         public static bool LanternPressed
         {
             get

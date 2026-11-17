@@ -47,6 +47,8 @@ namespace BlueNight.Shadows
         [SerializeField, Tooltip("ルリが近づくか、光が当たるまで、その場で待つ（作戦を立てる時間）")] bool waitUntilNoticed;
         [SerializeField] float noticeDistance = 4f;
         [SerializeField, Tooltip("向きが変わるマスで止まる秒数（海斗の影：投げる前の間）。0 で止まらない")] float cornerPause;
+        [SerializeField, Tooltip("気づく距離より、この分だけ手前でルリのほうを向く（気づく一歩手前の合図）")] float alertMargin = 2f;
+        [SerializeField, Tooltip("追いつめられた合図を出す、ルリとの距離")] float corneredDistance = 6f;
 
         SpriteRenderer spriteRenderer;
         ShadowWorld world;
@@ -56,6 +58,10 @@ namespace BlueNight.Shadows
         Cell lastStep;
         float pauseTimer;
         Action exitFinished;
+        bool alert;
+        bool cornered;
+        bool corneredFired;
+        float corneredShiver;
         Cell target;
         float animTime;
         Vector3 followVelocity;
@@ -73,6 +79,12 @@ namespace BlueNight.Shadows
         public event Action Escaped;
         /// <summary>開いた抜け道に着いたとき（第 2 章）。影はそこで止まり、ChasePuzzle が EscapeThroughExit を呼ぶ。</summary>
         public event Action<Cell> ReachedExit;
+        /// <summary>待っている影が、気づく一歩手前でルリのほうを向いた（true）／向くのをやめた（false）。</summary>
+        public event Action<bool> AlertChanged;
+        /// <summary>待っていた影が気づいて、追いかけっこが始まったとき。</summary>
+        public event Action Noticed;
+        /// <summary>もう逃げ場が無くなったとき（追いかけっこ 1 回につき 1 度）。</summary>
+        public event Action Cornered;
 
         /// <summary>触れると捕まらずに逃げていく影にする。逃げたら capturedFlag を立てる。</summary>
         public void SetEscapeOnTouch(bool escape) => escapeOnTouch = escape;
@@ -81,6 +93,11 @@ namespace BlueNight.Shadows
         public bool IsSpeaking => state == State.Speaking;
         public bool IsGone => state == State.Gone || state == State.Returning;
         public bool IsWaiting => state == State.Waiting;
+        public bool IsCornered => cornered;
+        public float NoticeDistance => noticeDistance;
+
+        /// <summary>捕まえたときのセリフを替える（少ない回数で捕まえたら、ネムが褒める）。</summary>
+        public void SetCaptureLines(DialogueLine[] lines) => captureLines = lines;
         public Cell StartCell => startCell;
 
         /// <summary>第 2 章の影にする（抜け道を目指す・待つ・角で止まる）。</summary>
@@ -167,6 +184,18 @@ namespace BlueNight.Shadows
             if (moving)
                 moveDirection = delta;
 
+            // 気づく一歩手前：ルリのほうを向く（向きの絵の 1 コマ目）
+            if (state == State.Waiting && alert && player != null && oneShot == null)
+            {
+                moveDirection = player.position - transform.position;
+                var facing = MoveFrames();
+                if (facing != null && facing.Length > 0)
+                {
+                    spriteRenderer.sprite = facing[0];
+                    return;
+                }
+            }
+
             // びくっ・じたばた（1 回だけ）
             if (oneShot != null)
             {
@@ -212,8 +241,16 @@ namespace BlueNight.Shadows
                 return;
             // ルリが近づくか、光が当たったら気づいて、追いかけっこが始まる
             float distance = Vector2.Distance(transform.position, player.position);
+            bool nowAlert = distance <= noticeDistance + alertMargin;
+            if (nowAlert != alert)
+            {
+                alert = nowAlert;
+                AlertChanged?.Invoke(alert);
+            }
             if (distance > noticeDistance && world.Grid.IsDark(current))
                 return;
+            alert = false;
+            Noticed?.Invoke();
             state = State.Fleeing;
             PlayOnce(surprised);
             surpriseTimer = surpriseCooldown;
@@ -241,6 +278,7 @@ namespace BlueNight.Shadows
             }
 
             float distance = Vector2.Distance(transform.position, player.position);
+            UpdateCornered(distance);
             surpriseTimer -= Time.deltaTime;
             if (distance <= surpriseDistance && surpriseTimer <= 0f)
             {
@@ -251,6 +289,30 @@ namespace BlueNight.Shadows
 
             if (distance <= touchDistance)
                 Capture();
+        }
+
+        /// <summary>
+        /// 追いつめられた：抜け道を目指す影が、もうどこへも動けず（次の 1 歩が今のマス）、ルリが近い。
+        /// 合図は 1 回の追いかけっこにつき 1 度。追いつめられている間は、ときどきびくっと震える。
+        /// </summary>
+        void UpdateCornered(float distance)
+        {
+            bool stuck = useExits && pauseTimer <= 0f && target == current && world.Grid.IsDark(current);
+            cornered = stuck && distance <= corneredDistance;
+            if (!cornered)
+                return;
+            if (!corneredFired)
+            {
+                corneredFired = true;
+                corneredShiver = 0f;
+                Cornered?.Invoke();
+            }
+            corneredShiver -= Time.deltaTime;
+            if (corneredShiver <= 0f && oneShot == null)
+            {
+                PlayOnce(surprised);
+                corneredShiver = 0.7f;
+            }
         }
 
         void ArriveAtCell()
@@ -420,6 +482,9 @@ namespace BlueNight.Shadows
             lastStep = default(Cell);
             pauseTimer = 0f;
             surpriseTimer = 0f;
+            alert = false;
+            cornered = false;
+            corneredFired = false;
             oneShot = null;
             exitFinished = null;
             transform.position = world.CellToWorld(cell) + FootOffset;

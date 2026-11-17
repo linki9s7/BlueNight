@@ -49,8 +49,14 @@ namespace BlueNight.Player
             SetMarker(current);
 
             bool lanternTarget = current is LanternHook || current is PlacedLantern;
-            if (GameInput.LanternPressed && !lanternTarget && TryPlaceLantern())
-                return;
+            if (GameInput.LanternPressed && !lanternTarget)
+            {
+                if (TryPlaceLantern())
+                    return;
+                // 置けるはずなのに置けない所（通れないマスなど）：押しても何も起きない、を作らない
+                if (lantern != null && lantern.IsCarried && lantern.CanPlace)
+                    SoundEffects.Play("cancel");
+            }
             if (current == null)
                 return;
 

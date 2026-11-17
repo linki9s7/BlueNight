@@ -180,7 +180,8 @@ namespace BlueNight.EditorTools
                     return CallPrivate(Player().GetComponent<BlueNight.Player.PlayerInteractor>(), "TryPlaceLantern");
                 case "puzzlereset":
                     // 第 2 章：やり直しボタン（R）と同じ
-                    return UnityEngine.Object.FindObjectOfType<BlueNight.Puzzle.ChasePuzzle>().TryReset() ? "reset started" : "reset ignored";
+                    // arg が full なら、R の長押しと同じ（いちばん最初から）
+                    return UnityEngine.Object.FindObjectOfType<BlueNight.Puzzle.ChasePuzzle>().TryReset(r.arg == "full") ? "reset started" : "reset ignored";
                 case "overview":
                     // 第 2 章：見渡すボタン（C）と同じ。x, y で見渡すカメラを動かす（0, 0 なら入る／出るだけ）
                     var overview = UnityEngine.Object.FindObjectOfType<BlueNight.Puzzle.OverviewMode>();
@@ -303,6 +304,22 @@ namespace BlueNight.EditorTools
             var line = CurrentLine();
             if (line != null)
                 lines.Add($"line={line.speaker}「{line.text.Replace(NewLine, "／")}」");
+            // 第 2 章の追いかけっこ（あれば）：やり直した回数、影のようす、ランタン、抜け道の開き具合
+            var puzzle = UnityEngine.Object.FindObjectOfType<BlueNight.Puzzle.ChasePuzzle>();
+            if (puzzle != null)
+            {
+                var shadow = UnityEngine.Object.FindObjectOfType<BlueNight.Shadows.RunawayShadow>();
+                var lantern = player != null ? player.GetComponent<BlueNight.Player.PlayerInteractor>()?.Lantern : null;
+                var exits = UnityEngine.Object.FindObjectsOfType<BlueNight.Puzzle.ExitMarker>();
+                var lamps = UnityEngine.Object.FindObjectsOfType<BlueNight.Interaction.LightSwitch>();
+                lines.Add($"puzzle attempts={puzzle.Attempts} escapes={puzzle.EscapeCount} busy={BlueNight.Puzzle.ChasePuzzle.IsBusy}");
+                if (shadow != null)
+                    lines.Add($"shadow={shadow.transform.position} waiting={shadow.IsWaiting} cornered={shadow.IsCornered} fleeing={shadow.IsFleeing}");
+                if (lantern != null)
+                    lines.Add($"lantern={lantern.State} at {lantern.transform.position}");
+                lines.Add("exits=" + string.Join(" ", exits.OrderBy(e => e.Cell.X).Select(e => $"{e.Cell}:{(e.IsOpen ? "open" : "closed")}")));
+                lines.Add("lamps=" + string.Join(" ", lamps.OrderBy(l => l.transform.position.x).Select(l => $"{l.name}:{(l.IsOn ? "on" : "off")}")));
+            }
             lines.Add("flags=" + string.Join(",", BlueNight.Core.GameFlags.All));
             return string.Join(NewLine, lines);
         }
