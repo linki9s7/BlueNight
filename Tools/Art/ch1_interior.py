@@ -58,31 +58,114 @@ def wall_top_inner():
 
 # ================================================================ 家具・小物
 
-LAMP_SMALL = {  # 棚に並ぶ小さなランプ（5x6 前後）。つやは左上
-    "oil": ["..O..", ".OSO.", "OSssO", "OsssO", ".OOO."],
-    "hurricane": [".OOO.", "OSssO", "OsssO", "OsssO", "OOOOO"],
-    "bulb": [".OO..", "OSsO.", "OssO.", ".OO..", ".OO.."],
-}
+# 棚の品物はすべてランタン（上に取っ手、かさ、ガラス、台）。ルリのランタン（Props/lantern.png）と同じ仲間。
+# 見たもの：カナロコ「本田蘭灯商店」の写真 https://www.kanaloco.jp/news/culture/bunka/article-1097096.html
+# （棚に大きさの違うランタンが並ぶ。色は使いこんだ暗い鉄・くすんだ鉄・真ちゅうに抑える）、
+# ハリケーンランタンの写真（Wikimedia Commons：つる、上のふた、両わきの管、ほや、油つぼ）。
+# 記号：O 輪郭、G/g ガラス（明/暗、灯っていれば暖色）、B/b・M/m・T/t 金属（明/暗）、F/f 油つぼ。
+LANTERN_RURI = [  # ルリのランタンと同じ形（8x12、Props/lantern.png と同じ図）
+    "..OOOO..",
+    ".O....O.",
+    "..OOOO..",
+    ".OBBBBO.",
+    "OOOOOOOO",
+    "OGGggggO",
+    "OGgggggO",
+    "OggggggO",
+    "OggggggO",
+    "OOOOOOOO",
+    ".OBBBBO.",
+    "..OOOO..",
+]
+LANTERN_SMALL = [  # 同じ仲間の小さいランタン（6x11）：輪の取っ手、細いかさ、4 ドットのガラス、台
+    "..OO..",
+    ".O..O.",
+    "..OO..",
+    ".OBBO.",
+    "OOOOOO",
+    "OGgggO",
+    "OGgggO",
+    "OggggO",
+    "OOOOOO",
+    ".OBBO.",
+    "..OO..",
+]
+LANTERN_TALL = [  # 背の高い角型ランタン（7x12）：針金のつる、幅いっぱいのかさ、5 ドットのガラス、台
+    "..OOO..",
+    ".O...O.",
+    "OOOOOOO",
+    "OBBBbbO",
+    "OOOOOOO",
+    "OGGgggO",
+    "OGggggO",
+    "OgggggO",
+    "OgggggO",
+    "OOOOOOO",
+    "OBBbbbO",
+    ".OOOOO.",
+]
+LANTERN_HURRICANE = [  # ハリケーンランタン（7x10）：つる、上のふた、両わきの管、ほや、油つぼ（ほやの針金は入らない）
+    "..OOO..",
+    ".O...O.",
+    "O.OOO.O",
+    "OOMMmOO",
+    "OTOOOtO",
+    "OTGGgtO",
+    "OTGggtO",
+    "OTOOOtO",
+    "OFFffFO",
+    "OOOOOOO",
+]
+LANTERN_RAILROAD = [  # 鉄道ランタン（9x12）：大きなつる、穴のあいた丸いかさとつば、針金の囲いの中の丸いほや
+    "..OOOOO..",          # （ほやがふくらむ所で囲いの棒がほやに触れる）、平たい丸い台
+    ".O.....O.",
+    "O.OMMmO.O",
+    "OOMMMmmOO",
+    "O.OOOOO.O",
+    "O.OGggO.O",
+    "OOGGgggOO",
+    "OOgggggOO",
+    "O.OgggO.O",
+    "OOOOOOOOO",
+    "OMMMmmmmO",
+    ".OOOOOOO.",
+]
+LANTERN_METAL = {"dark": ("night4", "night4"), "worn": ("stone4", "night4"), "brass": ("warm3", "warm3"),
+                 "stone": ("stone6", "stone4"), "red": ("red1", "red0")}
+
+
+def lantern_key(metal, on, font=None):
+    M, m = LANTERN_METAL[metal]
+    F, f = LANTERN_METAL[font or metal]
+    return {"O": OUT, "G": "warm6" if on else "stone6", "g": "warm5" if on else "stone5",
+            "B": M, "b": m, "M": M, "m": m, "T": M, "t": m, "F": F, "f": f}
 
 
 def shelf_lamps():
-    """壁一面の棚（32x40）：3 段の棚板に古いランプ。ほとんど消えていて、2 つだけ残り火。"""
+    """壁一面の棚（32x40）：3 段の棚にランタンを 3 つずつ（小・中・大を混ぜる）。灯っているのは棚全体で 3 つ。
+    品物が何種類も並ぶので 12 色（小物の目安 10 色を超える。ユーザーが 3 回目の案を承認、2026-11-18）。"""
     cv = Canvas(32, 40)
     cv.rect(0, 0, 31, 39, OUT)
-    cv.rect(1, 1, 30, 38, "brown0")            # 棚の奥（暗い）
-    cv.rect(1, 1, 2, 38, "brown1")             # 左右の側板
-    cv.rect(29, 1, 30, 38, "brown1")
-    for y in (12, 25, 37):                     # 棚板：上面 2 行（明るい）＋下に輪郭の線（奥の暗い色との間に帯を作らない）
+    cv.rect(1, 1, 30, 38, "brown1")            # 棚の奥（brown1：暗い針金の取っ手が見えるように）
+    cv.rect(1, 1, 2, 38, "brown2")             # 左右の側板
+    cv.rect(29, 1, 30, 38, "brown2")
+    for y in (12, 25):                         # 棚板：上面 2 行（明るい）＋下に輪郭の線
         cv.rect(1, y - 2, 30, y - 1, "brown2")
         cv.line(1, y, 30, y, OUT)
-    lit = {(1, 2), (2, 0)}
-    kinds = ["oil", "hurricane", "bulb", "oil"]
-    for shelf, base in enumerate((9, 22, 35)):
-        for k in range(4):
-            rows = LAMP_SMALL[kinds[(k + shelf) % 4]]
-            on = (shelf, k) in lit
-            key = {"O": OUT, "S": "warm5" if on else "stone4", "s": "warm4" if on else "stone3"}
-            cv.stamp(rows, key, 4 + k * 6, base - len(rows) + 1)
+    cv.rect(1, 36, 30, 37, "brown2")           # いちばん下の棚板
+    cv.line(1, 38, 30, 38, OUT)
+    # 段ごとに（図, x, 金属, 灯っているか, 油つぼの色）。足元の y は棚板の上面のすぐ上
+    shelves = {
+        11: [(LANTERN_SMALL, 3, "dark", False, None), (LANTERN_HURRICANE, 12, "stone", True, "red"),
+             (LANTERN_HURRICANE, 22, "worn", False, None)],
+        24: [(LANTERN_RAILROAD, 3, "worn", False, None), (LANTERN_RURI, 13, "dark", True, None),
+             (LANTERN_TALL, 22, "brass", False, "dark")],
+        37: [(LANTERN_RURI, 3, "dark", False, None), (LANTERN_HURRICANE, 12, "dark", False, None),
+             (LANTERN_SMALL, 23, "dark", True, None)],
+    }
+    for foot, items in shelves.items():
+        for rows, x, metal, on, font in items:
+            cv.stamp(rows, lantern_key(metal, on, font), x, foot - len(rows) + 1)
     return cv.img
 
 

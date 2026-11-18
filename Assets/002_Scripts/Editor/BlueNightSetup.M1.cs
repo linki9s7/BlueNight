@@ -181,7 +181,7 @@ namespace BlueNight.EditorTools
         static void CreateLanternHook(GameObject parent, Cell cell, Material material)
         {
             var hook = CreateSpriteObject(parent, $"Lantern Hook {cell}", "Props/hook", CellFoot(cell), material);
-            hook.AddComponent<LanternHook>().SetPromptOffset(new Vector2(0f, 1.9f));
+            hook.AddComponent<LanternHook>().SetPromptOffset(new Vector2(0f, 2.3f));   // A1 の柱（34 px）の上に出す
         }
 
         static void CreateVendingMachine(GameObject parent, Cell cell, Material material)

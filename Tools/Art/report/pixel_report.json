@@ -9098,6 +9098,66 @@
   "reviewed": "ルリの家：窓のカーテン・高架道路の灯り、冷蔵庫の戸の境目と取っ手、ふとんの縫い目、椅子の脚は形の線。光の向き：机の目覚まし・冷蔵庫の取っ手（左寄りの小物）は陰影ではない"
  },
  {
+  "file": "Home/Tiles/tatami_h_left.png",
+  "group": "ruri_home",
+  "colors": 3,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 0.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "ルリの家：窓のカーテン・高架道路の灯り、冷蔵庫の戸の境目と取っ手、ふとんの縫い目、椅子の脚は形の線。光の向き：机の目覚まし・冷蔵庫の取っ手（左寄りの小物）は陰影ではない"
+ },
+ {
+  "file": "Home/Tiles/tatami_h_right.png",
+  "group": "ruri_home",
+  "colors": 3,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 0.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "ルリの家：窓のカーテン・高架道路の灯り、冷蔵庫の戸の境目と取っ手、ふとんの縫い目、椅子の脚は形の線。光の向き：机の目覚まし・冷蔵庫の取っ手（左寄りの小物）は陰影ではない"
+ },
+ {
+  "file": "Home/Tiles/tatami_v_bottom.png",
+  "group": "ruri_home",
+  "colors": 3,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 0.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "ルリの家：窓のカーテン・高架道路の灯り、冷蔵庫の戸の境目と取っ手、ふとんの縫い目、椅子の脚は形の線。光の向き：机の目覚まし・冷蔵庫の取っ手（左寄りの小物）は陰影ではない"
+ },
+ {
+  "file": "Home/Tiles/tatami_v_top.png",
+  "group": "ruri_home",
+  "colors": 3,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 0.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "ルリの家：窓のカーテン・高架道路の灯り、冷蔵庫の戸の境目と取っ手、ふとんの縫い目、椅子の脚は形の線。光の向き：机の目覚まし・冷蔵庫の取っ手（左寄りの小物）は陰影ではない"
+ },
+ {
   "file": "Home/chair.png",
   "group": "ruri_home",
   "colors": 3,
@@ -9525,24 +9585,28 @@
  {
   "file": "Interior/shelf_lamps.png",
   "group": "lamp_shop",
-  "colors": 8,
+  "colors": 12,
   "offPalette": [],
   "doubles": 0,
-  "banding": 3,
-  "bandingPixels": 10,
+  "banding": 1,
+  "bandingPixels": 3,
   "bandingColors": [
-   "#3b2626"
+   "#5a3a32"
   ],
-  "floatingAA": 0,
-  "noisePercent": 0.5,
+  "floatingAA": 1,
+  "noisePercent": 0.3,
   "ditherPercent": 0.0,
   "lightWrong": {
    "brown": [
-    0.4,
-    -4.4
+    0.6,
+    -4.2
+   ],
+   "stone": [
+    2.4,
+    -5.1
    ]
   },
-  "reviewed": "家具の細部（帳面の文字・振り子・ランプのほや・腰かけの脚・壁のひび）は形の線・模様"
+  "reviewed": "家具の細部（帳面の文字・振り子・ランプのほや・腰かけの脚・壁のひび）は形の線・模様 ／ 品物が何種類も並ぶ棚なので 12 色（ユーザーが 3 回目の案を承認、2026-11-18）。"
  },
  {
   "file": "Interior/stool.png",
@@ -9737,14 +9801,18 @@
  {
   "file": "Props/hook.png",
   "group": "street_night",
-  "colors": 4,
+  "colors": 9,
   "offPalette": [],
   "doubles": 0,
-  "banding": 0,
-  "bandingPixels": 0,
-  "bandingColors": [],
-  "floatingAA": 0,
-  "noisePercent": 1.1,
+  "banding": 5,
+  "bandingPixels": 53,
+  "bandingColors": [
+   "#3f7466",
+   "#2c5650",
+   "#5a6285"
+  ],
+  "floatingAA": 1,
+  "noisePercent": 0.5,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": ""

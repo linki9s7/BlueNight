@@ -15,16 +15,44 @@ from ch1_assets import OUT, Canvas, frame_box
 # ================================================================ 床と壁（16x16 のタイル）
 
 
-def tatami(variant):
-    """畳：平らな若草色に、細い目（4 ドットおきの横線）。variant 1 は上のふちに畳のへり（2 ドット）。"""
+def tatami(orient, part):
+    """畳 1 枚の半分（16x16。畳 1 枚は 2 マス）。orient "v"：縦置き（part 0＝上、1＝下）、"h"：横置き（part 0＝左、1＝右）。
+    写真で見たこと：へり（濃い緑の布）は長い辺の両側だけ。短い辺どうしはへり無しで突き合わせる（継ぎ目は 1 ドットの線）。
+    い草の目は長い辺に平行で、色の差は小さい（4 ドットおきの線）。輪郭は無く、となりのマスとつながる。
+    並べ方は「回り敷き」（FLOOR_TATAMI）。へりの色 green0 はユーザーが (a) 案を承認（2026-11-18）。"""
     cv = Canvas(16, 16)
     cv.rect(0, 0, 15, 15, "green2")
-    for y in (5, 9, 13):
-        cv.line(0, y, 15, y, "green1")
-    if variant == 1:
-        cv.rect(0, 0, 15, 1, "brown1")
-        cv.line(0, 1, 15, 1, "brown0")
+    for k in (4, 8, 12):                           # い草の目
+        if orient == "v":
+            cv.line(k, 0, k, 15, "green1")
+        else:
+            cv.line(0, k, 15, k, "green1")
+    if orient == "v":
+        if part == 1:
+            cv.line(0, 15, 15, 15, "green1")       # 短い辺の継ぎ目（下の端）
+        cv.line(0, 0, 0, 15, "green0")             # へり（左右の長い辺）
+        cv.line(15, 0, 15, 15, "green0")
+    else:
+        if part == 1:
+            cv.line(15, 0, 15, 15, "green1")       # 短い辺の継ぎ目（右の端）
+        cv.line(0, 0, 15, 0, "green0")             # へり（上下の長い辺）
+        cv.line(0, 15, 15, 15, "green0")
     return cv.img
+
+
+TATAMI_TILES = {"A": ("v", 0), "V": ("v", 1), "<": ("h", 0), ">": ("h", 1)}
+TATAMI_NAMES = {"A": "tatami_v_top", "V": "tatami_v_bottom", "<": "tatami_h_left", ">": "tatami_h_right"}
+# 部屋の畳の並べ方（回り敷き）。行は上からの行 3〜8、列はマップの x 1〜7。
+# A＝縦置きの上、V＝縦置きの下、<＝横置きの左、>＝横置きの右。Unity の BlueNightSetup.Chapter1（RoomFloor）も同じ表。
+FLOOR_TATAMI = [
+    "A<><><>",
+    "VA<><>A",
+    "AVA<>AV",
+    "VAV<>VA",
+    "AV<><>V",
+    "V<><><>",
+]
+TATAMI_X0, TATAMI_ROW0 = 1, 3
 
 
 def floor_vinyl():
@@ -277,11 +305,14 @@ def tansu(folded):
 
 
 def floor_tile(x, row):
-    """床のタイル（マップの x と、上からの行）。部屋（x 1〜7）は畳：2 行で 1 枚、上の行にへり。
+    """床のタイル（マップの x と、上からの行）。部屋（x 1〜7、行 3〜8）は畳：FLOOR_TATAMI の回り敷き。
     台所と玄関の上がり口はクッションフロア、玄関の戸の前（下の 2 行、x 14 以上）は土間。
     Unity の BlueNightSetup.Chapter1（RoomFloor）も同じ決め方。"""
     if x <= 7:
-        return "tatami_1" if row % 2 == 1 else "tatami_0"
+        r, c = row - TATAMI_ROW0, x - TATAMI_X0
+        if not (0 <= r < len(FLOOR_TATAMI) and 0 <= c < len(FLOOR_TATAMI[r])):
+            raise ValueError(f"畳の並べ方の表の外です: x={x}, row={row}")
+        return TATAMI_NAMES[FLOOR_TATAMI[r][c]]
     if x >= 14 and row >= 7:
         return "tataki"
     return "floor_vinyl"
@@ -289,7 +320,8 @@ def floor_tile(x, row):
 
 def build(save):
     tiles = {
-        "tatami_0": tatami(0), "tatami_1": tatami(1), "floor_vinyl": floor_vinyl(), "tataki": tataki(),
+        **{TATAMI_NAMES[ch]: tatami(*TATAMI_TILES[ch]) for ch in "AV<>"},
+        "floor_vinyl": floor_vinyl(), "tataki": tataki(),
         "home_wall_0": wall(0), "home_wall_1": wall(1), "home_wall_base": wall_base(),
     }
     out = {}

@@ -7,7 +7,7 @@ namespace BlueNight.Interaction
     /// <summary>ランタン掛け。ランタンを掛けると、その場所に光が固定される。</summary>
     public class LanternHook : Interactable
     {
-        [SerializeField, Tooltip("ランタンを吊るす位置（足元から）。ランタンは底がピボット")] Vector2 hangOffset = new Vector2(0.38f, 0.65f);
+        [SerializeField, Tooltip("ランタンを吊るす位置（足元から）。ランタンは底がピボット")] Vector2 hangOffset = new Vector2(0.375f, 1.0f);
         [SerializeField, Tooltip("掛けたときに立てるフラグ（掛ける練習など）")] string setsFlagOnHang;
 
         public void SetFlagOnHang(string flag) => setsFlagOnHang = flag;
