@@ -125,13 +125,13 @@ namespace BlueNight.EditorTools
             new GameObject("Intro").AddComponent<AutoDialogue>().Configure(FlagCh2ProtoIntro,
                 N("試作：第 2 章の追いかけっこ"),
                 N("F：ランタンを置く・拾う／調べる：門灯を点ける・消す"),
-                N("C：路地全体を見渡す／R：やり直す（長押しで最初から）"),
+                N("C：路地全体を見渡す／R：最初からやり直す"),
                 Ne("抜け道をふさいでから、／近づいてね"));
 
             var puzzle = new GameObject("Chase Puzzle").AddComponent<ChasePuzzle>();
             puzzle.Configure(shadow, player, lantern, switches.ToArray(), exits.ToArray(),
                 new[] { Ne("あっ……あそこから、逃げた", "surprised") },
-                new[] { Ne("……一回、やり直す？"), Ne("R で、追いかける前に／もどせるよ") });
+                new[] { Ne("……一回、やり直す？"), Ne("R で、最初からに／もどせるよ") });
             puzzle.ConfigureFeel(
                 new[] { Ne("あっ……看板の影が、／水たまりに映ってる", "surprised"), Ne("あの道を通って、逃げたんだ") },
                 new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね", "happy") },

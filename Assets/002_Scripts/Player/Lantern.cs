@@ -29,8 +29,6 @@ namespace BlueNight.Player
 
         public LanternHook Hook { get; private set; }
         public LanternState State { get; private set; } = LanternState.Carried;
-        /// <summary>地面に置いた所（PlaceAt に渡した足元）。</summary>
-        public Vector3 PlacedFoot { get; private set; }
         public bool IsCarried => State == LanternState.Carried;
         public bool CanPlace => allowPlacing || GameFlags.Has(StandFlag);
 
@@ -84,7 +82,6 @@ namespace BlueNight.Player
         {
             Hook = null;
             State = LanternState.Placed;
-            PlacedFoot = foot;
             // 置いたランタンは、自分の足元の Y で前後が決まる（ルリの SortingGroup から出す）
             transform.SetParent(null, true);
             transform.position = foot + (stand != null ? (Vector3)hangOffset : Vector3.zero); // ランタン立てのフックに吊るす

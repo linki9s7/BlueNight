@@ -180,8 +180,7 @@ namespace BlueNight.EditorTools
                     return CallPrivate(Player().GetComponent<BlueNight.Player.PlayerInteractor>(), "TryPlaceLantern");
                 case "puzzlereset":
                     // 第 2 章：やり直しボタン（R）と同じ
-                    // arg が full なら、R の長押しと同じ（いちばん最初から）
-                    return UnityEngine.Object.FindObjectOfType<BlueNight.Puzzle.ChasePuzzle>().TryReset(r.arg == "full") ? "reset started" : "reset ignored";
+                    return UnityEngine.Object.FindObjectOfType<BlueNight.Puzzle.ChasePuzzle>().TryReset() ? "reset started" : "reset ignored";
                 case "overview":
                     // 第 2 章：見渡すボタン（C）と同じ。x, y で見渡すカメラを動かす（0, 0 なら入る／出るだけ）
                     var overview = UnityEngine.Object.FindObjectOfType<BlueNight.Puzzle.OverviewMode>();

@@ -15,11 +15,10 @@ namespace BlueNight.Puzzle
     /// <summary>
     /// 第 2 章の追いかけっこ 1 つぶん。やり直しと「逃げられた」演出、手ごたえ（追いつめた・捕まえた）をまとめる。
     ///
-    /// やり直し（設計書 3.1。桜井氏 #116「リトライは迅速に」）：
-    /// - 逃げられたとき・R を押したとき：**追いかけっこが始まる直前**に戻す。置いた光はそのまま、影は最初のマスへ、
-    ///   ルリは影に気づかれる前にいた所へ（準備を全部やり直させない）。
-    /// - R を長押し、または追いかけっこが始まる前の R：いちばん最初（光も消え、ランタンは手に、ルリは入口）に戻す。
-    /// 逃げられたとき：止まる・ゆっくり・カメラが抜け道へ → 影が消える → 抜け道に印・ネムの一言 → 暗転して戻る。
+    /// やり直し（設計書 3.1。ユーザーの決定）：逃げられたとき・R を押したときは、**全部いちばん最初に戻す**
+    /// （ランタンはルリの手に、門灯は最初の状態に、影は最初のマスに、ルリは最初の場所に）。
+    /// ただし、煩わしくならないように、**一度出したセリフはくり返さない**（逃げられたときの一言・ヒント）。
+    /// 逃げられたとき：止まる・ゆっくり・カメラが抜け道へ → 影が消える → 抜け道に印・（初めてなら）ネムの一言 → 暗転して戻る。
     /// </summary>
     public class ChasePuzzle : MonoBehaviour
     {
@@ -39,11 +38,8 @@ namespace BlueNight.Puzzle
         [SerializeField, Tooltip("一度も逃げられず・やり直さずに捕まえたときのセリフ（褒める）")] DialogueLine[] firstTryCaptureLines = new DialogueLine[0];
         [SerializeField, Tooltip("追いつめた瞬間に影の上に出す小さな光")] Sprite[] corneredEffect = new Sprite[0];
         [SerializeField] Material effectMaterial;
-        [SerializeField, Tooltip("追いかけっこを始めてからこの秒数捕まえられずにいたら、ネムがやり直しをすすめる")] float hintAfterSeconds = 60f;
-        [SerializeField, Tooltip("ネムの一言を出すのは、逃げられた最初の何回か")] int escapeLinesTimes = 2;
-        [SerializeField, Tooltip("R をこの秒数押し続けると、いちばん最初からやり直す")] float fullResetHold = 0.6f;
+        [SerializeField, Tooltip("追いかけっこを始めてからこの秒数捕まえられずにいたら、ネムがやり直しをすすめる（1 度だけ）")] float hintAfterSeconds = 60f;
         [SerializeField, Tooltip("捕まえた瞬間に画面を止める秒数（ヒットストップ）")] float captureStop = 0.1f;
-        [SerializeField, Tooltip("ルリが影からこれだけ離れている所を「気づかれる前の所」として覚える（気づく距離に足す）")] float safeMargin = 0.75f;
 
         public int EscapeCount { get; private set; }
         /// <summary>逃げられた回数＋追いかけっこが始まってからやり直した回数。</summary>
@@ -54,19 +50,12 @@ namespace BlueNight.Puzzle
         bool chasing;
         Vector3 playerStart;
         Facing playerFacing;
-        Vector3 safePosition;
-        Facing safeFacing;
         float chaseSeconds;
-        bool hintShown;
         bool pausedHere;
-        bool resetDown;
-        float resetHeld;
-
-        // 追いかけっこが始まった瞬間の光
-        bool[] chaseSwitches = new bool[0];
-        LanternState chaseLantern = LanternState.Carried;
-        Vector3 chaseLanternFoot;
-        LanternHook chaseLanternHook;
+        // 一度出したセリフはくり返さない
+        bool escapeLineShown;
+        bool reflectionLineShown;
+        bool hintShown;
 
         public void Configure(RunawayShadow chaseShadow, PlayerController ruri, Lantern ruriLantern, LightSwitch[] lights,
             ExitMarker[] exitMarkers, DialogueLine[] onEscape, DialogueLine[] hint)
@@ -124,24 +113,14 @@ namespace BlueNight.Puzzle
             if (!started)
             {
                 started = true;
-                playerStart = safePosition = player.transform.position;
-                playerFacing = safeFacing = player.Facing;
+                playerStart = player.transform.position;
+                playerFacing = player.Facing;
                 UpdateCaptureLines();
             }
             if (!CanAct)
-            {
-                resetDown = false;
                 return;
-            }
 
-            // 影に気づかれる前の所を覚えておく（やり直しでルリを戻す所）
-            if (shadow.IsWaiting && Vector2.Distance(player.transform.position, shadow.transform.position) > shadow.NoticeDistance + safeMargin)
-            {
-                safePosition = player.transform.position;
-                safeFacing = player.Facing;
-            }
-
-            if (UpdateResetButton())
+            if (GameInput.ResetPressed && TryReset())
                 return;
 
             if (chasing)
@@ -153,41 +132,17 @@ namespace BlueNight.Puzzle
             }
         }
 
-        /// <summary>R：離したら「追いかけっこの直前」へ。押し続けたら「いちばん最初」へ。</summary>
-        bool UpdateResetButton()
-        {
-            if (GameInput.ResetPressed)
-            {
-                resetDown = true;
-                resetHeld = 0f;
-            }
-            if (!resetDown)
-                return false;
-            if (GameInput.ResetHeld)
-            {
-                resetHeld += Time.unscaledDeltaTime;
-                if (resetHeld < fullResetHold)
-                    return false;
-                resetDown = false;
-                return TryReset(full: true);
-            }
-            resetDown = false;
-            return TryReset(full: false);
-        }
-
         /// <summary>やり直し・ヒントを受けつけてよいか（捕まえたあと・演出中・会話中・見渡している間は受けつけない）。</summary>
         bool CanAct => !solved && !IsBusy && !DialogueRunner.IsBusy && !GamePause.IsPaused;
 
-        /// <summary>
-        /// やり直す。full でなければ追いかけっこの直前へ（まだ始まっていなければ、戻す所が無いので最初へ）。受けつけたら true。
-        /// </summary>
-        public bool TryReset(bool full = false)
+        /// <summary>やり直しボタン（R）：全部いちばん最初に戻す。受けつけたら true。</summary>
+        public bool TryReset()
         {
             if (!started || !CanAct)
                 return false;
             if (chasing)
                 CountAttempt();
-            StartCoroutine(ManualReset(full || !chasing));
+            StartCoroutine(ManualReset());
             return true;
         }
 
@@ -206,16 +161,7 @@ namespace BlueNight.Puzzle
 
         // ------------------------------------------------------------------ 追いかけっこの始まり・手ごたえ
 
-        void OnChaseStarted()
-        {
-            chasing = true;
-            chaseSwitches = new bool[switches.Length];
-            for (int i = 0; i < switches.Length; i++)
-                chaseSwitches[i] = switches[i] != null && switches[i].IsOn;
-            chaseLantern = lantern != null ? lantern.State : LanternState.Carried;
-            chaseLanternFoot = lantern != null ? lantern.PlacedFoot : Vector3.zero;
-            chaseLanternHook = lantern != null ? lantern.Hook : null;
-        }
+        void OnChaseStarted() => chasing = true;
 
         // 気づく一歩手前：影がルリのほうを向く。小さな気配の音で知らせる
         void OnAlertChanged(bool alert)
@@ -255,12 +201,12 @@ namespace BlueNight.Puzzle
                 StartCoroutine(EscapeScene(cell));
         }
 
-        IEnumerator ManualReset(bool full)
+        IEnumerator ManualReset()
         {
             IsBusy = true;
             player.InputEnabled = false;
             SoundEffects.Play("menu_close");
-            yield return FadeAndRestore(full);
+            yield return FadeAndRestore();
             IsBusy = false;
             player.InputEnabled = true;
         }
@@ -269,7 +215,6 @@ namespace BlueNight.Puzzle
         {
             IsBusy = true;
             player.InputEnabled = false;
-            bool talk = EscapeCount < escapeLinesTimes;
             bool quick = EscapeCount > 0;
             EscapeCount++;
             CountAttempt();
@@ -305,13 +250,18 @@ namespace BlueNight.Puzzle
                 }
             }
 
-            // 3. 逃げた抜け道に印・ネムの一言（水たまりの道から逃げられたなら、その理由を言う）
+            // 3. 逃げた抜け道に印・ネムの一言。同じ一言はくり返さない（やり直すたびに同じセリフを聞かせない）。
+            //    水たまりの道から逃げられたなら、その理由を言う（これも 1 度だけ）
             var marker = FindMarker(cell);
             if (marker != null)
                 marker.ShowEscaped(6f);
-            var lines = byReflection && reflectionEscapeLines.Length > 0 ? reflectionEscapeLines : escapeLines;
-            if (!skipped && talk && lines.Length > 0 && DialogueRunner.Instance != null && !DialogueRunner.IsBusy)
+            bool reflection = byReflection && reflectionEscapeLines.Length > 0;
+            var lines = reflection ? reflectionEscapeLines : escapeLines;
+            bool alreadySaid = reflection ? reflectionLineShown : escapeLineShown;
+            if (!skipped && !alreadySaid && lines.Length > 0 && DialogueRunner.Instance != null && !DialogueRunner.IsBusy)
             {
+                if (reflection) reflectionLineShown = true;
+                else escapeLineShown = true;
                 bool closed = false;
                 DialogueRunner.Instance.Play(lines, () => closed = true);
                 while (!closed)
@@ -319,65 +269,46 @@ namespace BlueNight.Puzzle
                 player.InputEnabled = false; // 会話が閉じると操作が戻るので、演出中は止め直す
             }
 
-            // 4. 暗転して、追いかけっこの直前に戻る
-            yield return FadeAndRestore(full: false);
+            // 4. 暗転して、いちばん最初に戻る
+            yield return FadeAndRestore();
             if (camera != null)
                 camera.LookBack(0.2f);
             IsBusy = false;
             player.InputEnabled = true;
         }
 
-        IEnumerator FadeAndRestore(bool full)
+        IEnumerator FadeAndRestore()
         {
             // 暗転している間は、影も止める（止めないと、止まったルリのとなりへ来て捕まったり、抜け道に着いたりする）
             pausedHere = true;
             GamePause.IsPaused = true;
             var fader = ScreenFader.Get();
             yield return fader.FadeOut(0.35f);
-            Restore(full);
+            Restore();
             yield return new WaitForSecondsRealtime(0.1f);
-            // 戻した光が、待っている影のマスを照らしている：戻ったとたんにまた逃げ出すので、いちばん最初からにする
-            var world = ShadowWorld.Instance;
-            if (!full && world != null && world.Grid != null && !world.Grid.IsDark(shadow.StartCell))
-            {
-                Restore(full: true);
-                yield return new WaitForSecondsRealtime(0.1f);
-            }
             yield return fader.FadeIn(0.35f);
             GamePause.IsPaused = false;
             pausedHere = false;
         }
 
-        void Restore(bool full)
+        /// <summary>全部いちばん最初に戻す：ランタンは手に、門灯は最初の状態に、影は最初のマスに、ルリは最初の場所に。</summary>
+        void Restore()
         {
-            if (full)
-            {
-                if (lantern != null && !lantern.IsCarried)
-                    lantern.TakeBack();
-                foreach (var light in switches)
-                    if (light != null)
-                        light.ResetToInitial();
-            }
-            else
-            {
-                RestoreChaseLights();
-            }
+            if (lantern != null && !lantern.IsCarried)
+                lantern.TakeBack();
+            foreach (var light in switches)
+                if (light != null)
+                    light.ResetToInitial();
             shadow.ResetTo(shadow.StartCell);
             chasing = false;
 
-            Vector3 position = full ? playerStart : safePosition;
-            player.transform.position = position;
+            player.transform.position = playerStart;
             if (player.TryGetComponent<Rigidbody2D>(out var body))
             {
-                body.position = position;
+                body.position = playerStart;
                 body.velocity = Vector2.zero;
             }
-            player.Face(full ? playerFacing : safeFacing);
-            if (full)
-            {
-                safePosition = playerStart;
-                safeFacing = playerFacing;
-            }
+            player.Face(playerFacing);
             foreach (var nemu in FindObjectsOfType<NemuFollower>())
                 nemu.SnapToTarget();          // ネムもルリのそばへ（飛んで戻ってくると、戻ったことが分かりにくい）
             var camera = CameraFollow2D.Instance;
@@ -388,23 +319,6 @@ namespace BlueNight.Puzzle
             }
 
             chaseSeconds = 0f;
-            hintShown = false;
-        }
-
-        /// <summary>光を、追いかけっこが始まった瞬間の状態に戻す（追いかけている間に動かした分を戻す）。</summary>
-        void RestoreChaseLights()
-        {
-            for (int i = 0; i < switches.Length && i < chaseSwitches.Length; i++)
-                if (switches[i] != null)
-                    switches[i].Set(chaseSwitches[i]);
-            if (lantern == null)
-                return;
-            if (!lantern.IsCarried)
-                lantern.TakeBack();
-            if (chaseLantern == LanternState.Placed)
-                lantern.PlaceAt(chaseLanternFoot);
-            else if (chaseLantern == LanternState.Hung && chaseLanternHook != null)
-                lantern.HangOn(chaseLanternHook);
         }
 
         ExitMarker FindMarker(Cell cell)
