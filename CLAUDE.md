@@ -3,7 +3,7 @@
 **PC に引き継いだときは、まず `docs/HANDOFF.md`（引き継ぎ書・最初のプロンプト・次の作業）を読むこと。**
 
 ドット絵・見下ろし型のストーリーアドベンチャー。逃げ出した「影」をランタンの光で追いつめ、
-影が抱えていた「言えなかった言葉」を持ち主に届ける。詳細は **`docs/SPEC.md`**（仕様書・決定事項・進捗）を必ず読むこと。
+影が抱えていた「言えなかった言葉」を持ち主に届ける。仕様・決定事項・進捗は `docs/SPEC.md` にある。長いので、作業に関わる節と 11.1（決定事項）を読んでから始める。
 
 ## ユーザーとのやり取り
 
@@ -19,7 +19,7 @@
 | `Assets/002_Scripts/Tests/EditMode/` | Logic の NUnit テスト（追いかけっこのシミュレーションを含む） |
 | `Assets/002_Scripts/{Core,Player,Interaction,LightShadow,RunawayShadow,Dialogue,Rendering,Audio,World,Story,Title}/` | ランタイム（Assembly-CSharp）。World＝エリアの移動、Story＝演出の台本、Title＝タイトル画面 |
 | `Assets/002_Scripts/Editor/` | メニュー **BlueNight**（M0／M1 シーン・第 1 章の素材を並べたシーンの自動生成）、テクスチャ・フォントの取り込み規則 |
-| `Tools/Art/` | ドット絵生成（Python / Pillow）。`python Tools/Art/build.py` → `Assets/005_Textures/` と `Tools/Art/preview/`。点検は `pixel_check.py`。**描き方のルールは `Tools/Art/STYLE.md`（必ず守る）** |
+| `Tools/Art/` | ドット絵生成（Python / Pillow）。`python Tools/Art/build.py` → `Assets/005_Textures/` と `Tools/Art/preview/`。点検は `pixel_check.py`。描き方のルールは `Tools/Art/STYLE.md`（絵を描く・直す前に読む。ユーザーと決めた手順と、点検で数える項目が書いてある） |
 | `Tools/Music/` | 作曲（MIDI → FluidSynth → 仕上げ）。`python Tools/Music/build_bgm.py`、`ambience.py`、`check_loops.py`。全曲の一覧とルールは `Tools/Music/designs/bgm_plan.md` |
 
 - 名前空間は `BlueNight.*`。クラス名と同じ名前空間は作らない（例：逃げた影は `BlueNight.Shadows.RunawayShadow`）。
