@@ -274,15 +274,34 @@ def crate():
     return cv.img
 
 
+# 丸椅子（案 S1、ユーザーが承認、2026-11-18）。見たもの：昭和の木の丸椅子（ヤフオク j1143146383、径 26・高さ 44.5 cm、
+# 少し上から）。丸い座面を上から見た楕円＋厚み、外へ開いた 3 本脚（手前の 1 本は 2 ドット）、細い貫が 1 本。
+# 記号：S 座面（明）、s 座面の右の影、E 側面（座面の厚み。2 行にして帯を避ける）、L/l 脚（明/暗）。
+# 色（案 (c)、ユーザーが承認、2026-11-19）：上の面 brown3・影 brown2、側面 brown1。brown3 は lamp_shop に足した。
+STOOL = [
+    "....OOOOOO....",
+    "..OOSSSSSSOO..",
+    ".OSSSSSSSSSSO.",
+    "OSSSSSSSSSsssO",
+    "OSSSSSSSSSsssO",
+    ".OSSSSSSSSssO.",
+    ".OEEEEEEEEEEO.",
+    ".OEEEEEEEEEEO.",
+    "..OOOOOOOOOO..",
+    ".OLO.OllO.OlO.",
+    ".OLO.OllO.OlO.",
+    "OLO..OllO..OlO",
+    "OLOOOOllOOOOlO",
+    "OLO..OllO..OlO",
+    "OLO..OllO..OlO",
+    ".O....OO....O.",
+]
+
+
 def stool():
-    """腰かけ（12x12）。"""
-    cv = Canvas(12, 12)
-    cv.rect(0, 0, 11, 5, OUT)
-    cv.rect(1, 1, 10, 3, "brown2")
-    cv.line(1, 4, 10, 4, "brown1")
-    for x in (1, 8):
-        cv.rect(x, 5, x + 2, 11, OUT)
-        cv.rect(x + 1, 5, x + 1, 10, "brown1")
+    """丸椅子（14x16）：木の 3 本脚。座面の上は明るく、右は影、側面（厚み）は 1 段暗く。"""
+    cv = Canvas(14, 16)
+    cv.stamp(STOOL, {"O": OUT, "S": "brown3", "s": "brown2", "E": "brown1", "L": "brown2", "l": "brown1"}, 0, 0)
     return cv.img
 
 
