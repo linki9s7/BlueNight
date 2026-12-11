@@ -89,7 +89,7 @@ namespace BlueNight.EditorTools
                         // 頭の上の看板：影を落とすのは足元のマス。絵は頭の高さに
                         var sign = new GameObject($"Overhead Sign {cell}");
                         Caster(sign, ch, props, foot);
-                        var picture = CreateSpriteObject(sign, "Sign", "Props/a_sign", foot + new Vector3(0f, 1.6f, 0f), lit);
+                        var picture = CreateSpriteObject(sign, "Sign", "Props/sign_overhead_temp", foot + new Vector3(0f, 1.6f, 0f), lit);
                         picture.transform.SetParent(sign.transform, true);
                     }
                 }

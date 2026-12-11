@@ -210,89 +210,7 @@ def build_tiles():
 
 
 # ---------------------------------------------------------------- 小物
-LAMP_GLASS = {  # 街灯のガラスの色（明るさの段階）：(ガラス, つや)
-    "on": (("warm", 5), ("warm", 6)),
-    "dim": (("warm", 3), ("warm", 4)),   # 明滅でふっと暗くなったとき
-    "off": (("night", 4), ("night", 5)), # 消えたとき
-}
-
-
-def build_lamp(state="on"):
-    """街灯 16x48。足元がピボット。state は on / dim / off（明滅のコマ）。"""
-    glass, glass_hi = LAMP_GLASS[state]
-    img = Image.new("RGBA", (16, 48), CLEAR)
-    d = ImageDraw.Draw(img)
-    pole, pole_hi, outline = color("night", 3), color("night", 5), color("night", 1)
-    # 台座（左上につや）
-    d.rectangle([5, 43, 10, 47], fill=pole, outline=outline)
-    d.line([6, 44, 6, 45], fill=pole_hi)
-    # 柱（左の列が明るい）
-    d.rectangle([7, 12, 8, 42], fill=pole)
-    d.line([7, 12, 7, 42], fill=pole_hi)
-    # 灯具（傘＋ガラス）。つやは 1 列の線ではなく、左上の 2x2 のかたまり
-    d.polygon([(3, 6), (12, 6), (10, 3), (5, 3)], fill=pole, outline=outline)
-    d.rectangle([5, 4, 6, 5], fill=pole_hi)
-    d.rectangle([4, 7, 11, 11], fill=color(*glass), outline=outline)
-    d.rectangle([5, 8, 6, 9], fill=color(*glass_hi))
-    d.line([6, 12, 9, 12], fill=outline)
-    return img
-
-
-# 自販機 16x32（3/4 ビュー：上面＋正面）。光は左上から：上面が明るく、右の 2 列が影。
-# 枠を 1 ドットずつ何重にも重ねる（帯になる）のではなく、部品は輪郭線で区切り、すき間は 2 ドット以上あける。
-VENDING = [
-    "OOOOOOOOOOOOOOOO",
-    "OccccccccccccccO",
-    "OccccccccccccccO",
-    "ORRRRRRRRRRRRddO",
-    "ORRRRRRRRRRRRddO",
-    "ORROOOOOOOOOOddO",
-    "ORROggggggggOddO",
-    "ORROggggggggOddO",
-    "ORROYYgPPgmmOddO",
-    "ORROnnnnnnnnOddO",
-    "ORROggggggggOddO",
-    "ORROggggggggOddO",
-    "ORROPPgyygYYOddO",
-    "ORROnnnnnnnnOddO",
-    "ORROnnnnnnnnOddO",
-    "ORROOOOOOOOOOddO",
-    "ORRRRRRRRRRRRddO",
-    "ORRRRRRRRRRRRddO",
-    "ORRSSSSSSRRRRddO",
-    "ORRSSSSSSRRRRddO",
-    "ORRRRRRRRRRRRddO",
-    "ORRRRRRRRRkkRddO",
-    "ORRRRRRRRRkkRddO",
-    "ORRRRRRRRRRRRddO",
-    "ORRRRRRRRRRRRddO",
-    "ORRKKKKKKKKRRddO",
-    "ORRKKKKKKKKRRddO",
-    "ORRKKKKKKKKRRddO",
-    "ORRRRRRRRRRRRddO",
-    "ORRRRRRRRRRRRddO",
-    "ORRRRRRRRRRRRddO",
-    "OOOOOOOOOOOOOOOO",
-]
-VENDING_KEY = {
-    "O": color("night", 1),
-    "c": color("red", 2),
-    "R": color("red", 1),
-    "d": color("red", 0),
-    "g": color("moon", 2),
-    "n": color("moon", 0),
-    "Y": color("warm", 3),
-    "y": color("warm", 5),
-    "P": color("red", 2),
-    "m": color("moon", 0),
-    "S": color("stone", 6),
-    "k": color("night", 0),
-    "K": color("night", 1),
-}
-
-
-def build_vending():
-    return from_map(VENDING, VENDING_KEY)
+# 自動販売機と街灯は ch1_assets.py で作る（描き直した V2・L2・L1。ユーザーが選んだ案、2026-12-11）。
 
 
 def build_puddle():
@@ -312,8 +230,7 @@ def build_puddle():
 
 
 def build_props():
-    props = {"lamp": build_lamp(), "lamp_dim": build_lamp("dim"), "lamp_off": build_lamp("off"),
-             "vending": build_vending(), "puddle_moon": build_puddle()}
+    props = {"puddle_moon": build_puddle()}
     for name in props:
         props[name] = save(props[name], "Props", f"{name}.png", clean=True)
     return props
@@ -574,8 +491,8 @@ def ch1_street_scene(tiles, props, ch1):
         scene.alpha_composite(img, (x - img.width // 2, foot_y - img.height))
 
     put(ch1["power_pole"], 132, ground_y + 40)
-    put(props["lamp"], 250, ground_y + 44)
-    put(props["vending"], 466 - 8, ground_y + 6)
+    put(ch1["lamp"], 250, ground_y + 44)
+    put(ch1["vending"], 466 - 8, ground_y + 6)
     put(ch1["mailbox"], 224, ground_y + 22)
     put(ch1["bus_sign"], 452, ground_y + 44)
     put(ch1["pot_plant"], 300, ground_y + 8)
@@ -632,7 +549,7 @@ def build_ch1_rest_preview(more, interior, sheets, nemu_sprites, people, props):
     put(interior["window_inner"], 120, 44)
     put(interior["shelf_lamps"], 28, 64)
     put(interior["shelf_lamps"], 62, 64)
-    put(interior["grandfather_clock"], 200, 64)
+    put(interior["grandfather_clock"], 200, 36)   # 壁に掛ける（ゲームの足元 y 7.75 = 上から 36）
     put(interior["shelf_lamps"], 176, 64)
     put(interior["rug"], 120, 124)
     put(interior["workbench"], 44, 112)
@@ -644,11 +561,12 @@ def build_ch1_rest_preview(more, interior, sheets, nemu_sprites, people, props):
     put(people["keeper"][0], 188, 92)
     put(sheets[("idle", "up")][0], 128, 132)
     put(nemu_sprites[0], 160, 76)
-    for x in (80, 160):
-        put(interior["hanging_lamp_on" if x == 160 else "hanging_lamp_off"], x, 20)
+    # 吊りランプ：ゲームと同じ位置（消えたのが x 4.5、点いたのが x 9.25。足元 y 8.125 = 上から 30）
+    put(interior["hanging_lamp_off"], 72, 30)
+    put(interior["hanging_lamp_on"], 148, 30)
     lit = Image.alpha_composite(room, Image.new("RGBA", room.size, (30, 45, 110, 70)))
     glow(lit, 164, 84, 40, (255, 190, 110), 0.5)
-    glow(lit, 160, 18, 30, (255, 190, 110), 0.35)
+    glow(lit, 148, 22, 30, (255, 190, 110), 0.35)   # 点いたランプの炎（足元から約 0.53 マス上）
     upscale(lit, 3).save(os.path.join(PREVIEW, "ch1_lamp_shop_inside.png"))
 
 
@@ -722,6 +640,8 @@ def main():
     props = build_props()
     m1 = m1_assets.build(save)
     ch1 = ch1_assets.build(save)
+    props.update({k: ch1[k] for k in ("lamp", "lamp_dim", "lamp_off", "lamp_house", "lamp_house_dim", "lamp_house_off",
+                                      "vending")})   # プレビューも新しい街灯・自販機で
     people = npc.build(save)
     more = ch1_more.build(save)
     interior = ch1_interior.build(save)

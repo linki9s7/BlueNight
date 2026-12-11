@@ -137,7 +137,8 @@ namespace BlueNight.EditorTools
             if (indoor)
                 new GameObject("Area Zone").AddComponent<AreaZone>().Configure(new Rect(origin.x, origin.y, map.Width, map.Height), "step_wood", true);
 
-            BuildAreaProps(go, map, lit, unlit, indoor);
+            // 街灯：商店街は L2（白い玉 2 つ）、家の前と路地は L1（防犯灯）
+            BuildAreaProps(go, map, lit, unlit, indoor, houseLamps: id != Chapter1Maps.Street);
             if (id == Chapter1Maps.Street)
                 PlaceBuildings(go, StreetBuildings, 9f, lit);
             else if (id == Chapter1Maps.Home)
@@ -250,7 +251,7 @@ namespace BlueNight.EditorTools
         }
 
         /// <summary>マスの文字から小物・人・灯りを置く。通れないマスには当たり判定。</summary>
-        static void BuildAreaProps(GameObject area, GridMap map, Material lit, Material unlit, bool indoor)
+        static void BuildAreaProps(GameObject area, GridMap map, Material lit, Material unlit, bool indoor, bool houseLamps = false)
         {
             var props = new GameObject("Props");
             props.transform.SetParent(area.transform, false);
@@ -268,8 +269,8 @@ namespace BlueNight.EditorTools
                     switch (ch)
                     {
                         case 'L':
-                            CreateStreetLamp(props, cell, lit, flicker: false);
-                            MoveLast(props, foot);
+                            CreateStreetLamp(props, cell, lit, flicker: false, house: houseLamps);
+                            MoveLast(props, foot + (houseLamps ? HouseLampShift : Vector3.zero));
                             break;
                         case 'V':
                             CreateVendingMachine(props, cell, lit);
@@ -281,7 +282,7 @@ namespace BlueNight.EditorTools
                             MoveLast(props, foot);
                             break;
                         case 'A':
-                            Caster(CreateSpriteObject(props, "AC Unit (仮)", "Props/beer_crates", foot, lit), ch);
+                            Caster(CreateSpriteObject(props, "AC Unit (仮)", "Props/ac_unit_temp", foot, lit), ch);
                             break;
                         case 'T':
                             Caster(CreateSpriteObject(props, "Trash Bin", "Props/trash_bin", foot, lit), ch);
@@ -307,7 +308,8 @@ namespace BlueNight.EditorTools
                             haru.transform.Find("Foot Shadow").gameObject.SetActive(false); // 影はまだ無い（返すと戻る）
                             CreatePointLight(haru, "Shop Light", new Vector3(0f, 2f, 0f), Hex("#ffb866"), 0.9f, 3.5f);
                             // 店先の小物（棚の前のビールケース・鉢植え）で「店先」に見せる。通れる（見た目だけ）
-                            CreateSpriteObject(props, "Storefront: crates", "Props/beer_crates", foot + new Vector3(-1.6f, 0.85f, 0f), lit);
+                            // ビールケース N3（25x18）は店の明かりの台にかからないよう、店の左寄りへ。25 ドット幅（奇数）なので x を半ドットずらしてドットの格子にそろえる
+                            CreateSpriteObject(props, "Storefront: crates", "Props/beer_crates", foot + new Vector3(-1.96875f, 0.85f, 0f), lit);
                             CreateSpriteObject(props, "Storefront: pot", "Props/pot_plant", foot + new Vector3(2.2f, 0.85f, 0f), lit);
                             break;
                         case 'K':
@@ -384,7 +386,7 @@ namespace BlueNight.EditorTools
             CreateSpriteObject(root, "Shelf 1", "Interior/shelf_lamps", P(3f, 6.05f), lit);
             CreateSpriteObject(root, "Shelf 2", "Interior/shelf_lamps", P(6f, 6.05f), lit);
             CreateSpriteObject(root, "Shelf 3", "Interior/shelf_lamps", P(11f, 6.05f), lit);
-            CreateSpriteObject(root, "Clock (3:12)", "Interior/grandfather_clock", P(12.5f, 6.05f), lit);
+            CreateSpriteObject(root, "Clock (3:12)", "Interior/grandfather_clock", P(12.5f, 7.75f), lit);   // 壁に掛ける（C2）
             CreateSpriteObject(root, "Workbench", "Interior/workbench", P(3f, 4.05f), lit);
             CreateSpriteObject(root, "Stool", "Interior/stool", P(3f, 3.1f), lit);
             CreateSpriteObject(root, "Lamp Table (仮)", "Interior/crate", P(7.5f, 4.05f), lit);
@@ -393,9 +395,10 @@ namespace BlueNight.EditorTools
             rug.GetComponent<SpriteRenderer>().sortingOrder = -60;
             var mat = CreateSpriteObject(root, "Doormat", "Interior/doormat", P(7.5f, 0.6f), lit);
             mat.GetComponent<SpriteRenderer>().sortingOrder = -60;
-            CreateSpriteObject(root, "Hanging Lamp (off)", "Interior/hanging_lamp_off", P(4.5f, 7.3f), lit);
-            var lamp = CreateSpriteObject(root, "Hanging Lamp (on)", "Interior/hanging_lamp_on", P(10.5f, 7.3f), lit);
-            CreatePointLight(lamp, "Light", new Vector3(0f, 0.3f, 0f), Hex("#ffc98a"), 0.9f, 5f);
+            // 吊りランプ（A3w）：高さは 13 ドット上（ユーザーの決定、2026-12-12）。点いたほうは窓と棚 3 のあいだ（棚の後ろに隠れないように）
+            CreateSpriteObject(root, "Hanging Lamp (off)", "Interior/hanging_lamp_off", P(4.5f, 8.125f), lit);
+            var lamp = CreateSpriteObject(root, "Hanging Lamp (on)", "Interior/hanging_lamp_on", P(9.25f, 8.125f), lit);
+            CreatePointLight(lamp, "Light", new Vector3(0f, 0.53f, 0f), Hex("#ffc98a"), 0.9f, 5f);   // 炎の高さ
         }
 
         /// <summary>

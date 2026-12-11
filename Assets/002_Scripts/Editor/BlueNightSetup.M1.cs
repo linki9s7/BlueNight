@@ -151,19 +151,31 @@ namespace BlueNight.EditorTools
 
         // ------------------------------------------------------------------ 小物
 
-        static void CreateStreetLamp(GameObject parent, Cell cell, Material material, bool flicker)
+        /// <summary>
+        /// 防犯灯（L1、Props/lamp_house*）の柱は絵の真ん中より 3 ドット左にあるので、絵ごと右へずらして柱をマスの真ん中に立てる。
+        /// </summary>
+        static readonly Vector3 HouseLampShift = new Vector3(3f / 16f, 0f, 0f);
+
+        /// <summary>
+        /// 街灯。house = false：商店街の白い玉 2 つの街灯（L2、Props/lamp*）。
+        /// house = true：家の前・路地の防犯灯（L1、Props/lamp_house*。灯りは柱の右に出た蛍光灯の所）。
+        /// </summary>
+        static void CreateStreetLamp(GameObject parent, Cell cell, Material material, bool flicker, bool house = false)
         {
-            var lamp = CreateSpriteObject(parent, $"Street Lamp {cell}", "Props/lamp", CellFoot(cell), material);
+            string sprite = house ? "Props/lamp_house" : "Props/lamp";
+            var lamp = CreateSpriteObject(parent, $"Street Lamp {cell}", sprite, CellFoot(cell) + (house ? HouseLampShift : Vector3.zero), material);
             AddFootCollider(lamp, new Vector2(0.5f, 0.3f));
-            var light = CreatePointLight(lamp, "Lamp Light", new Vector3(0f, 2.4f, 0f), Hex("#ffc98a"), 1.1f, M1Map.StreetLampRadius);
+            // L1 の蛍光灯：絵の x 8〜13・上から 6 行目（ずらしたあとの柱から右へ 0.375、足元から 2.59）
+            var head = house ? new Vector3(3f / 16f, 2.59f, 0f) : new Vector3(0f, 2.4f, 0f);
+            var light = CreatePointLight(lamp, "Lamp Light", head, Hex("#ffc98a"), 1.1f, M1Map.StreetLampRadius);
             lamp.AddComponent<GridLightSource>().Configure(M1Map.StreetLampRadius, light);
-            AddMoths(lamp, new Vector3(0f, 2.3f, 0f));
+            AddMoths(lamp, head + new Vector3(0f, -0.1f, 0f));
             if (flicker)
             {
                 // 古い街灯：光がゆらぎ、ガラスの絵も暗く／消えた色に変わる
                 light.gameObject.AddComponent<LightFlicker2D>().ConfigureSprites(lamp.GetComponent<SpriteRenderer>(),
-                    LoadSprite($"{TexturesRoot}/Props/lamp.png"), LoadSprite($"{TexturesRoot}/Props/lamp_dim.png"),
-                    LoadSprite($"{TexturesRoot}/Props/lamp_off.png"));
+                    LoadSprite($"{TexturesRoot}/{sprite}.png"), LoadSprite($"{TexturesRoot}/{sprite}_dim.png"),
+                    LoadSprite($"{TexturesRoot}/{sprite}_off.png"));
             }
         }
 
@@ -189,7 +201,7 @@ namespace BlueNight.EditorTools
             var vending = CreateSpriteObject(parent, "Vending Machine", "Props/vending", CellFoot(cell), material);
             AddFootCollider(vending, new Vector2(0.9f, 0.6f));
             vending.AddComponent<GridShadowCaster>().Configure(M1Map.VendingHeight, Vector2Int.one);
-            CreatePointLight(vending, "Vending Light", new Vector3(0f, 0.8f, 0f), Hex("#cfe8ff"), 0.7f, 2f);
+            CreatePointLight(vending, "Vending Light", new Vector3(0f, 1.6f, 0f), Hex("#cfe8ff"), 0.7f, 2f);   // V2（20x40）の明るい見本の窓の真ん中
         }
 
         // ------------------------------------------------------------------ 登場人物

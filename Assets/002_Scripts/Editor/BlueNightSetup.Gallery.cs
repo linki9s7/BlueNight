@@ -159,13 +159,18 @@ namespace BlueNight.EditorTools
             var root = new GameObject("Props");
             float x = 0f;
 
-            // 街灯 3 本（1 本は明滅して、ガラスの絵も変わる）。蛾が集まる
-            for (int i = 0; i < 3; i++)
+            // 街灯：商店街の L2 を 3 本（1 本は明滅して、ガラスの絵も変わる）と、家の前・路地の防犯灯 L1 を 1 本。蛾が集まる
+            for (int i = 0; i < 4; i++)
             {
-                var lamp = CreateSpriteObject(root, $"Street Lamp {i + 1}", "Props/lamp", new Vector3(x += 3f, 2f, 0f), lit);
+                bool house = i == 3;
+                string sprite = house ? "Props/lamp_house" : "Props/lamp";
+                // L1 は柱が絵の真ん中より 3 ドット左なので、絵を右へずらす（第 1 章の HouseLampShift と同じ）
+                var lamp = CreateSpriteObject(root, house ? "Street Lamp (house)" : $"Street Lamp {i + 1}", sprite,
+                    new Vector3(x += 3f, 2f, 0f) + (house ? HouseLampShift : Vector3.zero), lit);
                 AddFootCollider(lamp, new Vector2(0.5f, 0.3f));
-                var light = CreatePointLight(lamp, "Lamp Light", new Vector3(0f, 2.4f, 0f), Hex("#ffc98a"), 1.1f, 4.5f);
-                AddMoths(lamp, new Vector3(0f, 2.3f, 0f));
+                var head = house ? new Vector3(3f / 16f, 2.59f, 0f) : new Vector3(0f, 2.4f, 0f);
+                var light = CreatePointLight(lamp, "Lamp Light", head, Hex("#ffc98a"), 1.1f, 4.5f);
+                AddMoths(lamp, head + new Vector3(0f, -0.1f, 0f));
                 if (i == 1)
                 {
                     light.gameObject.AddComponent<LightFlicker2D>().ConfigureSprites(lamp.GetComponent<SpriteRenderer>(),
@@ -178,6 +183,7 @@ namespace BlueNight.EditorTools
             {
                 "vending", "hook", "mailbox", "bench", "power_pole", "curve_mirror", "trash_bin", "pot_plant",
                 "beer_crates", "a_sign", "bicycle", "extinguisher_box", "bus_sign", "lantern",
+                "ac_unit_temp", "sign_overhead_temp",   // 仮の絵：路地その 2 の室外機、第 2 章の試作の頭の上の看板
             };
             x += 1f;
             foreach (var name in props)
@@ -189,9 +195,10 @@ namespace BlueNight.EditorTools
                 x += width / 2f + 1f;
                 var go = CreateSpriteObject(root, name, $"Props/{name}", new Vector3(x, 2f, 0f), name == "lantern" ? unlit : lit);
                 AddFootCollider(go, new Vector2(Mathf.Max(0.4f, width * 0.8f), 0.3f));
+                if (name == "vending")
+                    CreatePointLight(go, "Vending Light", new Vector3(0f, 1.6f, 0f), Hex("#cfe8ff"), 0.8f, 3f);   // V2 の明るい見本の窓の真ん中
                 x += width / 2f;
             }
-            CreatePointLight(root, "Vending Light", new Vector3(7.5f, 3f, 0f), Hex("#cfe8ff"), 0.8f, 3f);
 
             // 月が映る水たまりと、波紋（くり返し）
             var puddle = CreateSpriteObject(root, "Puddle (Moon)", "Props/puddle_moon", new Vector3(20f, -12f, 0f), lit);
@@ -276,7 +283,7 @@ namespace BlueNight.EditorTools
             CreateSpriteObject(root, "Shelf 1", i + "shelf_lamps", P(45.8f, -41f), lit);
             CreateSpriteObject(root, "Shelf 2", i + "shelf_lamps", P(47.9f, -41f), lit);
             CreateSpriteObject(root, "Shelf 3", i + "shelf_lamps", P(55f, -41f), lit);
-            CreateSpriteObject(root, "Clock", i + "grandfather_clock", P(57.5f, -41f), lit);
+            CreateSpriteObject(root, "Clock", i + "grandfather_clock", P(57.5f, -39.3f), lit);   // 壁に掛ける（C2。第 1 章と同じく棚の足元より 1.7 上）
             var rug = CreateSpriteObject(root, "Rug", i + "rug", P(51.5f, -45.8f), lit);
             rug.GetComponent<SpriteRenderer>().sortingOrder = -60;
             AddFootCollider(CreateSpriteObject(root, "Workbench", i + "workbench", P(46.5f, -43f), lit), new Vector2(2f, 0.4f));
@@ -286,9 +293,10 @@ namespace BlueNight.EditorTools
             CreateSpriteObject(root, "Crate 2", i + "crate", P(58f, -43.5f), lit);
             var mat = CreateSpriteObject(root, "Doormat", i + "doormat", P(51.5f, -48f), lit);
             mat.GetComponent<SpriteRenderer>().sortingOrder = -60;
-            CreateSpriteObject(root, "Hanging Lamp (off)", i + "hanging_lamp_off", P(48.5f, -38.8f), lit);
-            var lamp = CreateSpriteObject(root, "Hanging Lamp (on)", i + "hanging_lamp_on", P(53.5f, -38.8f), lit);
-            CreatePointLight(lamp, "Light", new Vector3(0f, 0.3f, 0f), Hex("#ffc98a"), 0.9f, 4f);
+            // 吊りランプ A3w：第 1 章と同じく 13 ドット上（0.825）。灯りは炎の高さ
+            CreateSpriteObject(root, "Hanging Lamp (off)", i + "hanging_lamp_off", P(48.5f, -37.975f), lit);
+            var lamp = CreateSpriteObject(root, "Hanging Lamp (on)", i + "hanging_lamp_on", P(53.5f, -37.975f), lit);
+            CreatePointLight(lamp, "Light", new Vector3(0f, 0.53f, 0f), Hex("#ffc98a"), 0.9f, 4f);
             var counterLight = new GameObject("Old Lantern Light");
             counterLight.transform.SetParent(root.transform, false);
             CreatePointLight(counterLight, "Light", new Vector3(55.2f, -42.6f, 0f), Hex("#ffb866"), 0.8f, 3.5f);
