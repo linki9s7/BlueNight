@@ -178,7 +178,7 @@ namespace BlueNight.EditorTools
             Tile homeWall0 = LoadTileFrom("Home/Tiles/home_wall_0", "home_wall_0");
             Tile homeWall1 = LoadTileFrom("Home/Tiles/home_wall_1", "home_wall_1");
             Tile homeWallBase = LoadTileFrom("Home/Tiles/home_wall_base", "home_wall_base");
-            var homeFloors = new[] { "tatami_0", "tatami_1", "floor_vinyl", "tataki" }
+            var homeFloors = new[] { "tatami_v_top", "tatami_v_bottom", "tatami_h_left", "tatami_h_right", "floor_vinyl", "tataki" }
                 .ToDictionary(n => n, n => LoadTileFrom($"Home/Tiles/{n}", n));
             foreach (var t in new[] { wallTop, block, innerTop, plaster0, plaster1, wainscot, homeWall0, homeWall1, homeWallBase })
             {
@@ -398,11 +398,37 @@ namespace BlueNight.EditorTools
             CreatePointLight(lamp, "Light", new Vector3(0f, 0.3f, 0f), Hex("#ffc98a"), 0.9f, 5f);
         }
 
+        /// <summary>
+        /// ルリの家の部屋の畳の並べ方（回り敷き。Tools/Art/room.py の FLOOR_TATAMI と同じ表）。
+        /// 行は上からの行 3〜8、列はマップの x 1〜7。A＝縦置きの上、V＝縦置きの下、&lt;＝横置きの左、&gt;＝横置きの右。
+        /// </summary>
+        static readonly string[] RoomTatami =
+        {
+            "A<><><>",
+            "VA<><>A",
+            "AVA<>AV",
+            "VAV<>VA",
+            "AV<><>V",
+            "V<><><>",
+        };
+
         /// <summary>ルリの家の床（Tools/Art/room.py の floor_tile と同じ決め方）。row は上からの行。</summary>
         static string RoomFloor(int x, int row)
         {
             if (x <= 7)
-                return row % 2 == 1 ? "tatami_1" : "tatami_0";   // 部屋は畳（2 行で 1 枚、上の行にへり）
+            {
+                int r = row - 3, c = x - 1;                       // 部屋は畳（x 1〜7、行 3〜8）
+                if (r < 0 || r >= RoomTatami.Length || c < 0 || c >= RoomTatami[r].Length)
+                    throw new System.InvalidOperationException($"ルリの家：畳の並べ方の表の外です（x={x}, row={row}）");
+                switch (RoomTatami[r][c])
+                {
+                    case 'A': return "tatami_v_top";
+                    case 'V': return "tatami_v_bottom";
+                    case '<': return "tatami_h_left";
+                    case '>': return "tatami_h_right";
+                    default: throw new System.InvalidOperationException($"ルリの家：畳の表の記号が不明です（{RoomTatami[r][c]}）");
+                }
+            }
             if (x >= 14 && row >= 7)
                 return "tataki";                                  // 玄関の戸の前は土間
             return "floor_vinyl";                                 // 台所と上がり口
@@ -424,7 +450,8 @@ namespace BlueNight.EditorTools
             CreateSpriteObject(root, "Desk", "Home/desk", P(2f, 6.05f), lit);
             CreateSpriteObject(root, "Tansu with the Dress", "Home/tansu_dress", P(7.5f, 6.05f), lit);      // 序章：ここで着がえる
             CreateSpriteObject(root, "Tansu with the Pajamas", "Home/tansu_pajama", P(7.5f, 6.05f), lit);  // 着がえたあと
-            var futon = CreateSpriteObject(root, "Futon", "Home/futon", P(2.5f, 2.5f), lit);
+            // 縦に敷いた布団。足元を下げて、枕が序章のルリの最初の位置（3.5, 2.1）の横に来るようにする（ユーザーの決定、2026-12-11）
+            var futon = CreateSpriteObject(root, "Futon", "Home/futon", P(2.5f, 1.6f), lit);
             futon.GetComponent<SpriteRenderer>().sortingOrder = -60;
             CreateSpriteObject(root, "Sink", "Home/sink", P(10f, 6.05f), lit);
             CreateSpriteObject(root, "Fridge (note from Mom)", "Home/fridge", P(12.5f, 6.05f), lit);

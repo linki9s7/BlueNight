@@ -468,7 +468,7 @@ def build_m1_preview(tiles, props, m1, sheets, nemu):
     chars = Image.new("RGBA", (120, 40), hex_to_rgba(RAMPS["night"][2]))
     for i, frame in enumerate(m1["grandma"] + m1["shadow"][:2]):
         chars.alpha_composite(frame, (4 + i * 20, 6))
-    chars.alpha_composite(m1["hook"], (86, 10))
+    chars.alpha_composite(m1["hook"], (86, 4))      # 34 px の高さ（A1 の柱）が 40 px の中に収まるように
     chars.alpha_composite(m1["lantern"], (104, 14))
     chars.alpha_composite(m1["prompt"], (104, 4))
     upscale(chars, 8).save(os.path.join(PREVIEW, "m1_characters.png"))

@@ -1,9 +1,9 @@
 # BlueNight — Claude 向けメモ
 
-**PC に引き継いだときは、まず `docs/HANDOFF.md`（引き継ぎ書・最初のプロンプト・次の作業）を読むこと。**
+`docs/HANDOFF.md` は、2026-10-27 にクラウドから PC へ移したときの引き継ぎ書（ストーリー担当のセッションの持ち物）。道具の入れ方、絵の記法、曲で重視することは今も参考になる。状況・次の作業・ブランチ名は古い（今のブランチは `claude/m2-chapter1`）ので、今の状態は下の「現在の状況」と、`docs/SPEC.md` の変更履歴・`git log` で確かめる。
 
 ドット絵・見下ろし型のストーリーアドベンチャー。逃げ出した「影」をランタンの光で追いつめ、
-影が抱えていた「言えなかった言葉」を持ち主に届ける。詳細は **`docs/SPEC.md`**（仕様書・決定事項・進捗）を必ず読むこと。
+影が抱えていた「言えなかった言葉」を持ち主に届ける。仕様・決定事項・進捗は `docs/SPEC.md` にある。長いので、作業に関わる節と 11.1（決定事項）を読んでから始める。
 
 ## ユーザーとのやり取り
 
@@ -19,7 +19,7 @@
 | `Assets/002_Scripts/Tests/EditMode/` | Logic の NUnit テスト（追いかけっこのシミュレーションを含む） |
 | `Assets/002_Scripts/{Core,Player,Interaction,LightShadow,RunawayShadow,Dialogue,Rendering,Audio,World,Story,Title}/` | ランタイム（Assembly-CSharp）。World＝エリアの移動、Story＝演出の台本、Title＝タイトル画面 |
 | `Assets/002_Scripts/Editor/` | メニュー **BlueNight**（M0／M1 シーン・第 1 章の素材を並べたシーンの自動生成）、テクスチャ・フォントの取り込み規則 |
-| `Tools/Art/` | ドット絵生成（Python / Pillow）。`python Tools/Art/build.py` → `Assets/005_Textures/` と `Tools/Art/preview/`。点検は `pixel_check.py`。**描き方のルールは `Tools/Art/STYLE.md`（必ず守る）** |
+| `Tools/Art/` | ドット絵生成（Python / Pillow）。`python Tools/Art/build.py` → `Assets/005_Textures/` と `Tools/Art/preview/`。点検は `pixel_check.py`。描き方のルールは `Tools/Art/STYLE.md`（絵を描く・直す前に読む。ユーザーと決めた手順と、点検で数える項目が書いてある） |
 | `Tools/Music/` | 作曲（MIDI → FluidSynth → 仕上げ）。`python Tools/Music/build_bgm.py`、`ambience.py`、`check_loops.py`。全曲の一覧とルールは `Tools/Music/designs/bgm_plan.md` |
 
 - 名前空間は `BlueNight.*`。クラス名と同じ名前空間は作らない（例：逃げた影は `BlueNight.Shadows.RunawayShadow`）。
@@ -47,7 +47,7 @@ Unity エディタでプロジェクトを開いたままだとバッチモー�
 
 ```
 python Tools/Bridge/unity_bridge.py refresh            # 変更の取り込み（スクリプトはコンパイル）
-python Tools/Bridge/unity_bridge.py build gallery      # gallery / m1 / title
+python Tools/Bridge/unity_bridge.py build gallery      # gallery / m1 / title / ch1 / ch2proto
 python Tools/Bridge/unity_bridge.py play               # stop で停止
 python Tools/Bridge/unity_bridge.py move 6 -6          # 再生中のルリを移動。face down/up/left/right で向き
 python Tools/Bridge/unity_bridge.py capture Logs/shots/a.png --scale 2
@@ -68,17 +68,18 @@ python Tools/Bridge/unity_bridge.py state              # 通しの確認：エ�
 Unity が無い環境（クラウドなど）では `sh Tools/CodeCheck/check.sh` で、Unity の参照 DLL（NuGet の Unity3D.SDK 2021.1）と
 URP・Input System・UI の代用品（`Tools/CodeCheck/Stubs.cs`）を使って、型まで含めたコンパイルを確かめられる（Logic のテストは別に `dotnet test`）。
 
-## 現在の状況と次の作業
+## 現在の状況（2026-12-11 時点。最新は `docs/SPEC.md` の変更履歴と `git log`）
 
 - M0（2D 環境）：完了。M1（光と影のプロトタイプ）：**ユーザーが遊んで確認済み（「めっちゃ面白かった」）**。
 - BGM 8 曲＋スティンガー＋環境音 4 種＋効果音（`Assets/006_Audio/SE/`、`se_manifest.json`、一覧は `Tools/Music/designs/se_plan.md`）は制作済み。
   Unity 側の再生も実装済み（`Assets/002_Scripts/Audio/`：`MusicDirector`・`ChaseMusic`・`AmbiencePlayer`・`SoundEffects`・`AreaZone`・`PlayerAreaSounds`、仕様書 8.8）。M1 と素材を並べたシーンに入っている。AudioMixer は使わない。
-- ドット絵（第 1 章分）：商店街の建物・小物・タイル（`ch1_assets.py`）、人物と影（`npc.py`）、顔グラフィック 48×48（`portrait.py`）、UI・タイトル（`ui_title.py`）を制作済み。建物は横に並べるとき輪郭を 1 ドット重ねる。シーンへの配置（M2）はまだ。全体の一覧と残りは `Tools/Art/art_plan.md`。第 1 章の素材は Unity のメニュー「BlueNight > 4. 第 1 章の素材を並べたシーンを作成」（`BlueNightSetup.Gallery.cs` → `Assets/001_Scenes/Ch1_ArtGallery.unity`）で並べて確認できる。
-- M2（第 1 章の本番版）進行中：計画 `docs/M2_PLAN.md`（ユーザー確認済み）、物語の設計図と台本 `docs/STORY.md`・人物のプロフィール `docs/CHARACTERS.md`（v2.0、ユーザーの感想待ち。セリフを書くときは CHARACTERS.md の話し方と STORY.md 19 節の約束を守る。文字数は `python Tools/Story/count_lines.py` で確認）。
-  土台（エリアの移動・演出の台本・タイトル画面・オートセーブ・音量設定）はできた。次はマップ（ASCII）→ 会話 → ことば帳・メニュー。
-- メニュー：1 プロジェクト設定、2 M0、3 M1、4 第 1 章の素材、5 音のデータ、6 タイトル画面、7 第 1 章のシーン（`Chapter1Maps` から 5 エリアを並べる）。
-- M2 のマップ（v0.17）：`Logic/Chapter1Maps.cs`（5 エリア・出入口のつながり）とテスト `Chapter1MapTests`。ロジックのテストは Unity を開いたままでも `dotnet test Tools/LogicTests` で走る。
-  次は会話・演出（STORY.md 8 節＝序章・9 節＝第 1 章）→ ことば帳・メニュー → タイトルの「はじめから」を第 1 章へ。`Chapter1.unity` の「ランタンを初めから持つ」「路地の仮の影」は演出を入れるときに外す。
+- ドット絵（第 1 章分）：商店街の建物・小物・タイル（`ch1_assets.py`）、人物と影（`npc.py`）、顔グラフィック 48×48（`portrait.py`）、UI・タイトル（`ui_title.py`）、ランタン屋の中（`ch1_interior.py`）、ルリの家（`room.py`）を制作済み。建物は横に並べるとき輪郭を 1 ドット重ねる。第 1 章のシーンに配置済み。全体の一覧と残りは `Tools/Art/art_plan.md`。第 1 章の素材は Unity のメニュー「BlueNight > 4. 第 1 章の素材を並べたシーンを作成」（`BlueNightSetup.Gallery.cs` → `Assets/001_Scenes/Ch1_ArtGallery.unity`）で並べて確認できる。
+- M2（第 1 章の本番版）：序章と第 1 章は、会話・演出まで入り、タイトルの「はじめから」から最後まで通して遊べる。計画は `docs/M2_PLAN.md`。
+  物語の設計図と台本 `docs/STORY.md`・人物のプロフィール `docs/CHARACTERS.md` は、ストーリー担当のセッションの持ち物（小さな共有の修正以外は触らない）。セリフを書くときは CHARACTERS.md の話し方と STORY.md 19 節の約束に合わせ、文字数は `python Tools/Story/count_lines.py` で確かめる。
+- メニュー：1 プロジェクト設定、2 M0、3 M1、4 第 1 章の素材、5 音のデータ、6 タイトル画面、7 第 1 章のシーン（`Chapter1Maps` から 5 エリアとルリの家を並べる）、8 第 2 章の追いかけっこの試作。
+- マップ：`Logic/Chapter1Maps.cs`（第 1 章の 5 エリアとルリの家・出入口のつながり）とテスト `Chapter1MapTests`、`Logic/Chapter2ProtoMap.cs`（第 2 章の試作）。ロジックのテストは Unity を開いたままでも `dotnet test Tools/LogicTests` で走る。
+- 第 2 章：設計書 `docs/superpowers/specs/2026-11-10-chapter2-design.md`（ユーザー承認済み）と、計画 1（追いかけっこの試作。`Ch2_Proto.unity`）まで済み。雨と傘・人物の絵・マップと物語の計画は、まだ書いていない。
+- 人物以外の素材は、実物の写真と見比べて描き直している途中（手順は `Tools/Art/STYLE.md` 1。済んだものは `docs/SPEC.md` 11.1）。
 - ポストエフェクトは 480×270 のまま処理する（ミクセルを作らないため。2 段カメラ構成は採らない、仕様書 7.6）。
 - **人物のリデザイン（v0.16）**：ルリは輪郭線なし＋左上の縁に月明かり（`Tools/Art/chara.py`・`ruri.py`）。ぱっつんロング、**猫の耳のような寝ぐせはチャームポイント（消さない）**、大きな青い目と眉、淡い青のルームワンピース。案の比較は `Tools/Art/concept_chars.py`。ネム（`nemu.py`、口は描かない）と町の人（`townsfolk.py`）も同じ描き方で仕上げ済み。これから描く人物も同じ描き方で。
 - ドット絵：光はどの向きでも左上から。左向きは専用の絵（`ruri_*_left_*`）で、`flipX` は使わない。新しい絵を足したら `pixel_check.py` でダブり・バンディングを確認し、直さないものは理由を `REVIEWED` に書く。

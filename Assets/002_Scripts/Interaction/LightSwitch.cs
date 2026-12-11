@@ -50,6 +50,8 @@ namespace BlueNight.Interaction
             SoundEffects.Play(target.On ? "light_on" : "light_off");
         }
 
+        public bool IsOn => target != null && target.On;
+
         public void ResetToInitial()
         {
             if (target != null)

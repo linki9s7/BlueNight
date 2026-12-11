@@ -60,6 +60,7 @@ namespace BlueNight.EditorTools
             var exits = new List<ExitMarker>();
             var drain = LoadSprite($"{TexturesRoot}/Tiles/drain.png");
             var glow = LoadSprite($"{TexturesRoot}/Effects/fx_capture_2.png");
+            var sparkle = LoadFrames($"{TexturesRoot}/Effects/fx_sparkle_");
             for (int y = 0; y < map.Height; y++)
             {
                 for (int x = 0; x < map.Width; x++)
@@ -78,6 +79,7 @@ namespace BlueNight.EditorTools
                         marker.GetComponent<SpriteRenderer>().sortingOrder = -85; // 暗がりの上：開いているかが見える
                         var exit = marker.AddComponent<ExitMarker>();
                         exit.Configure(cell, drain, drain, glow);
+                        exit.ConfigureClosedEffect(sparkle, unlit);
                         exits.Add(exit);
                     }
                     if (ch == 'l')
@@ -103,7 +105,7 @@ namespace BlueNight.EditorTools
             var shadow = CreateGrandmaShadow(map.Find('S').Single(), player.transform, null, unlit);
             shadow.name = "Runaway Shadow (Ch2 proto)";
             shadow.Configure(player.transform, null, LoadFrames($"{TexturesRoot}/Characters/Shadows/shadow_grandma_"),
-                new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね") }, "c2p_captured", "c2p_returned");
+                new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね", "happy") }, "c2p_captured", "c2p_returned");
             shadow.ConfigureChapter2(exits: true, wait: true, notice: Chapter2ProtoMap.NoticeDistance, pauseAtCorners: 0.35f);
 
             CreateAudio("ch2_rain_alley", Ambience("rain", 0.6f));
@@ -130,6 +132,11 @@ namespace BlueNight.EditorTools
             puzzle.Configure(shadow, player, lantern, switches.ToArray(), exits.ToArray(),
                 new[] { Ne("あっ……あそこから、逃げた", "surprised") },
                 new[] { Ne("……一回、やり直す？"), Ne("R で、最初からに／もどせるよ") });
+            puzzle.ConfigureFeel(
+                new[] { Ne("あっ……看板の影が、／水たまりに映ってる", "surprised"), Ne("あの道を通って、逃げたんだ") },
+                new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね", "happy") },
+                new[] { Ne("……つかまえた！", "surprised"), Ne("一回で！ すごいよ、ルリ", "happy") },
+                sparkle, unlit);
             new GameObject("Overview").AddComponent<OverviewMode>().Configure(player, font);
 
             var follow = camera.gameObject.AddComponent<CameraFollow2D>();
@@ -143,9 +150,9 @@ namespace BlueNight.EditorTools
         /// <summary>点け消しできる門灯（l）。最初は消えている。調べると点く。</summary>
         static LightSwitch CreateGateLamp(GameObject parent, Cell cell, Material material)
         {
-            // 門柱の上の四角い門灯（Tools/Art/ch2_proto.py）。灯りは白っぽく、ランタンの橙と見分ける
+            // タイル張りの門柱の上の小さな門柱灯（Tools/Art/ch2_proto.py、28 px）。ガラスは足元から 24〜26 px。灯りは暖色（街灯と同じ色）
             var lamp = CreateSpriteObject(parent, $"Gate Lamp {cell}", "Props/gate_lamp_off", CellFoot(cell), material);
-            var light = CreatePointLight(lamp, "Gate Light", new Vector3(0f, 1.3f, 0f), Hex("#d8ecff"), 1.0f, Chapter2ProtoMap.SmallLampRadius);
+            var light = CreatePointLight(lamp, "Gate Light", new Vector3(0f, 1.55f, 0f), Hex("#ffc98a"), 1.0f, Chapter2ProtoMap.SmallLampRadius);
             var source = lamp.AddComponent<GridLightSource>();
             source.Configure(Chapter2ProtoMap.SmallLampRadius, light);
             source.SetHeight(Chapter2ProtoMap.SmallLampHeight);
@@ -155,7 +162,7 @@ namespace BlueNight.EditorTools
             sw.ConfigureSprites(lamp.GetComponent<SpriteRenderer>(),
                 LoadSprite($"{TexturesRoot}/Props/gate_lamp_on.png"), LoadSprite($"{TexturesRoot}/Props/gate_lamp_off.png"));
             sw.SetRange(1.6f);
-            sw.SetPromptOffset(new Vector2(0f, 2.0f));
+            sw.SetPromptOffset(new Vector2(0f, 2.1f));
             return sw;
         }
     }

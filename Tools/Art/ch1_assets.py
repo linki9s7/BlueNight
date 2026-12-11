@@ -586,22 +586,37 @@ A_SIGN = [  # 立て看板（黒板）
 ]
 A_SIGN_KEY = {"O": "night1", "b": "green0", "w": "stone6", "f": "brown1"}
 
-BICYCLE = [  # 止めてある自転車（横から）
-    "........................",
-    "................OOO.....",
-    "....OOO.........OhO.....",
-    "...OsssO.......OOO......",
-    "....OOrOOOOOOOOOrO......",
-    ".....OrrrrrrrrrrO.......",
-    "....OOOrOOOOOOOrOOO.....",
-    "...OwwwOrO...OrOwwwO....",
-    "..OwOOOwOrO.OrOwOOOwO...",
-    "..OwO.OwOOrrrOOwO.OwO...",
-    "..OwOOOwO.OOO.OwOOOwO...",
-    "...OwwwO.......OwwwO....",
-    "....OOO.........OOO.....",
+BICYCLE = [  # 止めてある自転車（ママチャリ・銀、横から。B1、ユーザーが選んだ案、2026-11-18）
+    # 写真：Commons「Japanese CityCycle LadiesType.jpg」「Japanese CityCycle BasicType.jpg」。
+    # 車輪 13 ドット（26 インチ）・軸間 21 ドット、低いまたぎのパイプ、前かご、後ろの荷台、チェーンケース、スタンドを下ろした形
+    "......................OO..............",
+    "...................OOOkkO.OOOOOOOO....",
+    "..................OgggOOkOwwwwwwwwO...",
+    "...................OOO.OkOwwgwgwgwO...",
+    ".......................OkOwwgwgwgwO...",
+    ".........OOOOOO........OkOwwgwgwgwO...",
+    "........OrrrrrrO.......OkOwwgwgwgwO...",
+    "..OOOOOOOOqqqqO.......OkkOwwgwgwgwO...",
+    ".OkkkkkkkkkkOkO.......OkkOwwwwwwwwO...",
+    ".OwOOOOOOOOOOkO.......OkkOOOOOOOOO....",
+    "..O.OOkkkkkOOkkO.....OkwkOOkkkkkOO....",
+    "...OkkwwwwwkkOkO.....OkOkkkwwwwwkkO...",
+    "..OkkwOOOOOwkkkkOOOOOkwOkkwwOOOOwkkO..",
+    "..OkwO.....OwkOkkkkkkwOOkwkO....OwkO..",
+    ".OkwO....OOOOwOkkkwwwO.OwwOkO....OwkO.",
+    ".OkwO...OkkkkkkkwwwOO..OwO.OkO...OwkO.",
+    ".OkwO..OSOOOwwOkwwO....OwO..OSO..OwO..",
+    ".OkwO...OSO.OwOOOO.....OwO...O...OwO..",
+    "..OwO...OSO.OwO.OO.....OwO.......OwO..",
+    "...OwO..OSSOwO.OhhO.....OwO.....OwO...",
+    "....OwOOOOSwwO..OO.......OwOOOOOwwO...",
+    ".....OwwwwSSO.............OwwwwwOO....",
+    "......OOOOSO...............OOOOO......",
 ]
-BICYCLE_KEY = {"O": "night1", "s": "brown1", "r": "red1", "h": "stone5", "w": "stone4"}
+BICYCLE_KEY = {
+    "O": "night1", "k": "stone6", "w": "stone5", "S": "stone4", "h": "stone3",  # 輪郭とタイヤ／車体・泥よけ／縁・影／スタンド／ペダル
+    "g": "night2", "r": "brown1", "q": "brown0",  # グリップとかごの網目／サドル
+}
 
 EXTINGUISHER_BOX = [  # 消火器ボックス（赤）
     ".OOOOOOOO.......",

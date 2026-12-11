@@ -2,6 +2,7 @@ using BlueNight.Core;
 using BlueNight.Interaction;
 using BlueNight.LightShadow;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace BlueNight.Player
 {
@@ -25,7 +26,8 @@ namespace BlueNight.Player
         [SerializeField] float swingAmplitude = 0.04f;
         [SerializeField, Tooltip("ランタン立てのフラグが無くても置ける（試作シーン）")] bool allowPlacing;
         [SerializeField, Tooltip("地面に置いたときだけ見せるランタン立て（ランタンの子。ランタンは立てのフックに吊るす）")] SpriteRenderer stand;
-        [SerializeField, Tooltip("立ての足元から、ランタンを吊るす所（ランタンの足元）までのずれ（ワールド単位）")] Vector2 hangOffset = new Vector2(5f / 16f, 9f / 16f);
+        [SerializeField, Tooltip("立ての足元から、ランタンを吊るす所（ランタンの足元）までのずれ（ワールド単位）")] Vector2 hangOffset = new Vector2(0f, 6f / 16f);
+        [SerializeField, Tooltip("置いたときだけ有効にする SortingGroup。ランタンと立てを 1 つの物として足元の Y で並べ、中では立てを奥に描く（奥の脚がランタンの後ろを通る）")] SortingGroup placedGroup;
 
         public LanternHook Hook { get; private set; }
         public LanternState State { get; private set; } = LanternState.Carried;
@@ -34,18 +36,30 @@ namespace BlueNight.Player
 
         public void SetAllowPlacing(bool allow) => allowPlacing = allow;
 
-        public void ConfigureStand(SpriteRenderer standRenderer, Vector2 hang)
+        public void ConfigureStand(SpriteRenderer standRenderer, Vector2 hang, SortingGroup group = null)
         {
             stand = standRenderer;
             hangOffset = hang;
+            placedGroup = group;
             if (stand != null)
+            {
                 stand.enabled = false;
+                stand.sortingOrder = 0;    // グループの中では、立てはランタン（1）より奥
+            }
+            if (placedGroup != null)
+            {
+                placedGroup.sortingOrder = 0;
+                placedGroup.enabled = false;
+            }
         }
 
         void ShowStand(bool show)
         {
             if (stand != null)
                 stand.enabled = show;
+            // 置いている間だけ、ランタンと立てを 1 つのグループにする（持つ・掛けるは今までどおり）
+            if (placedGroup != null)
+                placedGroup.enabled = show;
         }
 
         float swingTime;
@@ -86,7 +100,7 @@ namespace BlueNight.Player
             transform.SetParent(null, true);
             transform.position = foot + (stand != null ? (Vector3)hangOffset : Vector3.zero); // ランタン立てのフックに吊るす
             ShowStand(true);
-            spriteRenderer.sortingOrder = 0;
+            spriteRenderer.sortingOrder = 1;   // SortingGroup の中で、立て（0）より手前
             spriteRenderer.flipX = false;
             if (lightSource != null)
                 lightSource.Anchor = transform;
