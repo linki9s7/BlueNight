@@ -450,7 +450,8 @@ namespace BlueNight.EditorTools
             CreateSpriteObject(root, "Desk", "Home/desk", P(2f, 6.05f), lit);
             CreateSpriteObject(root, "Tansu with the Dress", "Home/tansu_dress", P(7.5f, 6.05f), lit);      // 序章：ここで着がえる
             CreateSpriteObject(root, "Tansu with the Pajamas", "Home/tansu_pajama", P(7.5f, 6.05f), lit);  // 着がえたあと
-            var futon = CreateSpriteObject(root, "Futon", "Home/futon", P(2.5f, 2.5f), lit);
+            // 縦に敷いた布団。足元を下げて、枕が序章のルリの最初の位置（3.5, 2.1）の横に来るようにする（ユーザーの決定、2026-12-11）
+            var futon = CreateSpriteObject(root, "Futon", "Home/futon", P(2.5f, 1.6f), lit);
             futon.GetComponent<SpriteRenderer>().sortingOrder = -60;
             CreateSpriteObject(root, "Sink", "Home/sink", P(10f, 6.05f), lit);
             CreateSpriteObject(root, "Fridge (note from Mom)", "Home/fridge", P(12.5f, 6.05f), lit);

@@ -98,24 +98,66 @@ def wall_base():
 # ================================================================ 家具・小物
 
 
+FUTON = [
+    "...OOOOOOOOOOOOOOOOOO...",
+    "..OWWWWwwwwwwwwwwwwwsO..",
+    ".OwWWWWwwOOOOOOwwwwwssO.",
+    ".OwwwwwwOPPPPPPOwwwwssO.",
+    ".OwwwwwOPPPPPPPPOwwwssO.",
+    ".OwwwwwOPPppppPPOwwwssO.",
+    ".OwwwwwOPPPPPPqqOwwwssO.",
+    ".OwwwwwwOPPPPPqOwwwwssO.",
+    ".OwwwwwwwOOOOOOwwwwwssO.",
+    ".OwwwwwwwwwwwwwwwwwwssO.",
+    ".OwwwwwwwwwwwwwwwwwwssO.",
+    ".OwwwwwwwwwwwwwwwwwwssO.",
+    ".OwwwwwBBBBwwwwwwwwwssO.",
+    ".OwwwBBBBBBeewwwwwwwssO.",
+    ".OwwwBLLLLbbUeewwwwwssO.",
+    ".OwwBBLLLLbbUUUewwwwssO.",
+    ".OwwBBLLLLbbUUUUewwwssO.",
+    ".OwwBBBBBBbbUUUUUewwssO.",
+    ".OwwBBBBBBbbUUUUUewwssO.",
+    ".OwwBBBBBBbbUUUUUUewssO.",
+    ".OwwBBBBBBbbUUUUUUewssO.",
+    ".OwwBBBBBBbbbbbbbbbessO.",
+    ".OwwBBBBBBbbbbbbbbbessO.",
+    ".OwwBdBdBBBdBdBBbbbessO.",
+    ".OwwBBdBBBBBdBBBbbbessO.",
+    ".OwwBdBdBBBdBdBBbbbessO.",
+    ".OwwBBBBdBdBBBdBbbbessO.",
+    ".OwwwBBBBdBBBBBdbbbessO.",
+    ".OwwwBBBdBdBBBdBbbbessO.",
+    ".OwwwBBdBBBdBdBBbbbessO.",
+    ".OwwwBdBBBBBdBBBbbbessO.",
+    ".OwwwBBdBBBdBdBBbbbessO.",
+    ".OwwwBBBdBdBBBdBbbbessO.",
+    ".OwwwBBBBdBBBBBdbbbessO.",
+    ".OwwwebbdBdBBBdbbbewssO.",
+    ".OwwwebbbbbbbbbbbbewssO.",
+    ".OwwwweebbbbbbbbeewwssO.",
+    ".OwwwwwweeeeeeeewwwwssO.",
+    ".OwwwwwwwwwwwwwwwwwwssO.",
+    ".OwwwwwwwwwwwwwwwwwwssO.",
+    "..OwwwwwwwwwwwwwwwwwsO..",
+    "...OOOOOOOOOOOOOOOOOO...",
+]
+FUTON_KEY = {
+    "O": OUT, "W": "tee3", "w": "tee2", "s": "stone6",          # 敷きぶとん（白、右の 2 列が影、左上につや）
+    "P": "tee3", "p": "tee2", "q": "stone6",                    # まくら
+    "B": "slp2", "L": "slp3", "U": "slp3",                      # 掛けぶとん（桃色のキルト）・つや・折り返した裏
+    "b": "slp1", "e": "slp1", "d": "slp1",                      # 影・折り目と右下のふち・キルトのくぼみ
+}
+
+
 def futon():
-    """ふとん（32x20、床に敷く）：白い敷きぶとん、まくら、青い掛けぶとん。右上がめくれている（さっき起きた）。"""
-    cv = Canvas(32, 20)
-    cv.rect(0, 0, 31, 19, OUT)
-    cv.rect(1, 1, 30, 18, "tee2")
-    cv.rect(28, 1, 30, 18, "pj1")                  # 敷きぶとんの右の影
-    cv.rect(3, 2, 12, 6, OUT)                      # まくら
-    cv.rect(4, 3, 11, 5, "tee3")
-    cv.line(4, 5, 11, 5, "pj2")
-    cv.rect(1, 8, 27, 18, "pj1")                   # 掛けぶとん（敷きぶとんより一段濃い青）
-    for y in (12, 15):                             # 縫い目
-        cv.line(3, y, 24, y, "pj0")
-    cv.rect(25, 13, 27, 18, "pj0")                 # 掛けぶとんの右の影
-    # めくれた角（さっき起きた）：裏地の明るい三角。斜めのふちは 2 ドットずつ下がる段（ダブらないように）
-    for k, x0 in enumerate((19, 21, 23, 25)):
-        cv.line(x0, 8 + k, x0 + 1, 8 + k, OUT)
-        cv.line(x0 + 2, 8 + k, 27, 8 + k, "pj3")
-    cv.rect(1, 8, 18, 8, "pj2")                    # 掛けぶとんの上のふち（光の側）
+    """ふとん（24x42、床に縦に敷く）：白い敷きぶとん、まくら、桃色のキルトの掛けぶとん（ユーザーが F2 案を選んだ、2026-11-18）。
+    右上の角を折り返してある（さっき起きた）。ふちは丸く、左右はゆるくふくらむ（柔らかく、暖かそうに）。
+    掛けぶとんのまわりに暗い線は引かない（白に桃色で形が分かる）。線は折り目と右下の影の側だけ。
+    資料：前に見た布団の写真 3 枚（折り返した角は奈良の写真から、と redraw_futon3.py のメモにある）。今回、新しい写真は見ていない。
+    作ったスクリプト：Logs/redraw_work/home/futon_F2_final.py（案は redraw_futon3.py）。"""
+    cv = Canvas(24, 42)
+    cv.stamp(FUTON, FUTON_KEY, 0, 0)
     return cv.img
 
 

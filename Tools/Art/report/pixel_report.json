@@ -9209,22 +9209,15 @@
   "colors": 7,
   "offPalette": [],
   "doubles": 0,
-  "banding": 3,
-  "bandingPixels": 23,
+  "banding": 1,
+  "bandingPixels": 9,
   "bandingColors": [
-   "#d6dcec",
-   "#bccbe4",
-   "#8c9ec1"
+   "#946684"
   ],
   "floatingAA": 0,
   "noisePercent": 0.0,
-  "ditherPercent": 0.0,
-  "lightWrong": {
-   "pj": [
-    -7.7,
-    5.2
-   ]
-  },
+  "ditherPercent": 0.5,
+  "lightWrong": {},
   "reviewed": "ルリの家：窓のカーテン・高架道路の灯り、冷蔵庫の戸の境目と取っ手、ふとんの縫い目、椅子の脚は形の線。光の向き：机の目覚まし・冷蔵庫の取っ手（左寄りの小物）は陰影ではない"
  },
  {
@@ -9581,14 +9574,12 @@
  {
   "file": "Interior/stool.png",
   "group": "lamp_shop",
-  "colors": 3,
+  "colors": 4,
   "offPalette": [],
   "doubles": 0,
-  "banding": 1,
-  "bandingPixels": 6,
-  "bandingColors": [
-   "#5a3a32"
-  ],
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
   "floatingAA": 0,
   "noisePercent": 0.0,
   "ditherPercent": 0.0,
@@ -9677,14 +9668,18 @@
  {
   "file": "Props/bicycle.png",
   "group": "street_night",
-  "colors": 5,
+  "colors": 8,
   "offPalette": [],
   "doubles": 0,
-  "banding": 0,
-  "bandingPixels": 0,
-  "bandingColors": [],
-  "floatingAA": 0,
-  "noisePercent": 0.7,
+  "banding": 10,
+  "bandingPixels": 62,
+  "bandingColors": [
+   "#757d9e",
+   "#9aa1bd",
+   "#5a3a32"
+  ],
+  "floatingAA": 2,
+  "noisePercent": 0.6,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": ""
