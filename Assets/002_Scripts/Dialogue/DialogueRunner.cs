@@ -12,8 +12,9 @@ namespace BlueNight.Dialogue
     /// <summary>
     /// 画面下の会話ウィンドウ。1 文字ずつ表示し、決定ボタンで進める。
     /// UI は起動時にコードで組み立てる（480x270 基準で拡大）。
-    /// 形は、ユーザーの希望で『UNREAL LIFE』の会話の出し方に寄せた：ふちの無い黒い箱、文字は 12 ドット（1 行 31 字・2 行）、
-    /// 話し手の顔グラフィック（48x48）は箱の左の外、送りの印は箱の右の外。名前は箱の左上の外に小さく出す（本文の行を使わない）。
+    /// 字の量は、ユーザーの希望で『UNREAL LIFE』に寄せた：文字は 12 ドット、1 行 31 字・2 行。
+    /// 板の見た目と配置は前のまま（青みのある板と水色のふち、板の中の左に顔 48x48、その右に名前と本文）。
+    /// 透ける黒い箱・名前を板の外に出す形は、ユーザーが「見にくい」と言ったのでやめた。
     /// </summary>
     public class DialogueRunner : MonoBehaviour
     {
@@ -67,15 +68,17 @@ namespace BlueNight.Dialogue
         RectTransform bodyRect;
         Vector2 bodyBasePosition;
 
-        // 寸法はどれも 480x270 のドット。箱は画面の下、顔の右から送りの印の左まで
+        // 寸法はどれも 480x270 のドット。板は画面の下。顔は板の中の左、上下の真ん中。名前と本文はその右
+        const float BoxLeft = 12f;
+        const float BoxBottom = 8f;
+        const float BoxWidth = 456f;
+        const float BoxHeight = 68f;
         const float FaceSize = 48f;
         const float FaceLeft = 8f;
-        const float BoxLeft = FaceLeft + FaceSize + 4f;
-        const float BoxRight = 28f;
-        const float BoxBottom = 8f;
-        const float BoxHeight = 48f;
-        const float BoxWidth = 480f - BoxLeft - BoxRight;
-        const float TextPad = 8f;
+        const float TextLeft = FaceLeft + FaceSize + 8f;
+        // 本文の位置（板の左上から）。名前があるときは名前の欄の下、無いとき（ト書き・画面の文字）は少し上
+        const float BodyTopNamed = 21f;
+        const float BodyTopUnnamed = 13f;
 
         // 文字の大きさ（480x270 のドット）。DotGothic16 は 16 ドット用の字なので、12 では 1 ドットの太さが少しふぞろいになる
         const int FontPx = 12;
@@ -259,6 +262,7 @@ namespace BlueNight.Dialogue
             var face = FindFace(line.face);
             faceImage.enabled = face != null;
             faceImage.sprite = face;
+            bodyBasePosition = new Vector2(TextLeft, speakerText.enabled ? -BodyTopNamed : -BodyTopUnnamed);
             bodyRect.anchoredPosition = bodyBasePosition;
             current = ForDisplay(line.text);
             bodyText.text = string.Empty;
@@ -292,25 +296,15 @@ namespace BlueNight.Dialogue
             // 拡大率は 480×270 の整数倍に固定（文字もゲーム画面と同じドットの大きさになる）
             var pixelCanvas = canvasGo.AddComponent<PixelPerfectCanvas>();
 
-            // 会話ウィンドウ全体（顔・箱・名前・送りの印の入れ物）。画面の左下が原点
+            // 会話ウィンドウ全体（板の入れ物）。画面の左下が原点
             window = new GameObject("Window", typeof(RectTransform));
             window.transform.SetParent(pixelCanvas.Frame, false);
             var windowRect = (RectTransform)window.transform;
             windowRect.anchorMin = windowRect.anchorMax = windowRect.pivot = Vector2.zero;
             windowRect.anchoredPosition = Vector2.zero;
-            windowRect.sizeDelta = new Vector2(480f, BoxBottom + BoxHeight + 16f);
+            windowRect.sizeDelta = new Vector2(480f, 96f);
 
-            var faceGo = new GameObject("Face", typeof(RectTransform));
-            faceGo.transform.SetParent(window.transform, false);
-            var faceRect = (RectTransform)faceGo.transform;
-            faceRect.anchorMin = faceRect.anchorMax = faceRect.pivot = Vector2.zero;
-            faceRect.anchoredPosition = new Vector2(FaceLeft, BoxBottom);
-            faceRect.sizeDelta = new Vector2(FaceSize, FaceSize);
-            faceImage = faceGo.AddComponent<Image>();
-            faceImage.raycastTarget = false;
-            faceImage.enabled = false;
-
-            // 箱：ふちの無い、少し透ける黒
+            // 板：青みのある板と、明るい水色のふち
             var boxGo = new GameObject("Box", typeof(RectTransform));
             boxGo.transform.SetParent(window.transform, false);
             var boxRect = (RectTransform)boxGo.transform;
@@ -318,24 +312,33 @@ namespace BlueNight.Dialogue
             boxRect.anchoredPosition = new Vector2(BoxLeft, BoxBottom);
             boxRect.sizeDelta = new Vector2(BoxWidth, BoxHeight);
             var background = boxGo.AddComponent<Image>();
-            background.color = new Color(0.005f, 0.01f, 0.03f, 0.92f);
+            background.color = new Color(0.03f, 0.04f, 0.1f, 0.88f);
             background.raycastTarget = false;
+            var outline = boxGo.AddComponent<Outline>();
+            outline.effectColor = new Color(0.62f, 0.82f, 1f, 0.6f);
+            outline.effectDistance = new Vector2(1f, -1f);
 
-            // 名前：箱の左上の外。背景の上に直接のるので、暗いふちを付けて読めるようにする
-            speakerText = CreateText("Speaker", boxGo.transform, new Vector2(2f, 15f), new Vector2(200f, 14f), speakerColor);
-            var speakerEdge = speakerText.gameObject.AddComponent<Outline>();
-            speakerEdge.effectColor = new Color(0.01f, 0.015f, 0.05f, 0.9f);
-            speakerEdge.effectDistance = new Vector2(1f, -1f);
+            var faceGo = new GameObject("Face", typeof(RectTransform));
+            faceGo.transform.SetParent(boxGo.transform, false);
+            var faceRect = (RectTransform)faceGo.transform;
+            faceRect.anchorMin = faceRect.anchorMax = faceRect.pivot = Vector2.zero;
+            faceRect.anchoredPosition = new Vector2(FaceLeft, (BoxHeight - FaceSize) / 2f);
+            faceRect.sizeDelta = new Vector2(FaceSize, FaceSize);
+            faceImage = faceGo.AddComponent<Image>();
+            faceImage.raycastTarget = false;
+            faceImage.enabled = false;
 
-            bodyText = CreateText("Body", boxGo.transform, new Vector2(TextPad, -TextPad + 1f),
-                new Vector2(BoxWidth - TextPad * 2f, BoxHeight - TextPad), textColor);
+            speakerText = CreateText("Speaker", boxGo.transform, new Vector2(TextLeft, -4f), new Vector2(200f, 14f), speakerColor);
+
+            bodyText = CreateText("Body", boxGo.transform, new Vector2(TextLeft, -BodyTopNamed),
+                new Vector2(CharsPerLine * FontPx + 4f, BoxHeight), textColor);
             bodyText.lineSpacing = LinePitch / (FontPitchPerPx * FontPx);
             bodyText.horizontalOverflow = HorizontalWrapMode.Overflow;   // 折り返しは ForDisplay で済ませてある
             bodyRect = (RectTransform)bodyText.transform;
             bodyBasePosition = bodyRect.anchoredPosition;
 
-            // 送りの印：箱の右の外
-            nextMark = CreateText("Next", boxGo.transform, new Vector2(BoxWidth + 6f, -BoxHeight + 16f), new Vector2(16f, 14f), speakerColor);
+            // 送りの印：板の中の右下
+            nextMark = CreateText("Next", boxGo.transform, new Vector2(BoxWidth - 17f, -BoxHeight + 16f), new Vector2(16f, 14f), speakerColor);
             nextMark.text = "▼";
         }
 
