@@ -78,7 +78,7 @@ URP・Input System・UI の代用品（`Tools/CodeCheck/Stubs.cs`）を使って
   物語の設計図と台本 `docs/STORY.md`・人物のプロフィール `docs/CHARACTERS.md` は、ストーリー担当のセッションの持ち物（小さな共有の修正以外は触らない）。セリフを書くときは CHARACTERS.md の話し方と STORY.md 19 節の約束に合わせ、文字数は `python Tools/Story/count_lines.py` で確かめる。
 - メニュー：1 プロジェクト設定、2 M0、3 M1、4 第 1 章の素材、5 音のデータ、6 タイトル画面、7 第 1 章のシーン（`Chapter1Maps` から 5 エリアとルリの家を並べる）、8 第 2 章の追いかけっこの試作。
 - マップ：`Logic/Chapter1Maps.cs`（第 1 章の 5 エリアとルリの家・出入口のつながり）とテスト `Chapter1MapTests`、`Logic/Chapter2ProtoMap.cs`（第 2 章の試作）。ロジックのテストは Unity を開いたままでも `dotnet test Tools/LogicTests` で走る。
-- 第 2 章：設計書 `docs/superpowers/specs/2026-11-10-chapter2-design.md`（ユーザー承認済み）と、計画 1（追いかけっこの試作。`Ch2_Proto.unity`）まで済み。人物は海斗の歩く絵と顔グラフィックまで（`Tools/Art/kaito.py`。走る絵・影はまだ）。雨と傘・人物の絵・マップと物語の計画は、まだ書いていない。
+- 第 2 章：設計書 `docs/superpowers/specs/2026-11-10-chapter2-design.md`（ユーザー承認済み）と、計画 1（追いかけっこの試作。`Ch2_Proto.unity`）まで済み。人物は海斗の歩く絵と顔グラフィック（`Tools/Art/kaito.py`）、海斗の影（`Tools/Art/kaito_shadow.py`。試作に入れてある。ユーザーの「良い」はまだ）まで。走る絵はまだ。雨と傘・人物の絵・マップと物語の計画は、まだ書いていない。
 - 人物以外の素材は、実物の写真と見比べて描き直している途中（手順は `Tools/Art/STYLE.md` 1。済んだものは `docs/SPEC.md` 11.1）。
 - ポストエフェクトは 480×270 のまま処理する（ミクセルを作らないため。2 段カメラ構成は採らない、仕様書 7.6）。
 - **人物のリデザイン（v0.16）**：ルリは輪郭線なし＋左上の縁に月明かり（`Tools/Art/chara.py`・`ruri.py`）。ぱっつんロング、**猫の耳のような寝ぐせはチャームポイント（消さない）**、大きな青い目と眉、淡い青のルームワンピース。案の比較は `Tools/Art/concept_chars.py`。ネム（`nemu.py`、口は描かない）と町の人（`townsfolk.py`）も同じ描き方で仕上げ済み。これから描く人物も同じ描き方で。

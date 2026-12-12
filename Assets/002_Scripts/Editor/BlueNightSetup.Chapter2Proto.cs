@@ -102,9 +102,8 @@ namespace BlueNight.EditorTools
             CreateNemu(lit, player);
             player.gameObject.AddComponent<PlayerAreaSounds>();
 
-            var shadow = CreateGrandmaShadow(map.Find('S').Single(), player.transform, null, unlit);
-            shadow.name = "Runaway Shadow (Ch2 proto)";
-            shadow.Configure(player.transform, null, LoadFrames($"{TexturesRoot}/Characters/Shadows/shadow_grandma_"),
+            var shadow = CreateKaitoShadow(map.Find('S').Single(), unlit);
+            shadow.Configure(player.transform, null, LoadFrames($"{TexturesRoot}/Characters/Shadows/shadow_kaito_"),
                 new[] { Ne("……つかまえた！", "surprised"), Ne("ちゃんと作戦、／立てたもんね", "happy") }, "c2p_captured", "c2p_returned");
             shadow.ConfigureChapter2(exits: true, wait: true, notice: Chapter2ProtoMap.NoticeDistance, pauseAtCorners: 0.35f);
 
@@ -164,6 +163,28 @@ namespace BlueNight.EditorTools
             sw.SetRange(1.6f);
             sw.SetPromptOffset(new Vector2(0f, 2.1f));
             return sw;
+        }
+
+        /// <summary>海斗の影（Tools/Art/kaito_shadow.py）：待機・4 方向に走る・驚く・捕まる・角で止まる（投げる前の間）。</summary>
+        static RunawayShadow CreateKaitoShadow(Cell cell, Material unlit)
+        {
+            var go = new GameObject("Runaway Shadow (Kaito)");
+            go.transform.position = CellFoot(cell);
+            var renderer = go.AddComponent<SpriteRenderer>();
+            string s = $"{TexturesRoot}/Characters/Shadows/shadow_kaito_";
+            renderer.sprite = LoadFrames(s).FirstOrDefault();
+            renderer.spriteSortPoint = SpriteSortPoint.Pivot;
+            if (unlit != null)
+                renderer.sharedMaterial = unlit; // 光に関係なく、真っ黒と水色のふちで見せる
+
+            var shadow = go.AddComponent<RunawayShadow>();
+            shadow.ConfigureAnimations(LoadFrames(s + "move_down_"), LoadFrames(s + "move_up_"),
+                LoadFrames(s + "move_left_"), LoadFrames(s + "move_right_"),
+                LoadFrames(s + "surprised_"), LoadFrames(s + "caught_"),
+                LoadFrames($"{TexturesRoot}/Effects/fx_capture_"), LoadFrames($"{TexturesRoot}/Effects/fx_return_"), unlit);
+            shadow.ConfigureCornerFrames(LoadFrames(s + "corner_down_"), LoadFrames(s + "corner_up_"),
+                LoadFrames(s + "corner_left_"), LoadFrames(s + "corner_right_"));
+            return shadow;
         }
     }
 }
