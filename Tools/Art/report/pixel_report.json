@@ -8896,8 +8896,8 @@
   "ditherPercent": 0.0,
   "lightWrong": {
    "moon": [
-    0.2,
-    -21.4
+    0.4,
+    -17.9
    ]
   },
   "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
@@ -8916,8 +8916,8 @@
   "ditherPercent": 0.0,
   "lightWrong": {
    "moon": [
-    0.2,
-    -21.4
+    0.4,
+    -17.9
    ]
   },
   "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
@@ -8977,7 +8977,7 @@
   "bandingPixels": 0,
   "bandingColors": [],
   "floatingAA": 0,
-  "noisePercent": 0.2,
+  "noisePercent": 0.3,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
@@ -9022,7 +9022,7 @@
   "bandingPixels": 0,
   "bandingColors": [],
   "floatingAA": 0,
-  "noisePercent": 0.2,
+  "noisePercent": 0.3,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"

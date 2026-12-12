@@ -151,19 +151,24 @@ def render(pose, wobble=0, bright=False):
 
 # ---------------------------------------------------------------- 髪
 # 横向きの毛先 5 本。止まっている時は上へ立ち、走る時は後ろ上へ広がる
-SIDE_SPIKES = [  # 止まっている時：(根元 x, y, 向き（度。0＝右、-90＝上）, 長さ)。上向きにまとめる（横へ大きく開くと、開いた手のひらに見えた）
-    (11, 4, -78, 4),     # 前
-    (8, 3, -92, 6),      # まん中：いちばん長い
-    (5, 4, -108, 5),
-    (3, 6, -128, 3),
+SIDE_HAIR = [    # 横向き（右）で止まっている時の毛先（頭の上 4 行）。後ろへ反るほのお 3 本、まん中が高い。ユーザー：「すごく大きい」→ 髪を短く
+    "......#.........",
+    "...#...##..#....",
+    "...##..###.##...",
+    "....##.######...",
+]
+SIDE_TIPS = [(6, 0), (3, 1), (11, 1)]
+SIDE_SPIKES = [  # 後ろ頭の毛先：(根元 x, y, 向き（度。0＝右、-90＝上）, 長さ)。高さには関わらない
+    (3, 6, -135, 3),
     (2, 9, -160, 2),     # えりあし
 ]
-RUN_SPIKES = [  # 走る時：v3 の走る絵（ユーザーが選んだ案 2）の、とがった毛先 5 本。(根元, 折れる所, 先)
-    ((10, 3), (10, 0), (11, -2)),
-    ((7, 3), (5, -1), (4, -3)),
-    ((4, 4), (1, 1), (-1, 0)),
-    ((3, 7), (0, 5), (-3, 5)),
-    ((3, 10), (0, 10), (-2, 11)),
+RUN_SPIKES = [  # 走る時：v3 の走る絵（ユーザーが選んだ案 2）の、とがった毛先が後ろ上へ広がる 5 本を、頭の上 3 ドットまでに縮めたもの。
+    # (根元, 折れる所, 先)
+    ((10, 3), (10, 1), (11, 0)),
+    ((7, 3), (6, 1), (4, 0)),
+    ((4, 4), (2, 2), (0, 1)),
+    ((3, 7), (1, 6), (-2, 5)),
+    ((3, 10), (1, 10), (-1, 11)),
 ]
 
 
@@ -182,8 +187,15 @@ def spike(p, root, angle, length, base=3):
 def side_head(p, x0, y0, grow=0, eye=True):
     """横向き（右）の止まっている頭。毛先は上へ立つ。grow で毛先をのばす（ため・驚き）。"""
     p.rows(SIDE[:16], x0, y0, keep=lambda x, y: y <= 15 and not (y == 3))   # 本人の小さいツンツン（3 行目）は毛先に置きかえる
+    for y, row in enumerate(SIDE_HAIR):
+        for x, c in enumerate(row):
+            if c == "#" and y0 + y >= 0:
+                p.add(x0 + x, y0 + y)
+    for tx, ty in SIDE_TIPS:
+        for k in range(1, grow + 1):
+            p.add(x0 + tx, y0 + ty - k)
     for (rx, ry, angle, length) in SIDE_SPIKES:
-        spike(p, (x0 + rx, y0 + ry), angle, length + grow)
+        spike(p, (x0 + rx, y0 + ry), angle, length)
     if eye:
         p.add(x0 + 11, y0 + 8, glow=True)
         p.add(x0 + 12, y0 + 8, glow=True)
@@ -194,23 +206,34 @@ def run_head(p, x0, y0, sway):
     p.rows(SIDE[:16], x0, y0, keep=lambda x, y: y <= 15 and y != 3)
     for (bx, by), (mx, my), (tx, ty) in RUN_SPIKES:
         p.line((x0 + bx, y0 + by), (x0 + mx, y0 + my), 2)
-        p.line((x0 + mx, y0 + my), (x0 + tx - sway, y0 + ty - sway), 1)
+        p.line((x0 + mx, y0 + my), (x0 + tx - sway, y0 + ty), 1)   # ゆれは横だけ（上へゆらすと背が 1 ドット高くなる）
     p.add(x0 + 11, y0 + 8, glow=True)
     p.add(x0 + 12, y0 + 8, glow=True)
 
 
 # 正面・後ろ姿の毛先：本人の 3 本（左・まん中・右）を細く長く＋間に 2 本（v3 の髪②）
+FRONT_HAIR = [   # 正面・後ろ姿の毛先（頭の上 4 行。0 行目が影のいちばん上）。ユーザー：「すごく大きい」→ 髪を短く
+    # 細い毛先を 5 本並べると王冠に見えたので、太めのほのお 3 本にした。まん中が高く、左右は外へ反る
+    "........#.......",
+    ".#.....##.....#.",
+    "..#...###....#..",
+    "..##..####..##..",
+]
+FRONT_TIPS = [(8, 0, True), (1, 1, False), (14, 1, False)]   # 毛先（x, y, ゆれるか）。grow でここから真上へのばす
+
+
 def front_hair(p, x0, y0, sway=0, grow=0):
-    g = grow
-    for (bx, by), (mx, my), (tx, ty), w in [
-        ((3, 3), (1, -1), (0 + sway, -3 - g), 1),
-        ((12, 3), (14, -1), (15 + sway, -3 - g), 1),
-        ((7, 2), (7, -2), (8 + sway, -5 - g), 2),
-        ((5, 4), (4, 0), (4 + sway, 0 - g), 1),
-        ((10, 4), (11, 0), (11 + sway, 0 - g), 1),
-    ]:
-        p.line((x0 + bx, y0 + by), (x0 + mx, y0 + my - (g if w == 2 else 0)), w)
-        p.line((x0 + mx, y0 + my - (g if w == 2 else 0)), (x0 + tx, y0 + ty), 1)
+    """正面・後ろ姿の毛先。sway はまん中の毛先だけ左右へゆらす（左右までゆらすと横幅が広がる）。grow は毛先を上へのばす（驚き・ため）。"""
+    for y, row in enumerate(FRONT_HAIR):
+        for x, c in enumerate(row):
+            if c == "#" and not (y == 0 and sway):
+                p.add(x0 + x, y0 + y)
+    for tx, ty, sways in FRONT_TIPS:
+        dx = sway if sways else 0
+        if sways and sway:
+            p.add(x0 + tx + dx, y0 + ty)
+        for k in range(1, grow + 1):
+            p.add(x0 + tx + dx, y0 + ty - k)
 
 
 # ---------------------------------------------------------------- 正面・後ろ姿
@@ -304,7 +327,7 @@ def corner_front_frames(view):
     """正面・後ろ姿の投げる前の間：セット → 本人の左足（正面では画面の右）を上げる。"""
     lift_side = (0, 5) if view == "down" else (5, 0)
     return [render(front_body(Pose(), view, hands_together=True, hair_grow=1)),
-            render(front_body(Pose(), view, legs=lift_side, hands_together=True, hair_grow=2))]
+            render(front_body(Pose(), view, legs=lift_side, hands_together=True, hair_grow=1))]
 
 
 # ---------------------------------------------------------------- 横向き（右）。左向きは反転
@@ -397,7 +420,7 @@ def corner_side_poses():
     poses.append(p)
     # 2：足を上げきる（v3 の形）。上体を後ろへ反らし、ももを前上へ、すねは下へたらす
     p = Pose()
-    side_head(p, AX - 9, GY - 34, grow=2)
+    side_head(p, AX - 9, GY - 34, grow=1)
     side_torso(p, -2)
     leg(p, (-1, -9), (-1, -5), (-1, -1), (2, 0))
     p.limb([P(2, -12), P(10, -16), P(10, -8)], [4, 3])
@@ -413,8 +436,8 @@ def corner_side_poses():
 def surprised_frames():
     base = lambda grow=0: front_body(Pose(), "down", hair_grow=grow)
     return [render(base()),
-            render(base(3).stretch(GY - 18, 3)),          # びくっと背がのび、髪が逆立つ
-            render(base(3).shift(0, -4))]                 # 跳び上がる
+            render(base(2).stretch(GY - 18, 3)),          # びくっと背がのび、髪が逆立つ（+2 まで）
+            render(base(2).shift(0, -4))]                 # 跳び上がる
 
 
 def caught_frames():

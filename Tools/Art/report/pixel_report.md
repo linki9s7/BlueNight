@@ -487,10 +487,10 @@
 | Characters/Shadows/shadow_kaito_caught_5.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_corner_down_0.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_corner_down_1.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
-| Characters/Shadows/shadow_kaito_corner_left_0.png | 4 |  | 0 | 0/0 | 0 | 0.2 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
+| Characters/Shadows/shadow_kaito_corner_left_0.png | 4 |  | 0 | 0/0 | 0 | 0.3 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_corner_left_1.png | 4 |  | 0 | 0/0 | 0 | 0.2 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_corner_left_2.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
-| Characters/Shadows/shadow_kaito_corner_right_0.png | 4 |  | 0 | 0/0 | 0 | 0.2 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
+| Characters/Shadows/shadow_kaito_corner_right_0.png | 4 |  | 0 | 0/0 | 0 | 0.3 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_corner_right_1.png | 4 |  | 0 | 0/0 | 0 | 0.2 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_corner_right_2.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_corner_up_0.png | 3 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
