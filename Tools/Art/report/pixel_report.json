@@ -465,8 +465,8 @@
    "#7a2340",
    "#a8665a"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.4,
+  "floatingAA": 2,
+  "noisePercent": 2.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -489,8 +489,8 @@
    "#7a2340",
    "#a8665a"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.4,
+  "floatingAA": 2,
+  "noisePercent": 2.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -513,8 +513,8 @@
    "#f2c9a8",
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.3,
+  "floatingAA": 2,
+  "noisePercent": 2.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -537,8 +537,8 @@
    "#7a2340",
    "#a8665a"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.4,
+  "floatingAA": 2,
+  "noisePercent": 2.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -559,8 +559,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.5,
+  "floatingAA": 2,
+  "noisePercent": 3.3,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -568,8 +568,8 @@
     -16.3
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -589,8 +589,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.5,
+  "floatingAA": 2,
+  "noisePercent": 3.3,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -598,8 +598,8 @@
     -16.3
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -619,8 +619,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.4,
+  "floatingAA": 2,
+  "noisePercent": 3.2,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -628,8 +628,8 @@
     -16.9
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -649,8 +649,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.5,
+  "floatingAA": 2,
+  "noisePercent": 3.3,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -658,8 +658,8 @@
     -16.3
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -897,8 +897,8 @@
    "#7a2340",
    "#a8665a"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.6,
+  "floatingAA": 2,
+  "noisePercent": 3.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -921,8 +921,8 @@
    "#7a2340",
    "#a8665a"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.6,
+  "floatingAA": 2,
+  "noisePercent": 3.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -945,8 +945,8 @@
    "#f2c9a8",
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.6,
+  "floatingAA": 2,
+  "noisePercent": 3.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -969,8 +969,8 @@
    "#7a2340",
    "#a8665a"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.6,
+  "floatingAA": 2,
+  "noisePercent": 3.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -991,8 +991,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 4,
-  "noisePercent": 2.8,
+  "floatingAA": 3,
+  "noisePercent": 3.6,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1000,8 +1000,8 @@
     -8.9
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -1021,8 +1021,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 4,
-  "noisePercent": 2.8,
+  "floatingAA": 3,
+  "noisePercent": 3.6,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1030,8 +1030,8 @@
     -8.9
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -1051,8 +1051,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 4,
-  "noisePercent": 2.7,
+  "floatingAA": 3,
+  "noisePercent": 3.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1060,8 +1060,8 @@
     -9.8
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -1081,8 +1081,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 4,
-  "noisePercent": 2.8,
+  "floatingAA": 3,
+  "noisePercent": 3.6,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1090,8 +1090,8 @@
     -8.9
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -1365,8 +1365,8 @@
   "bandingColors": [
    "#34366a"
   ],
-  "floatingAA": 5,
-  "noisePercent": 4.2,
+  "floatingAA": 4,
+  "noisePercent": 4.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1389,8 +1389,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 4,
-  "noisePercent": 4.3,
+  "floatingAA": 3,
+  "noisePercent": 4.7,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 走る絵（2026-12-13）：上の説明と同じ帯のほかに、正面・後ろ姿のボールの縫い目（ななめ 2 ドット）と球の影、横向きの閉じる形（1・4 コマ目）で体の横のこぶしと T シャツの間にのぞく 1 列のジャージ。どれも形の線"
@@ -1404,8 +1404,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 4,
-  "noisePercent": 3.9,
+  "floatingAA": 3,
+  "noisePercent": 4.2,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1424,8 +1424,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 4,
-  "noisePercent": 4.3,
+  "floatingAA": 3,
+  "noisePercent": 4.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1444,8 +1444,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 5,
-  "noisePercent": 4.7,
+  "floatingAA": 4,
+  "noisePercent": 5.1,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 走る絵（2026-12-13）：上の説明と同じ帯のほかに、正面・後ろ姿のボールの縫い目（ななめ 2 ドット）と球の影、横向きの閉じる形（1・4 コマ目）で体の横のこぶしと T シャツの間にのぞく 1 列のジャージ。どれも形の線"
@@ -1461,8 +1461,8 @@
   "bandingColors": [
    "#34366a"
   ],
-  "floatingAA": 5,
-  "noisePercent": 4.2,
+  "floatingAA": 4,
+  "noisePercent": 4.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1487,8 +1487,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 6,
-  "noisePercent": 4.6,
+  "floatingAA": 5,
+  "noisePercent": 5.3,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1496,8 +1496,8 @@
     -4.5
    ],
    "skin": [
-    6.2,
-    -3.0
+    4.0,
+    -1.9
    ],
    "tee": [
     -3.7,
@@ -1518,8 +1518,8 @@
    "#7a2340",
    "#b0384f"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.2,
+  "floatingAA": 2,
+  "noisePercent": 3.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1527,8 +1527,8 @@
     -4.3
    ],
    "skin": [
-    4.6,
-    -2.8
+    2.7,
+    -1.7
    ],
    "tee": [
     2.9,
@@ -1546,17 +1546,13 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 6,
-  "noisePercent": 3.8,
+  "floatingAA": 5,
+  "noisePercent": 4.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
     0.1,
     -5.3
-   ],
-   "skin": [
-    2.9,
-    -1.7
    ]
   },
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 走る絵（2026-12-13）：上の説明と同じ帯のほかに、正面・後ろ姿のボールの縫い目（ななめ 2 ドット）と球の影、横向きの閉じる形（1・4 コマ目）で体の横のこぶしと T シャツの間にのぞく 1 列のジャージ。どれも形の線"
@@ -1570,17 +1566,13 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 6,
-  "noisePercent": 4.6,
+  "floatingAA": 5,
+  "noisePercent": 5.3,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
     0.1,
     -5.3
-   ],
-   "skin": [
-    2.9,
-    -1.7
    ]
   },
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 走る絵（2026-12-13）：上の説明と同じ帯のほかに、正面・後ろ姿のボールの縫い目（ななめ 2 ドット）と球の影、横向きの閉じる形（1・4 コマ目）で体の横のこぶしと T シャツの間にのぞく 1 列のジャージ。どれも形の線"
@@ -1597,8 +1589,8 @@
    "#7a2340",
    "#b0384f"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.6,
+  "floatingAA": 2,
+  "noisePercent": 3.4,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1606,8 +1598,8 @@
     -3.1
    ],
    "skin": [
-    4.6,
-    -2.8
+    2.7,
+    -1.7
    ],
    "tee": [
     -2.3,
@@ -1627,8 +1619,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 6,
-  "noisePercent": 4.6,
+  "floatingAA": 5,
+  "noisePercent": 5.3,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1636,8 +1628,8 @@
     -4.5
    ],
    "skin": [
-    6.2,
-    -3.0
+    4.0,
+    -1.9
    ],
    "tee": [
     -3.7,
@@ -1883,8 +1875,8 @@
   "bandingColors": [
    "#34366a"
   ],
-  "floatingAA": 4,
-  "noisePercent": 4.2,
+  "floatingAA": 3,
+  "noisePercent": 4.6,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1911,8 +1903,8 @@
    "#f2c9a8",
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.6,
+  "floatingAA": 2,
+  "noisePercent": 3.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1931,8 +1923,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 3,
-  "noisePercent": 4.2,
+  "floatingAA": 2,
+  "noisePercent": 4.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1959,8 +1951,8 @@
    "#f2c9a8",
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.6,
+  "floatingAA": 2,
+  "noisePercent": 3.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1981,8 +1973,8 @@
   "bandingColors": [
    "#4d5291"
   ],
-  "floatingAA": 8,
-  "noisePercent": 5.3,
+  "floatingAA": 7,
+  "noisePercent": 6.0,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -1990,8 +1982,8 @@
     -4.7
    ],
    "skin": [
-    5.4,
-    -2.3
+    3.2,
+    -0.9
    ],
    "tee": [
     -2.7,
@@ -2011,8 +2003,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 4,
-  "noisePercent": 2.7,
+  "floatingAA": 3,
+  "noisePercent": 3.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2020,8 +2012,8 @@
     -9.8
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -2039,8 +2031,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 6,
-  "noisePercent": 4.9,
+  "floatingAA": 5,
+  "noisePercent": 5.6,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2048,8 +2040,8 @@
     -5.0
    ],
    "skin": [
-    3.6,
-    -2.8
+    1.8,
+    -1.6
    ]
   },
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部"
@@ -2065,8 +2057,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 4,
-  "noisePercent": 2.7,
+  "floatingAA": 3,
+  "noisePercent": 3.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2074,8 +2066,8 @@
     -9.8
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -2333,8 +2325,8 @@
   "bandingColors": [
    "#34366a"
   ],
-  "floatingAA": 5,
-  "noisePercent": 3.8,
+  "floatingAA": 4,
+  "noisePercent": 4.1,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2353,8 +2345,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 4,
-  "noisePercent": 3.9,
+  "floatingAA": 3,
+  "noisePercent": 4.2,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2373,8 +2365,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 4,
-  "noisePercent": 3.5,
+  "floatingAA": 3,
+  "noisePercent": 3.8,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2393,8 +2385,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 4,
-  "noisePercent": 3.9,
+  "floatingAA": 3,
+  "noisePercent": 4.2,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2413,8 +2405,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 5,
-  "noisePercent": 4.3,
+  "floatingAA": 4,
+  "noisePercent": 4.6,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2435,8 +2427,8 @@
   "bandingColors": [
    "#34366a"
   ],
-  "floatingAA": 5,
-  "noisePercent": 3.8,
+  "floatingAA": 4,
+  "noisePercent": 4.1,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2457,8 +2449,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 5,
-  "noisePercent": 4.2,
+  "floatingAA": 4,
+  "noisePercent": 4.9,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2466,8 +2458,8 @@
     -10.5
    ],
    "skin": [
-    6.2,
-    -3.0
+    4.0,
+    -1.9
    ],
    "tee": [
     -3.7,
@@ -2488,8 +2480,8 @@
    "#7a2340",
    "#b0384f"
   ],
-  "floatingAA": 2,
-  "noisePercent": 2.0,
+  "floatingAA": 1,
+  "noisePercent": 2.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2497,8 +2489,8 @@
     -10.7
    ],
    "skin": [
-    4.6,
-    -2.8
+    2.7,
+    -1.7
    ],
    "tee": [
     2.9,
@@ -2516,17 +2508,13 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 5,
-  "noisePercent": 3.4,
+  "floatingAA": 4,
+  "noisePercent": 4.1,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
     -0.8,
     -11.5
-   ],
-   "skin": [
-    2.9,
-    -1.7
    ]
   },
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 走る絵（2026-12-13）：上の説明と同じ帯のほかに、正面・後ろ姿のボールの縫い目（ななめ 2 ドット）と球の影、横向きの閉じる形（1・4 コマ目）で体の横のこぶしと T シャツの間にのぞく 1 列のジャージ。どれも形の線"
@@ -2540,17 +2528,13 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 5,
-  "noisePercent": 4.2,
+  "floatingAA": 4,
+  "noisePercent": 4.9,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
     -0.8,
     -11.5
-   ],
-   "skin": [
-    2.9,
-    -1.7
    ]
   },
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 走る絵（2026-12-13）：上の説明と同じ帯のほかに、正面・後ろ姿のボールの縫い目（ななめ 2 ドット）と球の影、横向きの閉じる形（1・4 コマ目）で体の横のこぶしと T シャツの間にのぞく 1 列のジャージ。どれも形の線"
@@ -2567,8 +2551,8 @@
    "#7a2340",
    "#b0384f"
   ],
-  "floatingAA": 2,
-  "noisePercent": 2.3,
+  "floatingAA": 1,
+  "noisePercent": 3.1,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2576,8 +2560,8 @@
     -8.0
    ],
    "skin": [
-    4.6,
-    -2.8
+    2.7,
+    -1.7
    ],
    "tee": [
     -2.3,
@@ -2597,8 +2581,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 5,
-  "noisePercent": 4.2,
+  "floatingAA": 4,
+  "noisePercent": 4.9,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2606,8 +2590,8 @@
     -10.5
    ],
    "skin": [
-    6.2,
-    -3.0
+    4.0,
+    -1.9
    ],
    "tee": [
     -3.7,
@@ -2881,8 +2865,8 @@
   "bandingColors": [
    "#34366a"
   ],
-  "floatingAA": 4,
-  "noisePercent": 3.8,
+  "floatingAA": 3,
+  "noisePercent": 4.2,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2905,8 +2889,8 @@
    "#f2c9a8",
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.3,
+  "floatingAA": 2,
+  "noisePercent": 2.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2925,8 +2909,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 3,
-  "noisePercent": 3.8,
+  "floatingAA": 2,
+  "noisePercent": 4.1,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2953,8 +2937,8 @@
    "#f2c9a8",
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.3,
+  "floatingAA": 2,
+  "noisePercent": 2.7,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2975,8 +2959,8 @@
   "bandingColors": [
    "#4d5291"
   ],
-  "floatingAA": 7,
-  "noisePercent": 4.9,
+  "floatingAA": 6,
+  "noisePercent": 5.5,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -2984,8 +2968,8 @@
     -10.7
    ],
    "skin": [
-    5.4,
-    -2.3
+    3.2,
+    -0.9
    ],
    "tee": [
     -2.7,
@@ -3005,8 +2989,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.4,
+  "floatingAA": 2,
+  "noisePercent": 3.2,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -3014,8 +2998,8 @@
     -16.9
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -3033,8 +3017,8 @@
   "banding": 0,
   "bandingPixels": 0,
   "bandingColors": [],
-  "floatingAA": 5,
-  "noisePercent": 4.5,
+  "floatingAA": 4,
+  "noisePercent": 5.1,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -3042,8 +3026,8 @@
     -11.1
    ],
    "skin": [
-    3.6,
-    -2.8
+    1.8,
+    -1.6
    ]
   },
   "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部"
@@ -3059,8 +3043,8 @@
   "bandingColors": [
    "#7a2340"
   ],
-  "floatingAA": 3,
-  "noisePercent": 2.4,
+  "floatingAA": 2,
+  "noisePercent": 3.2,
   "ditherPercent": 0.0,
   "lightWrong": {
    "hair": [
@@ -3068,8 +3052,8 @@
     -16.9
    ],
    "skin": [
-    4.5,
-    -3.1
+    2.7,
+    -1.7
    ],
    "tee": [
     1.5,
@@ -10215,7 +10199,7 @@
   "bandingPixels": 0,
   "bandingColors": [],
   "floatingAA": 0,
-  "noisePercent": 0.3,
+  "noisePercent": 0.2,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
@@ -10260,7 +10244,7 @@
   "bandingPixels": 0,
   "bandingColors": [],
   "floatingAA": 0,
-  "noisePercent": 0.3,
+  "noisePercent": 0.2,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
