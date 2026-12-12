@@ -25,6 +25,7 @@ import ch2_proto  # noqa: E402
 import m1_assets  # noqa: E402
 import nemu  # noqa: E402
 import npc  # noqa: E402
+import kaito  # noqa: E402
 import kids  # noqa: E402
 import portrait  # noqa: E402
 import room  # noqa: E402
@@ -125,6 +126,37 @@ def build_nemu():
 
 NEMU_FACES = {}
 NEMU_SPRITES = {}
+
+
+# ---------------------------------------------------------------- 海斗（第 2 章）
+def build_kaito():
+    """待機・歩き × 4 方向 × 帽子あり（kaito_*）／帽子なし（kaito_nocap_*）。ルリと同じく輪郭線なしなので clean_corners はかけない。"""
+    folder = os.path.join(TEX, "Characters", "Kaito")
+    if os.path.isdir(folder):
+        for name in os.listdir(folder):
+            if name.endswith(".png"):
+                os.remove(os.path.join(folder, name))   # 名前を変えたときに古い絵を残さない
+    return kaito.build(save)
+
+
+def build_kaito_preview(kaito_sheets, ruri_sheets):
+    """行 = 帽子あり・なし × 待機・歩き。左端にルリ（同じ動きの正面）を足元をそろえて置き、続けて 下・上・右・左 の 4 コマずつ。"""
+    bg = hex_to_rgba(RAMPS["night"][2])
+    pad, gap, cell_h = 2, 6, kaito.H
+    rows = [(hat, anim) for hat in kaito.HATS for anim in kaito.ANIMS]
+    width = pad + 16 + gap + len(kaito.DIRECTIONS) * (4 * (16 + pad) + gap)
+    img = Image.new("RGBA", (width, len(rows) * (cell_h + pad) + pad), bg)
+    for r, (hat, anim) in enumerate(rows):
+        bottom = pad + r * (cell_h + pad) + cell_h
+        ruri_img = ruri_sheets[(anim, "down")][0]
+        img.alpha_composite(ruri_img, (pad, bottom - ruri_img.height))
+        x = pad + 16 + gap
+        for d in kaito.DIRECTIONS:
+            for frame in kaito_sheets[(hat, anim, d)]:
+                img.alpha_composite(frame, (x, bottom - frame.height))
+                x += 16 + pad
+            x += gap
+    upscale(img, 6).save(os.path.join(PREVIEW, "kaito.png"))
 
 
 # ---------------------------------------------------------------- タイル（16x16）
@@ -636,6 +668,7 @@ def main():
     palette = build_palette()
     sheets = build_ruri()
     nemu = build_nemu()
+    kaito_sheets = build_kaito()   # 第 2 章の海斗
     tiles = build_tiles()
     props = build_props()
     m1 = m1_assets.build(save)
@@ -660,6 +693,7 @@ def main():
     build_ch1_preview(tiles, props, ch1, sheets, nemu, m1)
     build_npc_preview(people, m1, sheets)
     build_nemu_preview(nemu)
+    build_kaito_preview(kaito_sheets, sheets)
     build_ch1_rest_preview(more, interior, sheets, nemu, people, props)
     upscale(contact_sheet(list(faces.values()), hex_to_rgba(RAMPS["night"][2]), max_w=320), 4).save(
         os.path.join(PREVIEW, "faces.png"))

@@ -333,6 +333,1610 @@
   "reviewed": "v0.16（輪郭線なし）：目・ほお・口・組んだ手は形の細部。光の向き（茶）：杖は体の右側（影の側）なので暗い色の 1 ドットの線"
  },
  {
+  "file": "Characters/Kaito/kaito_idle_down_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    3.9
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_down_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    3.9
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_down_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.1,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    3.9
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_down_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    3.9
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_left_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#f2c9a8",
+   "#7a2340",
+   "#a8665a"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.9,
+    -7.7
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_left_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#f2c9a8",
+   "#7a2340",
+   "#a8665a"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.9,
+    -7.7
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_left_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#a8665a",
+   "#f2c9a8",
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.3,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.8,
+    -7.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_left_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#f2c9a8",
+   "#7a2340",
+   "#a8665a"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.9,
+    -7.7
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_right_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.5,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.1,
+    -16.3
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_right_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.5,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.1,
+    -16.3
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_right_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.1,
+    -16.9
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_right_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.5,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.1,
+    -16.3
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_up_0.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_up_1.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_up_2.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_idle_up_3.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_down_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_down_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_down_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 3.9,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.3
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_down_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_left_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#f2c9a8",
+   "#7a2340",
+   "#a8665a"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.0,
+    -1.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_left_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#f2c9a8",
+   "#7a2340",
+   "#a8665a"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.0,
+    -1.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_left_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#a8665a",
+   "#f2c9a8",
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.0,
+    -1.0
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_left_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#f2c9a8",
+   "#7a2340",
+   "#a8665a"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.0,
+    -1.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_right_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 2.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -8.9
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_right_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 2.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -8.9
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_right_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 2.7,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -9.8
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_right_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 2.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -8.9
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_up_0.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_up_1.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_up_2.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_idle_up_3.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_down_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_down_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.3
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_down_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_down_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -3.9
+   ],
+   "tee": [
+    -1.8,
+    -3.1
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_left_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#34366a"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 4.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    1.4,
+    -3.9
+   ],
+   "red": [
+    -1.1,
+    1.0
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_left_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#a8665a",
+   "#f2c9a8",
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.0,
+    -1.0
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_left_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 3,
+  "noisePercent": 4.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.9,
+    -2.9
+   ],
+   "tee": [
+    -0.6,
+    6.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_left_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#a8665a",
+   "#f2c9a8",
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.0,
+    -1.0
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_right_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#4d5291"
+  ],
+  "floatingAA": 8,
+  "noisePercent": 5.3,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.2,
+    -4.7
+   ],
+   "skin": [
+    5.4,
+    -2.3
+   ],
+   "tee": [
+    -2.7,
+    -0.5
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_right_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 2.7,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -9.8
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_right_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 6,
+  "noisePercent": 4.9,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.0,
+    -5.0
+   ],
+   "skin": [
+    3.6,
+    -2.8
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_right_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 2.7,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    0.5,
+    -9.8
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_up_0.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_up_1.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_up_2.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_nocap_walk_up_3.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 2.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_down_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    3.9
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_down_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    3.8
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_down_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    3.9
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_down_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 2,
+  "bandingPixels": 6,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.6,
+    -16.6
+   ],
+   "tee": [
+    -1.0,
+    4.0
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_left_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#34366a"
+  ],
+  "floatingAA": 4,
+  "noisePercent": 3.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    1.6,
+    -10.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_left_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#a8665a",
+   "#f2c9a8",
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.3,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.8,
+    -7.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_left_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 3,
+  "noisePercent": 3.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    1.5,
+    -8.2
+   ],
+   "tee": [
+    -0.6,
+    6.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_left_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 9,
+  "bandingColors": [
+   "#a8665a",
+   "#f2c9a8",
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.3,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    2.8,
+    -7.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_right_0.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#4d5291"
+  ],
+  "floatingAA": 7,
+  "noisePercent": 4.9,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.2,
+    -10.7
+   ],
+   "skin": [
+    5.4,
+    -2.3
+   ],
+   "tee": [
+    -2.7,
+    -0.5
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_right_1.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.1,
+    -16.9
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_right_2.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 5,
+  "noisePercent": 4.5,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -1.1,
+    -11.1
+   ],
+   "skin": [
+    3.6,
+    -2.8
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_right_3.png",
+  "group": "characters",
+  "colors": 18,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 5,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    -0.1,
+    -16.9
+   ],
+   "skin": [
+    4.5,
+    -3.1
+   ],
+   "tee": [
+    1.5,
+    -5.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_up_0.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_up_1.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_up_2.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
+  "file": "Characters/Kaito/kaito_walk_up_3.png",
+  "group": "characters",
+  "colors": 13,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 4,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "hair": [
+    3.3,
+    -8.2
+   ],
+   "skin": [
+    3.2,
+    -0.6
+   ]
+  },
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）"
+ },
+ {
   "file": "Characters/Keeper/keeper_idle_0.png",
   "group": "characters",
   "colors": 19,
