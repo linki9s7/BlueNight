@@ -370,7 +370,7 @@ namespace BlueNight.EditorTools
                 parts.Length > 3 && parts[3].Length > 0 ? parts[3] : null);
             runner.Play(new[] { line });
             type.GetField("shown", Private).SetValue(runner, (float)line.text.Length);
-            ((UnityEngine.UI.Text)type.GetField("bodyText", Private).GetValue(runner)).text = line.text;
+            ((UnityEngine.UI.Text)type.GetField("bodyText", Private).GetValue(runner)).text = BlueNight.Dialogue.DialogueRunner.ForDisplay(line.text);
             return "shown";
         }
 
