@@ -1,7 +1,8 @@
 """海斗（第 2 章、16x35 px、4 方向）：待機・歩き × 帽子あり（cap）／帽子なし（nocap）。
 
 試作 v8（Logs/ch2_work/chars/v8_kaito.py、口は smile。ユーザーが承認、2026-12-12）の歩く絵を、そのまま移したもの。
-画素は v8 の PNG と同じ（変えるときはユーザーに見せてから）。顔グラフィック（48x48）は別に作る。
+画素は v8 の PNG と同じ（変えるときはユーザーに見せてから）。
+顔グラフィック（48x48、4 表情 × 帽子あり／なし）はファイルの後半（portrait）。portrait.py が書き出す。
 
 ユーザーと決めたこと
 - 赤い野球帽を後ろ向きにかぶる（チャームポイント）。帽子が脱げる場面では、ツンツンの短い髪（nocap）。
@@ -30,7 +31,7 @@
   Y  ボール    y 縫い目（正面・後ろ）   x 縫い目（横）
 """
 
-from chara import Mat, Style, render
+from chara import Canvas, Mat, Style, render
 
 STYLE = Style("none", rim=True)
 W, H, FOOT = 16, 35, 33   # 絵の幅・高さ、くつの下の行
@@ -347,6 +348,217 @@ def build(save):
                 out[(hat, anim, d)] = [save(img, "Characters", "Kaito", f"{prefix}_{anim}_{d}_{i}.png")
                                        for i, img in enumerate(frames(anim, d, hat))]
     return out
+
+
+# ================================================================ 顔グラフィック（48x48、会話ウィンドウ）
+# 試作 v10 の E2（目を大きくした案。ユーザーが選んだ、2026-12-13）。鼻のばんそうこうは描かない（ユーザーの決定、2026-12-12）。
+# 画素は Logs/ch2_work/chars/v10_face_kaito_E2_*.png と同じ。表情の差は「眉・目・口」の 3 か所だけで付ける。
+#   normal   ：口を閉じた、口角の上がった小さな笑い（歩く絵と同じ口）。眉はゆるい弧
+#   smile    ：眉を上げ、下まぶたが上がった目、口を大きく開けて八重歯
+#   wince    ：右ひじが痛んだ一瞬。向かって左の目を「>」につぶり、右の目は細く。食いしばった歯、こめかみに汗、眉間のしわ、
+#              つぶった目の下に力の入った線（「>」がウインクに見えないように。試作では wince_c）
+#   downcast ：笑顔が消えた顔。まぶたが重く下りた伏し目、眉間が上がる。口は閉じた平らな線（泣き顔にしない）
+# 記号（顔）：H 髪  h 髪のつや  k 刈り上げ（暗い髪）  S 肌  n・m 影の肌（鼻・まぶた・口の線）  q 眉  r ほお
+#   E まつげ・まぶた  e 目のつや・汗  g 汗の影  i・I・o ひとみ（こはく、暗 → 明）  M 口の中  W 歯
+#   C 帽子  c 帽子のボタン・つや  d 帽子のぬい目・つば  w 帽子の白いベルト  x 留め金  J ジャージ  T T シャツ
+FACE_EXPRESSIONS = ("normal", "smile", "wince", "downcast")
+FACE_MATS = {
+    "H": Mat("hair2", "hair1", "hair3", group="Hhkg", d=3),
+    "S": Mat("skin1", "skin0", "skin2", group="SEeiIomnqrWM", d=2),
+    "C": Mat("red1", "red0", "red2", group="Ccdwx", d=3),
+    "J": Mat("red1", "red0", "red2", group="JT", d=3),
+    "T": Mat("tee2", "tee1", "tee3", group="TJO", d=2),
+    "W": Mat("tee3", "tee2", "tee3", group="Wo", d=2),
+}
+FACE_DIRECT = {"E": "hair0", "e": "moon3", "g": "hair0", "i": "amber0", "I": "amber1", "o": "amber2", "q": "hair1",
+               "k": "hair1", "h": "hair3", "c": "red2", "d": "red0", "n": "skin0", "m": "skin0", "r": "blush0",
+               "M": "brown0", "w": "tee3", "x": "stone4"}
+SHOULDERS = [(1, 47), (5, 41), (15, 37), (33, 37), (43, 41), (47, 47)]
+
+# 目（7 幅）：(向かって左, 向かって右)。左の目は x=15、右の目は x=26、上の行は y=21。上まぶたは濃い 1 本の線
+FACE_EYES = {
+    "normal": ([   # つや（e）3 ドット、明るいこはく（o）4 ドット
+        "..EEEEE",
+        ".EeeiiE",
+        "E.eiIIE",
+        "E.iIooE",
+        "..iIoo.",
+        "...II..",
+    ], [
+        "EEEEE..",
+        "EeeiiE.",
+        "EeiII.E",
+        "EiIoo.E",
+        ".iIoo..",
+        "..II...",
+    ]),
+    "smile": ([   # 下まぶた（n）が上がる
+        "..EEEEE",
+        ".EeeiiE",
+        "E.eiIoE",
+        "E.iIoo.",
+        "..nnnn.",
+        ".......",
+    ], [
+        "EEEEE..",
+        "EeeiiE.",
+        "EeiIo.E",
+        ".iIoo.E",
+        ".nnnn..",
+        ".......",
+    ]),
+    "downcast": ([   # まぶたが重く下りる：上の線が 1 行下がって 2 行の太さ、つやは 1 ドット
+        ".......",
+        "..EEEEE",
+        ".EEEEEE",
+        "E.eiIIE",
+        "..iIoo.",
+        "...II..",
+    ], [
+        ".......",
+        "EEEEE..",
+        "EEEEEE.",
+        "EeiII.E",
+        ".iIoo..",
+        "..II...",
+    ]),
+    "wince": ([   # 向かって左：「>」にぎゅっとつぶる
+        "EE.....",
+        "..EEE..",
+        "....EEE",
+        "..EEE..",
+        "EE.....",
+        ".......",
+    ], [          # 向かって右：まぶたが下りて細い。ひとみは右ひじ（向かって左）へ
+        ".......",
+        ".......",
+        "EEEEEE.",
+        "EiIoo.E",
+        ".iIoo..",
+        ".nnn...",
+    ]),
+}
+# 眉（6 幅）：(向かって左, 向かって右, 上の行の y)
+FACE_BROWS = {
+    "normal": ([".qqqq.", "q....."], [".qqqq.", ".....q"], 18),        # ゆるい弧、目じり側へ少し下がる
+    "smile": ([".qqqq.", "q....q"], [".qqqq.", "q....q"], 17),
+    "wince": (["qqqq..", "...qqq", "......"], ["......", "qq....", "..qqqq"], 17),   # 左はつぶった目の上へ下がる。右は困り眉
+    "downcast": (["....qq", "qqqq.."], ["qq....", "..qqqq"], 18),      # 眉間が上がる
+}
+# 口：(記号の図, 左上の x, y)
+FACE_MOUTHS = {
+    "normal": (["m.....m",
+                ".mmmmm."], 21, 31),           # 閉じた口、両方の口角が 1 ドット上がる
+    "smile": (["m........m",
+               ".mWWWWWWm.",
+               "..MWMMMM..",
+               "...MrrM...",
+               "....nn...."], 19, 30),         # 大きく開けて八重歯
+    "wince": ([".MMMMMMM.",
+               "MWWWWWWWM",
+               "mMMMMMMMm"], 20, 30),          # 食いしばった歯「イーッ」
+    "downcast": ([".mmmm."], 21, 32),          # 平らな閉じた口。口のまわりに点を置かない
+}
+SWEAT = [".e", "ee", "eg"]             # こめかみの汗（つやは左上）
+SWEAT_BIG = [".e", "ee", "ee", "eg"]   # しかめ顔で 1 ドット大きく、肌の上（こめかみ）へ
+
+
+def _face_base(c):
+    c.rect((21, 30, 27, 40), "S")                               # 首
+    c.ellipse((9, 20, 14, 29), "S")                             # 耳
+    c.ellipse((34, 20, 39, 29), "S")
+    c.ellipse((13, 8, 35, 32), "S")                             # 顔（幅 22。ルリと同じ）
+    c.poly([(13, 24), (35, 24), (32, 32), (28, 36), (20, 36), (16, 32)], "S")   # あごを締める
+
+
+def _clothes(c):
+    """前を開けたえんじのジャージ、白い T シャツ。"""
+    c.poly(SHOULDERS, "J")
+    c.poly([(18, 37), (30, 37), (31, 47), (17, 47)], "T")
+    c.rect((20, 36, 28, 38), "T")
+    c.poly([(14, 39), (18, 35), (20, 39), (19, 47), (16, 47)], "J")     # 立ちえり（開いている）
+    c.poly([(34, 39), (30, 35), (28, 39), (29, 47), (32, 47)], "J")
+
+
+def _cap_back(c):
+    """後ろ向きの赤い帽子。"""
+    c.ellipse((11, 4, 37, 28), "H")
+    c.ellipse((14, 9, 35, 36), "S", only="H")
+    c.rect((12, 15, 14, 21), "H")                               # 帽子の下の短い髪（耳の上）
+    c.rect((34, 15, 36, 21), "H")
+    c.line([(12, 16), (12, 20)], "k", only="H")
+    c.line([(36, 16), (36, 20)], "k", only="H")
+    c.poly([(36, 8), (41, 7), (41, 9), (37, 11)], "d")          # つばの先が右うしろにのぞく
+    keep = [row[:] for row in c.g]
+    c.ellipse((10, 1, 38, 30), "C", only=".HSd")
+    for y in range(16, 48):
+        c.g[y] = keep[y]
+    c.rect((10, 14, 38, 15), "C", only=".HS")
+    c.line([(24, 2), (17, 14)], "d", only="C")                  # 帽子のぬい目
+    c.line([(24, 2), (31, 14)], "d", only="C")
+    c.poly([(19, 16), (19, 12), (21, 10), (24, 9), (27, 10), (29, 12), (29, 16)], "H")   # アジャスターの穴
+    c.line([(20, 11), (23, 10)], "h", only="H")
+    c.rect((19, 13, 29, 13), "w")                               # 白いベルト
+    c.rect((26, 13, 27, 13), "x")                               # 留め金
+    c.poly([(20, 14), (29, 14), (28, 18), (26, 16), (24, 20), (22, 16), (20, 18)], "H")  # はみ出す前髪の房
+    c.line([(23, 15), (22, 17)], "k", only="H")
+    c.line([(26, 15), (27, 16)], "k", only="H")
+    c.rect((23, 1, 25, 2), "c")                                 # ボタン
+    c.line([(13, 9), (16, 6), (20, 4)], "c", only="C")          # つや（左上）
+
+
+def _spiky(c):
+    """帽子が脱げたときのツンツンの短い髪。"""
+    c.ellipse((12, 5, 36, 26), "H")
+    for pts in ([(14, 10), (12, 0), (20, 7)], [(18, 7), (21, -2), (25, 6)], [(24, 6), (30, -1), (31, 8)],
+                [(30, 8), (38, 3), (35, 12)]):
+        c.poly(pts, "H")
+    c.ellipse((14, 11, 34, 36), "S", only="H")
+    c.rect((13, 13, 35, 14), "H", only="S")
+    c.poly([(17, 14), (21, 14), (19, 17)], "H")
+    c.poly([(26, 14), (30, 14), (29, 16)], "H")
+    c.rect((12, 15, 14, 23), "k")                               # 刈り上げのもみあげ
+    c.rect((34, 15, 36, 23), "k")
+    for pts in ([(20, 7), (22, 12)], [(25, 6), (26, 12)], [(31, 8), (31, 12)]):   # 房の間の暗い筋
+        c.line(pts, "k", only="H")
+    c.line([(14, 10), (14, 6)], "h", only="H")
+    c.line([(19, 6), (21, 2)], "h", only="H")
+    c.line([(25, 5), (28, 1)], "h", only="H")
+
+
+def _face_features(c, expr):
+    bl, br, by = FACE_BROWS[expr]
+    c.stamp(bl, 16, by)
+    c.stamp(br, 26, by)
+    el, er = FACE_EYES[expr]
+    c.stamp(el, 15, 21)
+    c.stamp(er, 26, 21)
+    c.stamp(["n"], 25, 28)                                      # 鼻の横の短い影
+    c.stamp(["rr"], 16, 29)
+    c.stamp(["rr"], 31, 29)
+    m, x, y = FACE_MOUTHS[expr]
+    c.stamp(m, x, y)
+    if expr == "wince":
+        c.stamp(SWEAT, 32, 17)
+        c.stamp(["n", "n"], 23, 18)                             # 眉間のしわ
+        c.stamp(["nnnn"], 15, 26)                               # つぶった目の下の、力の入った線（ほおが押し上がる）
+        c.stamp(SWEAT_BIG, 33, 17)
+
+
+def portrait_rows(expression="normal", hat="cap"):
+    c = Canvas(48, 48)
+    _clothes(c)
+    _face_base(c)
+    if hat == "cap":
+        _cap_back(c)
+    else:
+        _spiky(c)
+    _face_features(c, expression)
+    return c.rows()
+
+
+def portrait(expression="normal", hat="cap"):
+    return render(portrait_rows(expression, hat), FACE_MATS, FACE_DIRECT, STYLE)
 
 
 if __name__ == "__main__":
