@@ -8,7 +8,8 @@
 体は部品（頭・胴・もも・すね・腕・こぶし）を組んで姿勢を作る。全部のコマを同じ 32x52 のキャンバスに描き、
 足元の中心（取り込みのピボット＝下の中央）を全コマでそろえる（走っている時に左右にがたつかない）。
 
-髪：毛先 5 本。根元の位置と本数はどの向き・姿でも同じ。止まっている時は上へ立ち、走る時は後ろへなびく（炎が風を受ける）。
+横向きの髪：毛先 5 本。止まっている時は上へ立ち（横へ開くと手のひらに見えた）、走る時は v3 の走る絵（ユーザーが選んだ案 2）の、
+とがった毛先が後ろ上へ広がる。
 正面・後ろ姿は、本人の髪のツンツン（左・まん中・右）を細く長くしたもの（v3 の髪②）。
 
 コマ（shadow_kaito_*）：
@@ -24,6 +25,7 @@ import math
 from PIL import Image, ImageDraw
 
 import kaito
+from pixel_check import clean_corners
 from palette import RAMPS, hex_to_rgba
 
 W, H = 32, 52                 # キャンバス（全コマ共通）
@@ -148,14 +150,20 @@ def render(pose, wobble=0, bright=False):
 
 
 # ---------------------------------------------------------------- 髪
-# 横向きの毛先 5 本：根元（頭の絵の中の位置）と、止まっている時／走る時の向き（度。0＝右、-90＝上）と長さ
-SIDE_SPIKES = [  # (根元 x, y,  立つ向き, 立つ長さ,  なびく向き, なびく長さ)
-    # 立つ時は上向きにまとめる（横へ大きく開くと、開いた手のひらに見えた）。なびく時は 1 本ずつ向きをずらして先を離す
-    (11, 4, -78, 4, -112, 4),     # 前
-    (8, 3, -92, 6, -138, 7),      # まん中：いちばん長い
-    (5, 4, -108, 5, -160, 8),
-    (3, 6, -128, 3, -178, 6),
-    (2, 9, -160, 2, -200, 4),     # えりあし
+# 横向きの毛先 5 本。止まっている時は上へ立ち、走る時は後ろ上へ広がる
+SIDE_SPIKES = [  # 止まっている時：(根元 x, y, 向き（度。0＝右、-90＝上）, 長さ)。上向きにまとめる（横へ大きく開くと、開いた手のひらに見えた）
+    (11, 4, -78, 4),     # 前
+    (8, 3, -92, 6),      # まん中：いちばん長い
+    (5, 4, -108, 5),
+    (3, 6, -128, 3),
+    (2, 9, -160, 2),     # えりあし
+]
+RUN_SPIKES = [  # 走る時：v3 の走る絵（ユーザーが選んだ案 2）の、とがった毛先 5 本。(根元, 折れる所, 先)
+    ((10, 3), (10, 0), (11, -2)),
+    ((7, 3), (5, -1), (4, -3)),
+    ((4, 4), (1, 1), (-1, 0)),
+    ((3, 7), (0, 5), (-3, 5)),
+    ((3, 10), (0, 10), (-2, 11)),
 ]
 
 
@@ -171,16 +179,24 @@ def spike(p, root, angle, length, base=3):
     p.add(*tip)
 
 
-def side_head(p, x0, y0, blow=0.0, grow=0, eye=True):
-    """横向き（右）の頭。blow 0＝髪が立つ、1＝後ろへなびく。grow で毛先をのばす（ため・驚き）。"""
+def side_head(p, x0, y0, grow=0, eye=True):
+    """横向き（右）の止まっている頭。毛先は上へ立つ。grow で毛先をのばす（ため・驚き）。"""
     p.rows(SIDE[:16], x0, y0, keep=lambda x, y: y <= 15 and not (y == 3))   # 本人の小さいツンツン（3 行目）は毛先に置きかえる
-    for (rx, ry, a0, l0, a1, l1) in SIDE_SPIKES:
-        angle = a0 + (a1 - a0) * blow
-        length = l0 + (l1 - l0) * blow + grow
-        spike(p, (x0 + rx, y0 + ry), angle, length)
+    for (rx, ry, angle, length) in SIDE_SPIKES:
+        spike(p, (x0 + rx, y0 + ry), angle, length + grow)
     if eye:
         p.add(x0 + 11, y0 + 8, glow=True)
         p.add(x0 + 12, y0 + 8, glow=True)
+
+
+def run_head(p, x0, y0, sway):
+    """横向き（右）の走る頭：とがった毛先が後ろ上へ広がる（根元 2 ドット → 先 1 ドット、途中で折れる）。sway で毛先を 1 ドットゆらす。"""
+    p.rows(SIDE[:16], x0, y0, keep=lambda x, y: y <= 15 and y != 3)
+    for (bx, by), (mx, my), (tx, ty) in RUN_SPIKES:
+        p.line((x0 + bx, y0 + by), (x0 + mx, y0 + my), 2)
+        p.line((x0 + mx, y0 + my), (x0 + tx - sway, y0 + ty - sway), 1)
+    p.add(x0 + 11, y0 + 8, glow=True)
+    p.add(x0 + 12, y0 + 8, glow=True)
 
 
 # 正面・後ろ姿の毛先：本人の 3 本（左・まん中・右）を細く長く＋間に 2 本（v3 の髪②）
@@ -308,44 +324,52 @@ def leg(p, hip, knee, ankle, toe, dy=0):
 
 
 def arm(p, shoulder, elbow, hand, dy=0, ball=False):
-    if ball:                      # ボールは奥の手：体より先に手の位置を決め、体に重なる所は隠す
-        p.ball(*P(*hand, dy), behind=True)
+    """上腕 3・前腕 2 ドット。ball：こぶしの代わりに光るボール（前へ出た手に持つ）。"""
     p.limb([P(*shoulder, dy), P(*elbow, dy), P(*hand, dy)], [3, 2])
-    if not ball:
-        hx, hy = P(*hand, dy)
+    hx, hy = P(*hand, dy)
+    if ball:
+        p.ball(hx, hy)
+    else:
         p.disc(hx - 1, hy - 1, 3, 3)
 
 
-# 走り：上体を大きく前へ（肩が腰より 6 ドット前）。脚 3 姿（着地・沈む・浮く）× 2（腕が入れかわる。ボールは奥の手）
-RUN_LEGS = {
-    "contact": (0, [((1, -10), (6, -5), (8, -1), (10, 0)), ((-3, -10), (-7, -5), (-11, -1), (-12, 0))]),
-    "down": (1, [((0, -10), (3, -6), (1, -2), (4, -1)),   # 沈む：体は 1 下がるが、足は地面のまま
-                   ((-3, -10), (-7, -4), (-12, -6), (-13, -4))]),
-    "pass": (-1, [((-2, -10), (-4, -5), (-8, -1), (-9, 0)), ((1, -10), (7, -8), (6, -2), (7, -1))]),   # 浮く（頭の上下は 1 ドットまで）
-}
-RUN_ARMS = {   # 前へ振った腕・後ろへ振った腕（肩・ひじ・手）
-    "contact": (((5, -16), (8, -12), (11, -14)), ((3, -16), (-3, -16), (-5, -13))),
-    "down": (((5, -16), (8, -12), (10, -15)), ((3, -16), (-2, -15), (-4, -12))),
-    "pass": (((5, -16), (6, -12), (9, -11)), ((3, -16), (0, -13), (-1, -10))),
-}
+# 走り（案 2。ユーザーが 3 案から選んだ）：ユーザーが見て全コマへ進めた v3 の走る絵を 6 コマにのばしたもの。
+# - 体つきは v3（もも 4・すね 3・上腕 3・前腕 2、前のこぶしに光るボール、後ろへけり上げた足）。傾きは肩が腰より 5 ドット前
+# - 首のくびれ（肩より細い首）と、背中の後ろへ出る後ろのひじ
+# - 足の長さは立ち姿と同じ（腰は地面から 9 ドット上）。けり出し → 閉じる（ひざを前へ高く）→ 開く（浮く）を 2 回
+RUN_LEAN = 5
+RUN_SIDE = [  # (上下, 前の足, 後ろの足, 前の腕, 後ろの腕)。足は（腰・ひざ・足首・つま先）、腕は（肩・ひじ・こぶし）
+    # 0：けり出し（v3 の走る絵の形）。前の足は前下へ着き、後ろの足はけり上げる
+    (0, ((1, -9), (6, -6), (7, -1), (9, 0)), ((-2, -9), (-6, -4), (-12, -6), (-13, -7)),
+     ((6, -16), (8, -12), (11, -14)), ((2, -16), (-4, -16), (-6, -13))),
+    # 1：閉じる。軸足はまっすぐ体の下、もう片方のひざを前へ高く上げる。腕を大きく振る
+    (0, ((0, -9), (0, -5), (0, -1), (2, 0)), ((1, -9), (7, -9), (6, -3), (7, -3)),
+     ((6, -16), (9, -13), (12, -16)), ((2, -16), (-5, -16), (-8, -12))),
+    # 2：開く（浮く）。前のももは前下へ、後ろの足は後ろへ流れてすねが上がる
+    (-1, ((1, -9), (6, -5), (8, -1), (10, -1)), ((-2, -9), (-6, -6), (-11, -9), (-12, -10)),
+     ((6, -16), (8, -12), (11, -13)), ((2, -16), (-4, -15), (-6, -12))),
+]
 
 
-def run_side_pose(phase, ball_forward, i):
-    dy, legs = RUN_LEGS[phase]
+def run_side_pose(i):
+    """横向き（右）の走り i コマ目。3〜5 は 0〜2 と同じ足の形（影は左右の足の区別が無い）で、腕と髪のゆれが入れかわる。"""
+    dy, front, back, farm, barm = RUN_SIDE[i % 3]
+    if i >= 3:   # 後半は腕が入れかわったぶん、こぶしを 1 ドットずらす
+        farm = (farm[0], farm[1], (farm[2][0] - 1, farm[2][1] + 1))
+        barm = (barm[0], (barm[1][0] + 1, barm[1][1]), barm[2])
     p = Pose()
-    side_head(p, AX - 3, GY - 33 + dy, blow=1.0, grow=i % 2)    # 毛先が 1 コマおきに 1 ドットゆらぐ
-    side_torso(p, 6, -18 + dy, -9 + dy)
-    for hip, knee, ankle, toe in legs:
+    run_head(p, AX - 4, GY - 34 + dy, i % 2)
+    p.line(P(3, -18, dy), P(5, -18, dy), 1)                  # 首（肩より細い）
+    side_torso(p, RUN_LEAN, -17 + dy, -9 + dy)
+    for hip, knee, ankle, toe in (front, back):
         leg(p, hip, knee, ankle, toe, dy)
-    fwd, back = RUN_ARMS[phase]
-    arm(p, *fwd, dy=dy, ball=ball_forward)
-    arm(p, *back, dy=dy, ball=not ball_forward)
+    arm(p, *barm, dy=dy)                                       # 後ろの腕（奥）
+    arm(p, *farm, dy=dy, ball=True)                            # 前の腕：光るボール
     return p
 
 
 def run_side_frames():
-    order = [("contact", False), ("down", False), ("pass", False), ("contact", True), ("down", True), ("pass", True)]
-    return [run_side_pose(phase, ball, i) for i, (phase, ball) in enumerate(order)]
+    return [run_side_pose(i) for i in range(6)]
 
 
 def corner_side_poses():
@@ -354,7 +378,7 @@ def corner_side_poses():
     poses = []
     # 0：セット。まっすぐ立ち、足は肩幅、両手は胸の前（胴の中。すき間からボールが少し光る）
     p = Pose()
-    side_head(p, AX - 7, GY - 34, blow=0.0, grow=0)
+    side_head(p, AX - 7, GY - 34, grow=0)
     side_torso(p, 0)
     leg(p, (-2, -9), (-2, -5), (-2, -1), (0, 0))
     leg(p, (2, -9), (3, -5), (3, -1), (5, 0))
@@ -363,7 +387,7 @@ def corner_side_poses():
     poses.append(p)
     # 1：ももを上げる途中（ひざは腰の高さ、前へ）
     p = Pose()
-    side_head(p, AX - 8, GY - 34, blow=0.0, grow=1)
+    side_head(p, AX - 8, GY - 34, grow=1)
     side_torso(p, -1)
     leg(p, (-1, -9), (-1, -5), (-1, -1), (2, 0))
     p.limb([P(2, -11), P(7, -11), P(6, -4)], [4, 3])
@@ -373,7 +397,7 @@ def corner_side_poses():
     poses.append(p)
     # 2：足を上げきる（v3 の形）。上体を後ろへ反らし、ももを前上へ、すねは下へたらす
     p = Pose()
-    side_head(p, AX - 9, GY - 34, blow=0.0, grow=2)
+    side_head(p, AX - 9, GY - 34, grow=2)
     side_torso(p, -2)
     leg(p, (-1, -9), (-1, -5), (-1, -1), (2, 0))
     p.limb([P(2, -12), P(10, -16), P(10, -8)], [4, 3])
@@ -422,7 +446,8 @@ def frames():
         "move_down_": run_front_frames("down"),
         "move_up_": run_front_frames("up"),
         "move_right_": [render(p) for p in right_run],
-        "move_left_": mirrored(right_run),
+        # 左向きの走り：段差を取った右向きの絵をそのまま左右反転（ユーザーが選んだ案 2 の絵と画素まで同じにする）
+        "move_left_": [clean_corners(render(p), RIM_COLORS)[0].transpose(Image.FLIP_LEFT_RIGHT) for p in right_run],
         "corner_down_": corner_front_frames("down"),
         "corner_up_": corner_front_frames("up"),
         "corner_right_": [render(p) for p in right_corner],

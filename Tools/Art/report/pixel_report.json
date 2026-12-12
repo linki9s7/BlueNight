@@ -9198,14 +9198,16 @@
   "colors": 4,
   "offPalette": [],
   "doubles": 0,
-  "banding": 0,
-  "bandingPixels": 0,
-  "bandingColors": [],
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#cfe8ff"
+  ],
   "floatingAA": 0,
   "noisePercent": 0.0,
   "ditherPercent": 0.0,
   "lightWrong": {},
-  "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
+  "reviewed": "帯（1 本・3 ドット）：前のこぶしの光るボールが、ふちの色が上（水色）から下（明るい水色）へ切りかわる高さにあるため。陰影の帯ではない ／ 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
  },
  {
   "file": "Characters/Shadows/shadow_kaito_move_left_2.png",
@@ -9288,14 +9290,16 @@
   "colors": 4,
   "offPalette": [],
   "doubles": 0,
-  "banding": 0,
-  "bandingPixels": 0,
-  "bandingColors": [],
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#cfe8ff"
+  ],
   "floatingAA": 0,
   "noisePercent": 0.0,
   "ditherPercent": 0.0,
   "lightWrong": {},
-  "reviewed": "光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
+  "reviewed": "帯（1 本・3 ドット）：前のこぶしの光るボールが、ふちの色が上（水色）から下（明るい水色）へ切りかわる高さにあるため。陰影の帯ではない ／ 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない"
  },
  {
   "file": "Characters/Shadows/shadow_kaito_move_right_2.png",

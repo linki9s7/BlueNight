@@ -502,13 +502,13 @@
 | Characters/Shadows/shadow_kaito_move_down_4.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_down_5.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_left_0.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
-| Characters/Shadows/shadow_kaito_move_left_1.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
+| Characters/Shadows/shadow_kaito_move_left_1.png | 4 |  | 0 | 1/3 | 0 | 0.0 | 0.0 |  | 帯（1 本・3 ドット）：前のこぶしの光るボールが、ふちの色が上（水色）から下（明るい水色）へ切りかわる高さにあるため。陰影の帯ではない ／ 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_left_2.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_left_3.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_left_4.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_left_5.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_right_0.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
-| Characters/Shadows/shadow_kaito_move_right_1.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
+| Characters/Shadows/shadow_kaito_move_right_1.png | 4 |  | 0 | 1/3 | 0 | 0.0 | 0.0 |  | 帯（1 本・3 ドット）：前のこぶしの光るボールが、ふちの色が上（水色）から下（明るい水色）へ切りかわる高さにあるため。陰影の帯ではない ／ 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_right_2.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_right_3.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
 | Characters/Shadows/shadow_kaito_move_right_4.png | 4 |  | 0 | 0/0 | 0 | 0.0 | 0.0 |  | 光の向き：逃げた影の水色のふちは影そのものが光っている色で、陰影ではない |
