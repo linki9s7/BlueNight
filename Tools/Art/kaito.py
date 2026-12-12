@@ -338,8 +338,277 @@ def frames(anim, direction, hat="cap"):
     return [to_image(compose(direction, hat, p, lift, a)) for (p, lift, a) in FRAMES[(anim, direction)]]
 
 
+# ================================================================ 走る（6 コマ、ルリの run と同じコマ数）
+# 終章の朝のジョギング（父と並んで、気持ちよく走る）と第 2 章で使う。全力疾走ではない。
+# 写真（Muybridge の走る男の連続写真・塁間を走る野球選手。監督が見た所見）から：
+# - 胴の前への傾きは小さく、頭は肩の上：横向きは頭だけ 1 ドット前へ（倒しすぎると頭と胴がつながって生き物に見えた＝影の学び）。
+# - ひじは 90 度に曲げ、こぶしが胸と腰の間を前後に行き来する。腕は 2 本とも見える（奥の腕は暗い色）。
+# - 足は「開く形」（前のももが前、後ろの足はすねが上がる）と「閉じる形」（片足が体の下、もう片方のひざが前へ上がる）が交互。
+# - 正面・後ろからは、ひじを曲げた腕が前後し、上げた足のひざ（正面）や足の裏（後ろ）が見える。体は左右にゆれない。
+# 大きさは歩く絵と同じ（頭〜足の高さを変えない）。上下の動きは 1 ドットまで（浮くコマで全身が 1 ドット上がる）。
+# ボールは歩く絵と同じく左手に持つ（正面は画面右、後ろは画面左、右向きは奥の手、左向きは手前の手）。
+# ジャージの前を開けているので、横向きではすそがうしろへ 1〜2 ドットなびく。
+
+# 横向き（右向き）の脚 10 行。Q 手前の脚（明るい）、R 奥の脚（暗い）
+RUN_LEGS_RIGHT = {
+    "open_a": [            # 手前の脚が前で着地、奥の脚はうしろでひざを曲げ、すねが上がる
+        ".....RQQQ.......",
+        "....RRQQQQ......",
+        "...RRR..QQQ.....",
+        "ffRRR....QQQ....",
+        "ffRR.....QQQ....",
+        "..........QQQ...",
+        "..........QQQ...",
+        "..........QQQ...",
+        "..........FFF...",
+        "..........FFFFF.",
+    ],
+    "open_b": [            # 奥の脚が前で着地、手前の脚がうしろ
+        ".....QQQR.......",
+        "....QQQRRR......",
+        "...QQQ..RRR.....",
+        "FQQQ.....RRR....",
+        "FFQQ.....RRR....",
+        "..........RRR...",
+        "..........RRR...",
+        "..........RRR...",
+        "..........fff...",
+        "..........fffff.",
+    ],
+    "close_a": [           # 手前の脚が体の下で地面につき、奥の脚のひざが前へ上がる
+        ".....QQQRR......",
+        ".....QQQRRRR....",
+        ".....QQQ.RRRR...",
+        ".....QQQ..RRR...",
+        ".....QQQ..RRR...",
+        ".....QQQ..fff...",
+        ".....QQQ..ffff..",
+        ".....QQQ........",
+        ".....FFF........",
+        ".....FFFFF......",
+    ],
+    "close_b": [           # 奥の脚が体の下、手前の脚のひざが前へ上がる
+        ".....RRQQQ......",
+        ".....RRRQQQQ....",
+        ".....RRR.QQQQ...",
+        ".....RRR..QQQ...",
+        ".....RRR..QQQ...",
+        ".....RRR..FFF...",
+        ".....RRR..FFFF..",
+        ".....RRR........",
+        ".....fff........",
+        ".....fffff......",
+    ],
+}
+# 手前の腕（右向き＝右腕、サポーター付き）。ひじを 90 度に曲げる
+RUN_ARM_RIGHT = {
+    "fwd": [(6, 1, "L"), (7, 1, "L"), (6, 2, "L"), (7, 2, "L"), (7, 3, "L"), (8, 3, "L"),
+            (8, 4, "K"), (9, 4, "K"), (10, 3, "a"), (11, 3, "S"), (10, 4, "a"), (11, 4, "S")],   # こぶしは胸の前
+    "mid": [(6, 1, "L"), (7, 1, "L"), (6, 2, "L"), (7, 2, "L"), (6, 3, "L"), (7, 3, "L"),
+            (6, 4, "K"), (7, 4, "K"), (8, 5, "a"), (9, 5, "S"), (8, 4, "a"), (9, 4, "S")],     # ひじは体の横、こぶしは腰の前
+    "back": [(6, 1, "L"), (7, 1, "L"), (5, 2, "L"), (6, 2, "L"), (4, 3, "L"), (5, 3, "L"),
+             (2, 4, "K"), (3, 4, "K"), (2, 5, "a"), (3, 5, "S"), (3, 6, "a"), (4, 6, "S")],    # ひじは背中のうしろ
+}
+
+
+def _left_arm(coords):
+    """右向きの腕の図を左向きへ写す：x を反転し、光の側（画面左）の肌を a、ほかを S にする。サポーターは付けない。"""
+    out = [(15 - x, y, "L" if ch == "K" else ch) for (x, y, ch) in coords]
+    skin_rows = {}
+    for (x, y, ch) in out:
+        if ch in "Sa":
+            skin_rows.setdefault(y, []).append(x)
+    return [(x, y, ("a" if x == min(skin_rows[y]) else "S") if ch in "Sa" else ch) for (x, y, ch) in out]
+
+
+RUN_ARM_LEFT = {k: _left_arm(v) for k, v in RUN_ARM_RIGHT.items()}
+# 奥の腕（暗いそで l・暗い手 n）。右向きでは左手＝ボールを持つ。手前の腕と逆に振れる。(図, 左上の x, 胴からの y)
+RUN_FAR_RIGHT = {
+    "fwd": [(["ll.", ".nn"], 10, 3), (BALL_SIDE, 11, 5)],      # 体の前へ：胸の前のこぶしと球
+    "back": [(["ll", "nn"], 2, 3), (BALL_SIDE, 0, 5)],          # 背中のうしろ
+    "mid": [],                                                  # 体にかくれる
+}
+RUN_FAR_LEFT = {        # 左向きの奥の腕は右腕（サポーター付き、ボールなし）
+    "fwd": [(["..l", "nn."], 3, 3)],
+    "back": [(["ll", "nn"], 12, 3)],
+    "mid": [],
+}
+# 横向きのコマ：(脚, 全身を上げる, 手前の腕, 奥の腕, すそのなびき)
+RUN_SIDE = [
+    ("open_a", 0, "back", "fwd", 1),
+    ("close_a", 0, "mid", "mid", 1),
+    ("open_b", 1, "fwd", "back", 2),    # 浮く
+    ("open_b", 0, "fwd", "back", 1),
+    ("close_b", 0, "mid", "mid", 1),
+    ("open_a", 1, "back", "fwd", 2),    # 浮く
+]
+
+# 正面・後ろ：脚 10 行。上げた足はひざが前へ出るぶん短く見える（high は 3 行、low は 2 行上がる）
+_SHOE_D = ("FFF", "FFFF")
+
+
+def _front_legs(raised, rows_up, back=False):
+    """raised：上げる脚（"l" 画面左／"r" 画面右）。正面はつま先が外へ出たくつ、後ろはかかとのくつ（足の裏）。"""
+    lx, rx = 4, 9
+    g = [["."] * W for _ in range(10)]
+    for side, x in (("l", lx), ("r", rx)):
+        up = rows_up if side == raised else 0
+        leg_end = 8 - up
+        for y in range(leg_end):
+            for i in range(3):
+                g[y][x + i] = "Q"
+        if back:
+            shoe = ["FFF", "FFF"]
+            sx = [x, x]
+        else:
+            shoe = ["FFF", "FFFF"]
+            sx = [x, x - 1] if side == "l" else [x, x]
+        for j in range(2):
+            for i, ch in enumerate(shoe[j]):
+                g[leg_end + j][sx[j] + i] = ch
+    return ["".join(r) for r in g]
+
+
+# 正面の腕（胴からの座標）。画面左＝右腕（サポーター）、画面右＝左腕（ボール）
+_ARM_L_CLEAR = [(x, y, ".") for x in (1, 2, 3) for y in range(1, 8)]
+_ARM_R_CLEAR = [(x, y, ".") for x in (12, 13, 14) for y in range(1, 8)]
+RUN_ARM_FRONT_L = {
+    # 前へ：こぶしが手前に来て、体の前（内側）の腰の高さに見える
+    "fwd": _ARM_L_CLEAR + [(2, 1, "L"), (3, 1, "L"), (1, 2, "L"), (2, 2, "L"), (3, 2, "L"), (1, 3, "L"), (2, 3, "L"),
+                           (1, 4, "K"), (2, 4, "K"), (2, 5, "a"), (3, 5, "S"), (3, 6, "S")],
+    # 体の横：ひじを曲げ、手は腰の上
+    "mid": _ARM_L_CLEAR + [(2, 1, "L"), (3, 1, "L"), (1, 2, "L"), (2, 2, "L"), (3, 2, "L"), (1, 3, "L"), (2, 3, "L"),
+                           (1, 4, "K"), (2, 4, "K"), (1, 5, "a"), (2, 5, "S"), (1, 6, "a"), (2, 6, "S")],
+    # うしろへ：ひじが外へ張り、手は体のうしろにかくれる
+    "back": _ARM_L_CLEAR + [(2, 1, "L"), (3, 1, "L"), (1, 2, "L"), (2, 2, "L"), (3, 2, "L"), (0, 3, "L"), (1, 3, "L"),
+                            (0, 4, "K"), (1, 4, "K")],
+}
+
+
+def _mirror_front(changes, support_to_sleeve=True):
+    out = []
+    for (x, y, ch) in changes:
+        if ch == "K" and support_to_sleeve:
+            ch = "L"
+        if ch == "a":
+            ch = "S"
+        out.append((15 - x, y, ch))
+    return out
+
+
+RUN_ARM_FRONT_R = {k: _mirror_front(v) for k, v in RUN_ARM_FRONT_L.items()}
+# 正面のボール（画面右の手）：(左上の x, 胴からの y)。None はかくれる
+RUN_BALL_FRONT = {"fwd": (10, 6), "mid": (12, 7), "back": None}
+# 正面のコマ：(上げる脚, 何行上げる, 上半身の持ち上げ, 画面左の腕, 画面右の腕, 浮く)
+# 両足が地面につく「立ち」のコマは作らない（歩く絵との違い）。3・6 コマ目は全身が 1 ドット浮き、次の脚が上がりはじめる
+RUN_DOWN = [
+    ("l", 3, 1, "back", "fwd", 0),     # 画面左の脚（右足）のひざが上がる → 左腕（画面右）が前
+    ("l", 2, 0, "back", "fwd", 0),     # 着地へ
+    ("r", 1, 0, "mid", "mid", 1),      # 浮く
+    ("r", 3, 1, "fwd", "back", 0),
+    ("r", 2, 0, "fwd", "back", 0),
+    ("l", 1, 0, "mid", "mid", 1),      # 浮く
+]
+# 後ろ姿：画面左＝左腕（ボール）、画面右＝右腕（サポーター）。前へ振った腕は手がかくれ、うしろへ振った腕はこぶしが見える
+RUN_UP = [
+    ("r", 3, 1, "fwd", "back", 0),     # 画面右の脚（右足）が上がる → 左腕（画面左）が前、右腕（画面右）がうしろ
+    ("r", 2, 0, "fwd", "back", 0),
+    ("l", 1, 0, "mid", "mid", 1),      # 浮く
+    ("l", 3, 1, "back", "fwd", 0),
+    ("l", 2, 0, "back", "fwd", 0),
+    ("r", 1, 0, "mid", "mid", 1),      # 浮く
+]
+
+
+def _apply(g, changes, top):
+    for (x, y, ch) in changes:
+        if 0 <= top + y < H and 0 <= x < W:
+            g[top + y][x] = ch
+
+
+def compose_run(view, hat, i):
+    """走る i コマ目（0〜5）の記号の図（16x35）。"""
+    g = [["."] * W for _ in range(H)]
+    if view in ("right", "left"):
+        legs_name, rise, near, far, flutter = RUN_SIDE[i]
+        legs = RUN_LEGS_RIGHT[legs_name]
+        if view == "left":
+            legs = _mirror(legs)
+        legs_top = FOOT + 1 - len(legs)
+        body_top = legs_top - 9
+        torso = TORSO_SIDE if view == "right" else _mirror(TORSO_SIDE)
+        lean = 1 if view == "right" else -1
+        # 奥の腕（体のうしろに描く）→ 脚 → 胴 → すそ → 頭 → 手前の腕
+        far_parts = (RUN_FAR_RIGHT if view == "right" else RUN_FAR_LEFT)[far]
+        for rows, x0, y0 in far_parts:
+            if rows is BALL_SIDE:
+                continue
+            _put(g, rows, x0, body_top + y0)
+        _put(g, legs, 0, legs_top)
+        _put(g, torso, 0, body_top)
+        back_x = 3 if view == "right" else 12          # 背中の外側の列
+        for y in range(7 - flutter, 7):
+            g[body_top + y][back_x] = "J"
+        _put(g, _shift(head(view, hat), lean), 0, body_top - 14)
+        _apply(g, (RUN_ARM_RIGHT if view == "right" else RUN_ARM_LEFT)[near], body_top)
+        # ボール（左手）：右向きは奥の手、左向きは手前の手（こぶしの下）
+        if view == "right":
+            for rows, x0, y0 in far_parts:
+                if rows is BALL_SIDE:
+                    _put(g, rows, x0, body_top + y0)
+        else:
+            arm = RUN_ARM_LEFT[near]
+            hy = max(y for (x, y, ch) in arm if ch in "Sa")
+            hx = min(x for (x, y, ch) in arm if y == hy and ch in "Sa")
+            _put(g, BALL_SIDE, hx - 1, body_top + hy + 1)
+    else:
+        raised, up, lift, arm_l, arm_r, floating = (RUN_DOWN if view == "down" else RUN_UP)[i]
+        legs = _front_legs(raised, up, back=(view == "up"))
+        legs_top = FOOT + 1 - len(legs)
+        body_top = legs_top - 9 - lift
+        for k in range(lift):
+            _put(g, [legs[0]], 0, legs_top - lift + k)
+        _put(g, legs, 0, legs_top)
+        _put(g, TORSO_DOWN if view == "down" else TORSO_UP, 0, body_top)
+        _put(g, head(view, hat), 0, body_top - 14)
+        if view == "down":
+            _apply(g, RUN_ARM_FRONT_L[arm_l], body_top)
+            _apply(g, RUN_ARM_FRONT_R[arm_r], body_top)
+            pos = RUN_BALL_FRONT[arm_r]
+            if pos:
+                _put(g, BALL, pos[0], body_top + pos[1])
+        else:
+            # 後ろ姿：前へ振った腕は手が体の向こうにかくれ（正面の back の形）、うしろへ振った腕はこぶしが見える（正面の fwd の形）
+            seen = {"fwd": "back", "mid": "mid", "back": "fwd"}
+            left = [(x, y, "L" if ch == "K" else ch) for (x, y, ch) in RUN_ARM_FRONT_L[seen[arm_l]]]   # 左腕：サポーターなし
+            right = [(15 - x, y, "S" if ch == "a" else ch) for (x, y, ch) in RUN_ARM_FRONT_L[seen[arm_r]]]
+            _apply(g, left, body_top)
+            _apply(g, right, body_top)
+            pos = {"back": (1, 7), "mid": (0, 7), "fwd": None}[arm_l]   # ボール（画面左の手）
+            if pos:
+                _put(g, BALL, pos[0], body_top + pos[1])
+    if (RUN_SIDE[i][1] if view in ("right", "left") else (RUN_DOWN if view == "down" else RUN_UP)[i][5]):
+        g = g[1:] + [["."] * W]                     # 浮く：全身を 1 ドット上げる
+    rows = ["".join(r) for r in g]
+    assert all(len(r) == W for r in rows)
+    return rows
+
+
+def _shift(rows, dx):
+    if dx > 0:
+        return ["." * dx + r[:-dx] for r in rows]
+    if dx < 0:
+        return [r[-dx:] + "." * (-dx) for r in rows]
+    return rows
+
+
+def run_frames(direction, hat="cap"):
+    return [to_image(compose_run(direction, hat, i)) for i in range(6)]
+
+
 def build(save):
-    """Characters/Kaito/ に書き出す。帽子ありが基本（kaito_*）、帽子なしは kaito_nocap_*。{(hat, anim, direction): [画像]} を返す。"""
+    """Characters/Kaito/ に書き出す。帽子ありが基本（kaito_*）、帽子なしは kaito_nocap_*。{(hat, anim, direction): [画像]} を返す。
+    走る（run、6 コマ）も書き出す（ANIMS は 4 コマの待機・歩きだけ。build.py のプレビューは ANIMS を並べる）。"""
     out = {}
     for hat in HATS:
         prefix = "kaito" if hat == "cap" else "kaito_nocap"
@@ -347,6 +616,9 @@ def build(save):
             for d in DIRECTIONS:
                 out[(hat, anim, d)] = [save(img, "Characters", "Kaito", f"{prefix}_{anim}_{d}_{i}.png")
                                        for i, img in enumerate(frames(anim, d, hat))]
+        for d in DIRECTIONS:
+            out[(hat, "run", d)] = [save(img, "Characters", "Kaito", f"{prefix}_run_{d}_{i}.png")
+                                    for i, img in enumerate(run_frames(d, hat))]
     return out
 
 
