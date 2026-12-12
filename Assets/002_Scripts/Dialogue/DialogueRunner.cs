@@ -66,6 +66,7 @@ namespace BlueNight.Dialogue
         Text nextMark;
         Image faceImage;
         RectTransform bodyRect;
+        RectTransform speakerRect;
         Vector2 bodyBasePosition;
 
         // 寸法はどれも 480x270 のドット。板は画面の下。顔は板の中の左、上下の真ん中。名前と本文はその右
@@ -76,6 +77,8 @@ namespace BlueNight.Dialogue
         const float FaceSize = 48f;
         const float FaceLeft = 8f;
         const float TextLeft = FaceLeft + FaceSize + 8f;
+        // 顔の絵が無いとき（影の声・ト書き・画面の文字）は、顔の場所を空けずに左へ詰める
+        const float TextLeftNoFace = 12f;
         // 本文の位置（板の左上から）。名前があるときは名前の欄の下、無いとき（ト書き・画面の文字）は少し上
         const float BodyTopNamed = 21f;
         const float BodyTopUnnamed = 13f;
@@ -262,7 +265,9 @@ namespace BlueNight.Dialogue
             var face = FindFace(line.face);
             faceImage.enabled = face != null;
             faceImage.sprite = face;
-            bodyBasePosition = new Vector2(TextLeft, speakerText.enabled ? -BodyTopNamed : -BodyTopUnnamed);
+            float left = face != null ? TextLeft : TextLeftNoFace;
+            speakerRect.anchoredPosition = new Vector2(left, speakerRect.anchoredPosition.y);
+            bodyBasePosition = new Vector2(left, speakerText.enabled ? -BodyTopNamed : -BodyTopUnnamed);
             bodyRect.anchoredPosition = bodyBasePosition;
             current = ForDisplay(line.text);
             bodyText.text = string.Empty;
@@ -329,6 +334,7 @@ namespace BlueNight.Dialogue
             faceImage.enabled = false;
 
             speakerText = CreateText("Speaker", boxGo.transform, new Vector2(TextLeft, -4f), new Vector2(200f, 14f), speakerColor);
+            speakerRect = (RectTransform)speakerText.transform;
 
             bodyText = CreateText("Body", boxGo.transform, new Vector2(TextLeft, -BodyTopNamed),
                 new Vector2(CharsPerLine * FontPx + 4f, BoxHeight), textColor);
