@@ -168,7 +168,7 @@ namespace BlueNight.EditorTools
                 case "next":
                     return AdvanceDialogue(1);
                 case "say":
-                    // arg = 「名前<TAB>本文<TAB>影の声なら 1」。会話ウィンドウに 1 行だけ、全部の文字を出した状態で出す（収まりの確認用）
+                    // arg = 「名前<TAB>本文<TAB>影の声なら 1<TAB>顔の名前（省ける）」。会話ウィンドウに 1 行だけ、全部の文字を出した状態で出す（収まりの確認用）
                     return SayForCheck(r.arg);
                 case "skip":
                     // 会話を最後まで送り、出た文を返す（演出は続きの会話や待ちがあるので、何度か呼ぶ）
@@ -365,10 +365,12 @@ namespace BlueNight.EditorTools
                 type.GetField("lines", Private).SetValue(runner, null);   // 前の 1 行を、会話のあとの処理を動かさずに閉じる
             }
             var parts = arg.Split('\t');
-            var line = new BlueNight.Dialogue.DialogueLine(parts[0], parts[1].Replace("／", NewLine), parts.Length > 2 && parts[2] == "1");
+            // 4 つ目は顔グラフィックの名前（例：kaito_smile）。空なら顔なし
+            var line = new BlueNight.Dialogue.DialogueLine(parts[0], parts[1].Replace("／", NewLine), parts.Length > 2 && parts[2] == "1",
+                parts.Length > 3 && parts[3].Length > 0 ? parts[3] : null);
             runner.Play(new[] { line });
             type.GetField("shown", Private).SetValue(runner, (float)line.text.Length);
-            ((UnityEngine.UI.Text)type.GetField("bodyText", Private).GetValue(runner)).text = line.text;
+            ((UnityEngine.UI.Text)type.GetField("bodyText", Private).GetValue(runner)).text = BlueNight.Dialogue.DialogueRunner.ForDisplay(line.text);
             return "shown";
         }
 

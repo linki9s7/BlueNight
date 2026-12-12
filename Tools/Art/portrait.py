@@ -5,9 +5,11 @@ v0.16 のリデザインから、絵そのものは人物ごとのファイル�
 - 回想 1 の 8 歳のルリとミオ：kids.py（portrait）
 - おばあさん（ハル）・ランプ屋の主人（青柳）：townsfolk.py
 - ネム：nemu.py（build.py の build_nemu で書き出す）
+- 第 2 章の海斗：kaito.py（portrait。帽子ありが face_kaito_*、帽子なしが face_kaito_nocap_*）
 輪郭線が無いので clean_corners はかけない。
 """
 
+import kaito
 import kids
 import ruri
 import townsfolk
@@ -30,4 +32,8 @@ def build(save):
         out[f"keeper_{e}"] = save(townsfolk.aoyagi_portrait(e), "Faces", f"face_keeper_{e}.png")
     for e in ("normal", "smile", "teary"):
         out[f"grandma_{e}"] = save(townsfolk.haru_portrait(e), "Faces", f"face_grandma_{e}.png")
+    # 第 2 章の海斗：帽子あり（標準）と、帽子が脱げたとき
+    for hat, prefix in (("cap", "kaito"), ("nocap", "kaito_nocap")):
+        for e in kaito.FACE_EXPRESSIONS:
+            out[f"{prefix}_{e}"] = save(kaito.portrait(e, hat), "Faces", f"face_{prefix}_{e}.png")
     return out

@@ -19,7 +19,7 @@ namespace BlueNight.EditorTools
 {
     /// <summary>
     /// 序章と第 1 章の会話・演出（台本は docs/STORY.md 8 節＝序章・9 節＝第 1 章。セリフはそのまま使う。「／」はウィンドウの中の改行）。
-    /// 台本に無いのは、操作の案内・通れないときの一言・回想の入りの一言だけ（どれも 1 行 22 字・2 行まで）。
+    /// 台本に無いのは、操作の案内・通れないときの一言・回想の入りの一言だけ（どれも 1 行 31 字・2 行まで）。
     /// 流れはフラグでつなぐ（Flags）。会話は TalkInteractable / InspectInteractable、演出は Cutscene + CutsceneTrigger。
     /// </summary>
     public static partial class BlueNightSetup
@@ -73,9 +73,9 @@ namespace BlueNight.EditorTools
         static readonly Dictionary<(string area, char link), (string flag, DialogueLine[] lines)> LinkGates =
             new Dictionary<(string, char), (string, DialogueLine[])>
             {
-                [(Chapter1Maps.Room, '5')] = (Flags.Scarf, new[] { N("椅子に、青いマフラーが／かかっている。") }),
+                [(Chapter1Maps.Room, '5')] = (Flags.Scarf, new[] { N("椅子に、青いマフラーがかかっている。") }),
                 [(Chapter1Maps.Street, '2')] = (Flags.KeeperOpen, new[] { N("戸は閉まっている。") }),
-                [(Chapter1Maps.LampShop, '2')] = (Flags.PracticeDone, new[] { N("ランタン掛けに、ランタンを／掛けてみよう。") }),
+                [(Chapter1Maps.LampShop, '2')] = (Flags.PracticeDone, new[] { N("ランタン掛けに、ランタンを掛けてみよう。") }),
                 [(Chapter1Maps.Street, '3')] = (Flags.TalkedHaru, new[] { N("路地の奥は、真っ暗だ。") }),
                 [(Chapter1Maps.Street, '4')] = (Flags.Alley1Escaped, new[] { N("路地の奥は、真っ暗だ。") }),
             };
@@ -214,15 +214,15 @@ namespace BlueNight.EditorTools
             Inspect(roomGo, "Desk (phone)", At(room, 2, 6, 0f, 0f),
                 When(Flags.Woke, null, null, Ru("……")));
             Inspect(roomGo, "Fridge (note from Mom)", At(room, 12, 6, 0f, 0f),
-                Always(N("おかず、冷蔵庫。／先に寝ててね。　母"), N("その下に、ルリの字で／小さく『了解』。")));
+                Always(N("おかず、冷蔵庫。／先に寝ててね。　母"), N("その下に、ルリの字で小さく『了解』。")));
             Inspect(roomGo, "Window (bay)", At(room, 5, 6, 0f, 0f),
-                Always(N("湾の上を、高架道路の車の／光が流れていく。")));
+                Always(N("湾の上を、高架道路の車の光が流れていく。")));
             // たんすで着がえる（v0.19、ユーザーの決定）：暗転のあいだにパジャマ → ワンピース
             var tansuDress = roomGo.transform.Find("Furniture/Tansu with the Dress").gameObject;
             var tansuPajama = roomGo.transform.Find("Furniture/Tansu with the Pajamas").gameObject;
             tansuPajama.SetActive(false);
             Inspect(roomGo, "Tansu (dress)", At(room, 7, 6, 0f, 0f),
-                When(null, Flags.Changing, Flags.Changing, N("たんすの上に／たたんだワンピース")),
+                When(null, Flags.Changing, Flags.Changing, N("たんすの上にたたんだワンピース")),
                 Always(N("たたんだパジャマ")));
             Scene(story, "着がえる", Flags.Dressed, CutsceneTrigger.When.Flag, watch: Flags.Changing, steps: new[]
             {
@@ -288,15 +288,15 @@ namespace BlueNight.EditorTools
             BuildBenchMemory(story, areas, At);
             var view = One(home, 'Y');
             Inspect(homeGo, "Lights of the shopping street", At(home, view.X, view.Y, 0f, 0f),
-                Always(Ru("明かりのついてる窓、／数えてた。昔から", "sad"), Ru("起きてる人がいると、／ひとりじゃない気がして", "sad"),
-                    Ru("あそこの窓は、いつも／最後まで明るかった", "gentle"), Ru("……ランプ屋さん", "gentle")));
+                Always(Ru("明かりのついてる窓、数えてた。昔から", "sad"), Ru("起きてる人がいると、ひとりじゃない気がして", "sad"),
+                    Ru("あそこの窓は、いつも最後まで明るかった", "gentle"), Ru("……ランプ屋さん", "gentle")));
 
             // ランプ屋の前：看板・軒先のランタン（ネムと出会う）
             Inspect(streetGo, "Sign of the lamp shop", At(street, 12, 9, 0f, 0f),
                 Always(Ru("『闇を嘆くより　灯をひとつ』")));
             var n = One(street, 'N');
             Inspect(streetGo, "Old lantern", At(street, n.X, n.Y, 0f, 0f),
-                When(null, Flags.LanternTouched, Flags.LanternTouched, N("軒先の古いランタンだけが、／ぼんやり灯っている。")));
+                When(null, Flags.LanternTouched, Flags.LanternTouched, N("軒先の古いランタンだけが、ぼんやり灯っている。")));
             // 主人が戸口に出てくる（店の戸の前。当たり判定は付けない：ルリはすぐそばに立っている）
             var keeperAtDoor = CreateLoopWithFootShadow(streetGo, "Keeper (at the door)", "Characters/Keeper/keeper_idle_",
                 At(street, 14, 9, 0f, -0.35f), AssetDatabase.LoadAssetAtPath<Material>(SpriteLitMaterialPath), 0.8f);
@@ -307,20 +307,21 @@ namespace BlueNight.EditorTools
                 CutsceneStep.Sfx("light_on"),
                 CutsceneStep.Flag(Flags.MetNemu),
                 CutsceneStep.WaitFor(0.6f),
-                Say(Ne("わっ！ ……びっくりした", "surprised"), Ne("人間だ。こんな時間に"), Ru("……蛾が、しゃべった", "surprised"),
-                    Ne("蛾じゃない。オオミズアオ"), Ne("ネム。……って、きみ、影は？", "surprised"), Ru("……"), Ne("やっぱり。きみもか"),
-                    Ne("今夜ね、町じゅうの影が／逃げちゃったんだ"), Ne("影がないと、人は眠れない"), Ne("眠れないと、朝が来ない"),
-                    Ne("だから今夜はずっと夜"), Ru("……べつに困らない"), Ne("困るよ！ ……えっと"),
-                    Ne("ぼくは困らないけど。／いや、困るんだって"), Ne("影を連れ戻せば、朝は来る"), Ne("ねえ、手伝ってくれない？"),
-                    Ne("ぼく、暗いところ、苦手で"), Ru("……夜の虫なのに？"), Ne("夜の虫だからだよ"), Ne("ぼくらは灯りが好きなの", "happy"),
-                    Ne("暗いのは灯りがない／ところでしょ")),
+                Say(Ne("わっ！ ……びっくりした。／人間だ。こんな時間に、めずらしいね", "surprised"), Ru("……蛾が、しゃべった", "surprised"),
+                    Ne("蛾じゃないよ、オオミズアオ。／ぼくは、ネムっていうんだ"), Ne("……って、あれ？ きみ、影は？", "surprised"), Ru("……"),
+                    Ne("やっぱり。きみも、なんだね"), Ne("今夜ね、町じゅうの影が逃げちゃったんだ"),
+                    Ne("影がないと、人は眠れないでしょ。／眠れないと、朝が来ないんだ"), Ne("だから今夜は、ずっと夜のまま"),
+                    Ru("……べつに、困らない"), Ne("困るよ！ ……えっと、ぼくは困らないけど。いや、困るんだって"),
+                    Ne("影を連れ戻せば、朝は来る"), Ne("ねえ、手伝ってくれない？ ぼく、暗いところが苦手なんだよ"),
+                    Ru("……夜の虫なのに？"), Ne("夜の虫だからだよ。／ぼくらは、灯りが好きなの", "happy"),
+                    Ne("暗いのって、灯りがないところのことでしょ？")),
                 CutsceneStep.WaitFor(0.8f),
-                Say(Ru("……虫なのに、しゃべるんだ"), Ne("でしょ？ しかもぼく", "happy"), Ne("口、ないんだよ"), Ne("ものも、食べない"),
+                Say(Ru("……虫なのに、しゃべるんだ"), Ne("でしょ？ しかもぼく、口がないんだ。／だから、ものも食べないんだよ", "happy"),
                     Ne("しゃべるのは、ないしょの特技", "happy"), Ru("…………"), Ne("いま、ちょっと笑った？", "happy"), Ru("……べつに", "gentle")),
                 CutsceneStep.Sfx("lantern_take"),             // 店の戸が開く
                 CutsceneStep.ShowActor(keeperAtDoor.transform),   // 主人が戸口に顔を出す（「入んな」まで立っている）
                 CutsceneStep.WaitFor(0.5f),
-                Say(Ke("……こんな夜ふけに、なんだ"), Ne("青柳さん！ この子も／影がないんだ"), Ne("手伝ってもらおうと思って"),
+                Say(Ke("……こんな夜ふけに、なんだ"), Ne("青柳さん！ この子も影がないんだ。／手伝ってもらおうと思って"),
                     Ke("……そうか")),
                 CutsceneStep.WaitFor(1.2f),
                 Say(Ke("入んな。夜風は、体に毒だ")),
@@ -337,23 +338,24 @@ namespace BlueNight.EditorTools
             haruTalk.Configure(
                 When(Flags.HaruSleep, null, null, N("……すう……すう……")),
                 When(Flags.Captured, Flags.Delivered, Flags.Delivered,
-                    Ru("……あの"), Ru("影が言ってました"), Ru("『ありがとう』って"), Ru("『あの朝、言えなかった』"),
-                    Ru("『帽子のことなんか、／どうでもよかったのに』って"), Ha("…………"), Ha("……ああ。そうだよ"), Ha("そうだった"),
-                    Ha("じいさんが入院した朝ね"), Ha("あたしが言ったのは"), Ha("『ほら、帽子かぶってきな』"), Ha("それが、最後さ"),
-                    Ha("ありがとうなんて／安い言葉なのにさ", "teary"), Ha("とうとう、言えなかった", "teary"),
-                    Ha("この日よけもね"), Ha("あの人が、つくろったんだよ"), Ha("毎年、春に何も言わずに"),
+                    Ru("……あの。影が、言ってました"), Ru("『ありがとう』って。／『あの朝、言えなかった』"),
+                    Ru("『帽子のことなんか、どうでもよかったのに』って"), Ha("…………"), Ha("……ああ。そうだよ。そうだった"),
+                    Ha("じいさんが入院した朝ね。／あたしが言ったのは"), Ha("『ほら、帽子かぶってきな』"), Ha("それが、最後さ"),
+                    Ha("ありがとうなんて、安い言葉なのに。／とうとう、言えなかった", "teary"),
+                    Ha("この日よけもね、あの人がつくろったんだよ"), Ha("毎年、春に、何も言わずに"),
                     Ha("……ありがとね、あんた", "teary"), Ha("帽子、似合ってたよ", "smile")),
-                When(Flags.TalkedHaru, Flags.Captured, null, Ha("無理するんじゃないよ", "smile"), Ha("……ほら、気をつけて")),
+                When(Flags.TalkedHaru, Flags.Captured, null, Ha("無理するんじゃないよ。／……ほら、気をつけて", "smile")),
                 // ハルの話のあと、ルリはマフラーの端を握って、すぐ離す（台本 9.4）。そのしぐさは下の「マフラーの端」の演出で
                 When(Flags.GotLantern, Flags.HaruTold, Flags.HaruTold,
-                    Ha("おや……ルリちゃんじゃないか", "smile"), Ha("こんな時間に、どうしたんだい"), Ru("……眠れなくて"), Ha("あたしもだよ"),
-                    Ha("年寄りは眠れないもんだけど"), Ha("今夜はまた、特別でね"), Ha("あたしの影がいなくなった"),
-                    Ha("あっちの路地へ、すうっと"), Ne("ほらね"), Ha("なんだい、その虫。／……まあ、いいや"),
-                    Ha("最近の子は変わったもん／連れてるね", "smile"), Ha("ミオちゃんは？"), Ha("あんたたち、いつも二人／だったじゃないか", "smile"),
-                    Ha("ラムネ、一本ずつ買ってった", "smile"), Ru("…………", "sad"), Ha("ああ、そうか。明日だったね"), Ha("……ごめんよ"),
-                    Ha("年寄りは余計なこと／ばっかり言う"), Ha("青い夜が明けないのはね"), Ha("だれかが朝をこわがって／るんだってさ"),
-                    Ha("むかし、うちのばあさんが／言ってた")),
-                Always(N("おばあさんが、店先で／ぼんやり座っている。")));
+                    Ha("おや……ルリちゃんじゃないか。／こんな時間に、どうしたんだい", "smile"), Ru("……眠れなくて"),
+                    Ha("あたしもだよ。年寄りは眠れないもんだけど、今夜はまた特別でね"),
+                    Ha("あたしの影がね、いなくなった。／あっちの路地へ、すうっと"), Ne("ほらね"), Ha("なんだい、その虫。／……まあ、いいや"),
+                    Ha("最近の子は変わったもん連れてるね", "smile"), Ha("ミオちゃんは？"),
+                    Ha("あんたたち、いつも二人でさ。／ラムネ、一本ずつ買ってった", "smile"), Ru("…………", "sad"),
+                    Ha("ああ、そうか。明日だったね。／……ごめんよ"), Ha("年寄りは、余計なことばっかり言う"),
+                    Ha("青い夜が明けないのはね、だれかが朝をこわがってるからさ"),
+                    Ha("むかし、うちのばあさんが言ってたよ")),
+                Always(N("おばあさんが、店先でぼんやり座っている。")));
             Scene(story, "マフラーの端", Flags.TalkedHaru, CutsceneTrigger.When.Flag, watch: Flags.HaruTold, steps: new[]
             {
                 CutsceneStep.WaitFor(0.4f),
@@ -363,13 +365,13 @@ namespace BlueNight.EditorTools
                 CutsceneStep.WaitFor(1.4f),
                 CutsceneStep.FaceTo(Facing.Up),
                 CutsceneStep.WaitFor(0.3f),
-                Say(Ru("……影、さがしてきます"), Ha("無理するんじゃないよ", "smile"), Ha("……ほら、気をつけて")),
+                Say(Ru("……影、さがしてきます"), Ha("無理するんじゃないよ。／……ほら、気をつけて", "smile")),
             });
             Inspect(streetGo, "Awning", At(street, 17, 9, 0f, 0f),
                 Always(N("しま模様の日よけ。／ていねいにつくろってある")));
             var goma = One(street, 'C');
             Inspect(streetGo, "Goma", At(street, goma.X, goma.Y, 0f, 0f),
-                When(Flags.MetNemu, null, null, Ne("この猫、ゴマっていうんだ"), Ne("おばあさんの煮干しを狙ってる"), Ne("……あれ、この子も影がない", "surprised")),
+                When(Flags.MetNemu, null, null, Ne("この猫、ゴマっていうんだ。／おばあさんの煮干しを狙ってる"), Ne("……あれ、この子も影がない", "surprised")),
                 Always(N("のら猫が寝ている。")));
 
             // 影が戻る → ハルが眠くなる・ランタン立て（9.8）→ 屋根の上のルリの影（9.9）→ 章の終わり（9.10）
@@ -392,11 +394,11 @@ namespace BlueNight.EditorTools
             {
                 CutsceneStep.Flag(Flags.Returned),             // 影がハルの足元へ戻る（光のつぶ）
                 CutsceneStep.WaitFor(3f),
-                Say(Ha("……おや"), Ha("なんだか、急に眠くなってきた", "smile"), Ha("ルリちゃん"), Ha("言えるときに言わないと"),
-                    Ha("言えなくなるんだねえ"), Ha("……年寄りのつまらない話", "smile")),
+                Say(Ha("……おや"), Ha("なんだか、急に眠くなってきた", "smile"), Ha("ルリちゃん。言えるときに言わないと、言えなくなるんだねえ"),
+                    Ha("……年寄りのつまらない話", "smile")),
                 CutsceneStep.WaitFor(0.6f),
-                Say(Ha("そうだ、これ、持っておいき", "smile"), Ha("じいさんが作った／ランタン立て"), Ha("地面に置いても倒れない"),
-                    Ha("あたしが持ってても／しょうがないからね")),
+                Say(Ha("そうだ、これ、持っておいき", "smile"), Ha("じいさんが作った、ランタン立て。／地面に置いても倒れないよ"),
+                    Ha("あたしが持ってても、しょうがないからね")),
                 CutsceneStep.Sfx("journal_add"),
                 Say(N("ランタン立てを、もらった。")),
                 CutsceneStep.Flag(Flags.GotStand),
@@ -410,9 +412,8 @@ namespace BlueNight.EditorTools
                 CutsceneStep.WaitFor(1.2f),
                 Say(Ru("……わたしの、影", "surprised"), L("ルリの影", "やっと気づいた")),
                 CutsceneStep.WaitFor(0.6f),
-                Say(L("ルリの影", "おばあちゃん、よかったね"), L("ルリの影", "ありがとうって言えて"), L("ルリの影", "ルリはさ"),
-                    L("ルリの影", "ミオに言えなかったこと、／あるでしょ"), Ru("……", "sad"), L("ルリの影", "……あるよね？"),
-                    L("ルリの影", "つかまえてごらん"), L("ルリの影", "つかまえられたら／教えてあげる")),
+                Say(L("ルリの影", "おばあちゃん、よかったね。／ありがとうって、言えて"), L("ルリの影", "ルリはさ、ミオに言えなかったこと、あるでしょ"),
+                    Ru("……", "sad"), L("ルリの影", "……あるよね？"), L("ルリの影", "つかまえてごらん。／つかまえられたら、教えてあげる")),
                 CutsceneStep.Sfx("shadow_escape"),
                 CutsceneStep.HideActor(roofShadow.transform),
                 CutsceneStep.Amb("rain", 0.45f, 6f),          // ぽつり、と雨が降り出す
@@ -601,15 +602,16 @@ namespace BlueNight.EditorTools
                     CutsceneStep.WaitFor(0.6f),
                     CutsceneStep.WalkTo((Vector2)At(shop, 8, 3, 0f, 0f), 2f),
                     CutsceneStep.FaceTo(Facing.Up),
-                    Say(Ke("影はな、光の向こうにできる"), Ke("影があるってことは"), Ke("どこかに灯りがある／ってことだ"),
-                        Ne("でも今夜の影は／それを忘れて逃げてる"), Ne("暗いところしか通れない"),
-                    Ne("光の中には入れない"), Ne("だから、光でふさげば／いいんだ！ ……たぶん", "happy"), Ke("……ふさげる"), Ke("町のあちこちに／ランタン掛けがある"), Ke("掛けりゃ、そこは／ずっと明るいままだ")),
+                    Say(Ke("影はな、光の向こうにできる"), Ke("影があるってことは、どこかに灯りがあるってことだ"),
+                        Ne("でも今夜の影は、それを忘れて、逃げ回ってるんだ"), Ne("暗いところしか通れないし、光の中には入れないんだよ"),
+                        Ne("だから、光で道をふさげばいいんだ！ ……たぶん", "happy"), Ke("……ふさげる"),
+                        Ke("町のあちこちにランタン掛けがある。／掛けりゃ、そこはずっと明るい")),
                     CutsceneStep.WaitFor(0.6f),
                     Say(Ke("持っていけ")),
                     CutsceneStep.Flag(Flags.GotLantern),
                     CutsceneStep.Sfx("lantern_take"),
-                    Say(Ne("えっ、それ、ぼくの家……", "surprised"), Ke("おまえも行くんだ"), Ne("……ですよね"), Ru("……いいんですか", "gentle"),
-                        Ru("大事なものじゃ……"), Ke("灯りは、暗いところでしか／役に立たん"), Ke("しまっておいても／しょうがない")),
+                    Say(Ne("えっ、それ、ぼくの家……", "surprised"), Ke("おまえも行くんだ"), Ne("……ですよね"), Ru("……いいんですか。／大事なものじゃ……", "gentle"),
+                        Ke("灯りは、暗いところでしか役に立たん。／しまっておいても、しょうがない")),
                     Say(N("ランタン掛けの前で F（X）／ランタンを掛ける・外す")),
                 });
             foreach (var h in shopGo.GetComponentsInChildren<LanternHook>(true))
@@ -617,17 +619,17 @@ namespace BlueNight.EditorTools
             Scene(story, "影が動く", Flags.PracticeDone, CutsceneTrigger.When.Flag, watch: Flags.PracticeHung, steps: new[]
             {
                 CutsceneStep.WaitFor(0.8f),
-                Say(Ne("ほら、影の向きが変わった"), Ne("灯りを動かすと、影も動く"), Ke("……長い夜には、わけがある"), Ru("……わけ？"),
+                Say(Ne("ほら、影の向きが変わった。／灯りを動かすと、影も動くんだ"), Ke("……長い夜には、わけがある"), Ru("……わけ？"),
                     Ke("そのうち、わかる")),
             });
             Scene(story, "出口の一言", Flags.KeeperBye, CutsceneTrigger.When.Touch, touch: Box(shop, 5.5f, 0f, 4f, 1.6f),
                 required: Flags.PracticeDone, steps: new[]
                 {
-                    Say(Ke("おまえさん"), Ke("……ひとりで、平気か"), Ru("……大丈夫。慣れてるから", "sad"), Ke("……そうか")),
+                    Say(Ke("おまえさん。……ひとりで、平気か"), Ru("……大丈夫。慣れてるから", "sad"), Ke("……そうか")),
                 });
-            Inspect(shopGo, "Grandfather clock", At(shop, 12, 6, 0f, 0f), Always(Ru("……3 時 12 分"), Ru("うちの時計と同じ")));
+            Inspect(shopGo, "Grandfather clock", At(shop, 12, 6, 0f, 0f), Always(Ru("……3 時 12 分。／うちの時計と、同じだ")));
             Inspect(shopGo, "Shelves", At(shop, 5, 6, 0f, 0f),
-                When(Flags.MetNemu, null, null, Ne("ここのランプ、ぜんぶ／青柳さんが直したんだ", "happy"), Ne("ぼくの評価？ 全部、三ツ星", "happy")));
+                When(Flags.MetNemu, null, null, Ne("ここのランプ、ぜんぶ青柳さんが直したんだ", "happy"), Ne("ぼくの評価？ 全部、三ツ星", "happy")));
             Inspect(shopGo, "Workbench", At(shop, 2, 4, 0f, 0f), Always(N("分解されたランプ。／ガラスのほやが並んでいる")));
         }
 
@@ -644,7 +646,8 @@ namespace BlueNight.EditorTools
             {
                 Say(Ru("……おばあさんの影"), Ne("うん。あの杖、まちがいない")),   // 影は持ち主に似る。ネムが気づく（台本 9.5）
                 CutsceneStep.Sfx("shadow_escape"),
-                Say(Ne("逃げた！", "surprised"), Ne("光で道をふさがなきゃ"), Ne("あそこにランタン掛け"), Ne("あの角を明るくすれば"), Ne("影は奥に閉じこめられる")),
+                Say(Ne("逃げた！", "surprised"), Ne("光で道をふさがなきゃ。／あそこのランタン掛けに掛けてみて"),
+                    Ne("あの角を明るくすれば、影は奥に閉じこめられる")),
             });
             var s1 = One(alley1, 'S');
             var shadow1 = CreateGrandmaShadow(s1, player.transform, haru, unlit);
@@ -653,8 +656,8 @@ namespace BlueNight.EditorTools
             shadow1.SetEscapeOnTouch(true);
             shadow1.Configure(player.transform, haru, LoadFrames($"{TexturesRoot}/Characters/Shadows/shadow_grandma_"),
                 // 逃げられた理由（ユーザーの決定：低い塀の案）。塀の上は暗いので越えられる。高い壁の行き止まりなら逃げられない
-                new[] { Ne("惜しい！", "surprised"), Ne("低い塀の上は暗いでしょ"), Ne("影はそこを伝って逃げちゃう"),
-                    Ne("高い壁の行き止まりなら／もう逃げられないはず") },
+                new[] { Ne("惜しい！", "surprised"), Ne("低い塀の上は暗いでしょ。／影は、そこを伝って逃げちゃう"),
+                    Ne("高い壁の行き止まりなら、もう逃げられないはず") },
                 Flags.Alley1Escaped, "c1_unused_returned");
             shadow1.gameObject.AddComponent<ChaseMusic>().Configure(shadow1, player.transform, "ch1_shopping_street");
 
@@ -702,22 +705,22 @@ namespace BlueNight.EditorTools
             Scene(story, "輪の路地", Flags.Alley2Intro, CutsceneTrigger.When.AreaEnter, area: alley2, steps: new[]
             {
                 CutsceneStep.WaitFor(0.8f),
-                Say(Ne("ぐるぐる回られると／追いつけないね"), Ne("輪の角にランタン掛けがある"), Ne("光で輪を切っちゃえばいい"),
-                    Ne("街灯とランタン、二つの光で"), Ne("輪を二か所で切るんだ"), Ne("そしたら、影は行き止まり")),
+                Say(Ne("ぐるぐる回られると、追いつけないね"), Ne("輪の角にランタン掛けがある。／光で、輪を切っちゃえばいいんだ"),
+                    Ne("街灯とランタン、二つの光で輪を二か所で切れば、行き止まり")),
             });
             var s2 = One(alley2, 'S');
             var shadow2 = CreateGrandmaShadow(s2, player.transform, haru, unlit);
             shadow2.transform.SetParent(areas[alley2].transform, false);
             shadow2.transform.position = At(alley2, s2.X, s2.Y, 0f, 0f);
             shadow2.Configure(player.transform, haru, LoadFrames($"{TexturesRoot}/Characters/Shadows/shadow_grandma_"),
-                new[] { ShadowVoice("……ありがとう、って"), ShadowVoice("あの朝、言えなかった"), ShadowVoice("帽子のことなんか、／どうでもよかったのに") },
+                new[] { ShadowVoice("……ありがとう、って"), ShadowVoice("あの朝、言えなかった"), ShadowVoice("帽子のことなんか、どうでもよかったのに") },
                 Flags.Captured, Flags.Returned);
             shadow2.gameObject.AddComponent<ChaseMusic>().Configure(shadow2, player.transform, "ch1_shopping_street");
 
             // 捕まえた会話のすぐあとに続ける（間をあけると「影の言葉」の曲が町の曲へ戻ってしまう）
             Scene(story, "影の言葉", Flags.Words, CutsceneTrigger.When.Flag, watch: Flags.Captured, steps: new[]
             {
-                Say(Ne("……これが、影の言葉"), Ne("持ち主が言えなかった言葉"), Ru("…………", "sad"), Ne("ルリ？")),
+                Say(Ne("……これが、影の言葉。／持ち主が、言えなかった言葉だよ"), Ru("…………", "sad"), Ne("ルリ？")),
                 CutsceneStep.WaitFor(1.4f),                                    // 影の言葉を、口の中で一度くりかえす
                 Say(Ru("……届けよう", "gentle")),
                 CutsceneStep.Sfx("journal_add"),

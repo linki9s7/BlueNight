@@ -10,7 +10,7 @@
 - 参考にしたもの：昭和の終わりごろのアパートの 2K（畳の部屋＋台所＋小さな玄関）。
 """
 
-from ch1_assets import OUT, Canvas, frame_box
+from ch1_assets import OUT, Canvas
 
 # ================================================================ 床と壁（16x16 のタイル）
 
@@ -161,66 +161,108 @@ def futon():
     return cv.img
 
 
+# 机：案 D3 の仕上げ版（2026-12-12 に選ばれた D3「D3+hutch+chair」に、担当が仕上げの直しを入れたもの。仕上げ版を入れるとユーザーが決めた、2026-12-12）。
+# 資料：Logs/redraw_work/research/desk.md（昭和の学習机の写真：片側の引き出しの袖・足を入れる暗い空き・奥の低い上棚・押しこんだ椅子）。
+# 作ったスクリプト：Logs/redraw_work/mid/home/mid_home_v2.py の desk_final()（もとの D3 は mid_home.py の desk(hutch=True, chair=True)）。
+DESK = [
+    "................................",
+    "..OOOOOOOOOOOOOOOOOOOOOOOOOOOO..",
+    "..OTTTTTTTTTTTTTTTTTTTTTTTTTTO..",
+    "..OTTTTTTTTTTTTTTTTTTTTTTTTTTO..",
+    "..OOOOOOOOOOOOOOOOOOOOOOOOOOOO..",
+    "..OFFKKKKKKKKKKKOKKKKKKKKKDDDO..",
+    "..OFFK11KK44KKKKOKKKKKKKKKDDDO..",
+    "..OFFK1122443KKKOKpqKKKKKKDDDO..",
+    "..OFFK112244355KOKpqpKKKKKDDDO..",
+    "..OFFK112244355KOKcccKKKKKDDDO..",
+    "..OFFK112244355KOKcccKKKKKDDDO..",
+    "..OFFK112244OOOOOKcccKKKOOOODO..",
+    "OOOOOOOOOOOOWWWWOOOOOOOOSSSSOOOO",
+    "OTTTTTTTTTTOWOWWOTTTTTTOOOOOOTTO",
+    "OTTTOOOOOOTOWOOOOTTTTTTTTOOTTTTO",
+    "OTTTOnnnnOTOWWWWOTTTTTTTTOOTTTTO",
+    "OTTTOOOOOOTTOOOOTTTTTTTTOOOOTTTO",
+    "OTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTO",
+    "OTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OFFFFFFFFFFFFFFFFFFOFFFFFFFFDDDO",
+    "OFFFFFFFFhhFFFFFFFFOFFFFhhFFDDDO",
+    "OFFFFFFFFFFFFFFFFFFOFFFFFFFFDDDO",
+    "OOOOOOOOOOOOOOOOOOOOFFFFFFFFDDDO",
+    "OFFOKOCCCCCCFFFOKKKOOOOOOOOOOOOO",
+    "OFFOKOCCCCCCFFFOKKKOFFFFFFFFDDDO",
+    "OFFOKOOOOOOOOOOOKKKOFFFFhhFFDDDO",
+    "OFFOKOCCOKKKOFFOKKKOFFFFFFFFDDDO",
+    "OFFOKOCCOKKKOFFOKKKOOOOOOOOOOOOO",
+    "OFFOKOCCOKKKOFFOKKKOFFFFFFFFDDDO",
+    "OFFOKOCCOKKKOFFOKKKOFFFFhhFFDDDO",
+    "OFFOKOCCOKKKOFFOKKKOFFFFFFFFDDDO",
+    "OFFOKOCCOKKKOFFOKKKOFFFFFFFFDDDO",
+    "OOOOKOOOOKKKOOOOKKKOOOOOOOOOOOOO",
+]
+DESK_KEY = {
+    "O": OUT, "T": "brown2", "F": "brown1", "D": "brown0",      # 上の面・正面・右の影
+    "K": "stone1", "h": "stone5",                               # 足を入れる空きと上棚の中（暗い）・取っ手
+    "C": "brown2",                                              # 押しこんだ椅子の背（光の側。影の側は F）
+    "S": "stone4", "W": "stone7", "n": "night2",                # 消えた電気スタンド・目覚ましの文字盤・伏せたスマホ
+    "1": "scarf0", "2": "red1", "3": "green1", "4": "pj1", "5": "tee2",   # 上棚の本の背
+    "c": "stone5", "p": "red1", "q": "scarf1",                  # 鉛筆立てと鉛筆
+}
+
+
 def desk():
-    """机（32x30）：上の面に伏せたスマホ・3 時 12 分の目覚まし・消えた電気スタンド・本。正面に引き出し（父の絵はがき）。"""
-    cv = Canvas(32, 30)
-    cv.rect(0, 8, 31, 23, OUT)
-    cv.rect(1, 9, 30, 14, "brown2")                # 上の面
-    cv.line(0, 15, 31, 15, OUT)
-    cv.rect(1, 16, 30, 22, "brown1")               # 正面
-    cv.rect(28, 16, 30, 22, "brown0")              # 右の影
-    cv.rect(3, 17, 14, 21, OUT)                    # 引き出し
-    cv.rect(4, 18, 13, 20, "brown2")
-    cv.rect(8, 19, 9, 19, "stone5")                # 取っ手
-    for x in (2, 27):                              # 脚
-        cv.rect(x - 1, 23, x + 2, 29, OUT)
-        cv.rect(x, 23, x + 1, 28, "brown1")
-    # 電気スタンド（消えている）
-    cv.stamp([
-        ".OOOO.",
-        "OSSSSO",
-        "OOOOOO",
-        "..OO..",
-        "..OO..",
-        ".OOOO.",
-    ], {"O": OUT, "S": "stone4"}, 23, 2)
-    # 本（2 冊、背を見せて）
-    cv.rect(17, 7, 21, 12, OUT)
-    cv.rect(18, 8, 18, 11, "scarf0")
-    cv.rect(20, 8, 20, 11, "red1")
-    # 伏せたスマホ
-    cv.rect(4, 10, 9, 12, OUT)
-    cv.line(5, 11, 8, 11, "night2")
-    # 目覚まし（白い文字盤。3 時 12 分：短針は右、長針は少し右上）
-    cv.stamp([
-        ".OOOO.",
-        "OWWWWO",
-        "OWOWWO",
-        "OWOOOO",
-        "OWWWWO",
-        ".OOOO.",
-    ], {"O": OUT, "W": "stone7"}, 11, 5)
+    """机（32x34）：学習机。右に引き出しの袖（3 段）、真ん中に浅い引き出し（父の絵はがき）、左に側板と足を入れる暗い空き、
+    そこへ押しこんだ椅子の背。奥に低い上棚（本が立つ・鉛筆立て）。天板の上：伏せたスマホ・3 時 12 分の目覚まし・消えた電気スタンド。
+    上棚のぶん、前の絵（32x30）より上へ 4 ドット伸びた（足元から見た天板・スマホの位置は前と同じ）。
+    仕上げ版：目覚ましとスタンドを 2 行下げて、天板の上に立たせた（D3 では上棚のふちに重なっていた）。"""
+    cv = Canvas(32, 34)
+    cv.stamp(DESK, DESK_KEY, 0, 0)
     return cv.img
 
 
+# 窓：案 W1 の仕上げ版（2026-12-12 に選ばれた W1「W1 aluframe」に、担当が仕上げの直しを入れたもの。仕上げ版を入れるとユーザーが決めた、2026-12-12）。
+# 資料：Logs/redraw_work/research/window.md（古いアパートの窓は銀色のアルミの引き違い窓。真ん中で 2 枚の框が重なり、そこにクレセント錠）。
+# 作ったスクリプト：Logs/redraw_work/mid/home/mid_home_v2.py の window_final()（もとの W1 は mid_home.py の window("W1")）。
+WINDOW_BAY = [
+    "OcCCOOOOOOOOOOOOOOOOOOOOOOOOCCcO",
+    "OcCCAAAAAAAAAAAAAAAAAAAAAAAACCcO",
+    "OcCCAAAAAAAAAAAAAAAAAAAAAAAACCcO",
+    "OcCCNNNNNNNNNNaaObbNNNNNNNNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNNMMMNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNMMMMNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNMMjMNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNNMMMNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNNNNNNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNNNNNNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNNNNNNNCCcO",
+    "OcCCNNNNNNNNNNakkbbNNNNNNNNNCCcO",
+    "OcCCNNNNNNNNNNaaObbNNNNNNNNNCCcO",
+    "OcCCnnnnnnnnnnaaObbnnnnnnnnnCCcO",
+    "OcCCnLnnnnLnnnaaObbnLnnnnLnnCCcO",
+    "OcCCHHHHHHHHHHaaObbHHHHHHHHHCCcO",
+    "OcCCnnnnnmnnnnaaObbnnnnnnnnnCCcO",
+    "OcCCnnnnnnnnnnaaObbnnnnnnnnnCCcO",
+    "OcCCnnnnnnnnnnaaObbnnnnnnnnnCCcO",
+    "OcCCnnnnnnnnnnaaObbnnnnnnnnnCCcO",
+    "OcCCnnnnnnnnnnaaObbnnnnnnnnnCCcO",
+    "OcCCbbbbbbbbbbbbbbbbbbbbbbbbCCcO",
+    "OcCCbbbbbbbbbbbbbbbbbbbbbbbbCCcO",
+    "OcCCOOOOOOOOOOOOOOOOOOOOOOOOCCcO",
+]
+WINDOW_BAY_KEY = {
+    "O": OUT, "A": "stone7", "a": "stone6", "b": "stone5", "k": "stone4",   # アルミの枠（明るい・ふつう・影）・クレセント錠
+    "N": "night2", "n": "night1", "M": "moon3", "j": "moon2",               # 空・夜の海・満月
+    "H": "night3", "L": "warm5", "m": "moon1",                              # 高架道路・道路の灯り・車の光
+    "C": "pj1", "c": "pj2",                                                 # 青いカーテン・光の側のひだ
+}
+
+
 def window_bay():
-    """湾の見える窓（32x24）：夜空・満月のはし・湾をまたぐ高架道路の灯り。左右に青いカーテン。"""
+    """湾の見える窓（32x24）：夜空・満月のはし・湾をまたぐ高架道路の灯り。左右に青いカーテン（ここまで前の絵のまま）。
+    枠は木から銀色のアルミに変え、真ん中に 2 枚の框（左が手前、右が奥）とクレセント錠。
+    仕上げ版：枠を 1 ドットの重ねではなく 2 ドットのかたまりで（上と左が明るい、下と右が影）、框は 2＋2 ドット。"""
     cv = Canvas(32, 24)
-    frame_box(cv, 0, 0, 31, 23, "night1", frame="brown2")
-    cv.rect(3, 3, 28, 12, "night2")                # 空（上は少し明るい）
-    cv.stamp([".WWW", "WWWW", "WWMW", ".WWW"], {"W": "moon3", "M": "moon2"}, 22, 4)   # 満月（窓のはしに）
-    cv.line(3, 15, 28, 15, "night3")               # 高架道路
-    for x in range(5, 28, 5):
-        cv.dot(x, 14, "warm5")                     # 道路の灯り
-    cv.dot(9, 16, "moon1")                         # 車の光
-    cv.line(15, 3, 15, 20, "brown2")               # 窓の桟
-    cv.line(16, 3, 16, 20, "brown1")
-    cv.rect(0, 0, 3, 23, "pj1")                    # カーテン（左右。光の側が明るい）
-    cv.line(1, 0, 1, 23, "pj2")
-    cv.rect(28, 0, 31, 23, "pj1")
-    cv.line(30, 0, 30, 23, "pj2")
-    cv.line(0, 0, 0, 23, OUT)
-    cv.line(31, 0, 31, 23, OUT)
+    cv.stamp(WINDOW_BAY, WINDOW_BAY_KEY, 0, 0)
     return cv.img
 
 
@@ -260,19 +302,47 @@ def fridge():
     return cv.img
 
 
+# 台所のテーブル：案 T4a（ユーザーの言葉「T4a」、2026-12-12。T3 のビニールのテーブルクロスに、両端の椅子 2 つを足したもの）。
+# 資料：Logs/redraw_work/research/kitchen_table.md（二人用の食卓は正方形に近い、昭和の白地のビニールのクロス、椅子は向かい合う）。
+# 作ったスクリプト：Logs/redraw_work/mid/home/mid_home_v2.py の table_t4("T4a")。
+KITCHEN_TABLE = [
+    "................................",
+    ".................OOO............",
+    ".................OgO............",
+    ".................OgO............",
+    "........OOOOOOOOOOgOOOOO........",
+    "OOOO....OWWWWWWWWOgOWWWO....OOOO",
+    "OCCO....OWWWWWWWWOOOWWWO....OCCO",
+    "OCCO....OWWWWWWWWWWWWWWO....OCCO",
+    "OCCO....OWWWWWWWWWWWWWWO....OCCO",
+    "OCCO....OWWWWWWWWWWWWWWO....OCCO",
+    "OCCO...OOWWWWWWWWWWWWWWOO...OCCO",
+    "OCCO..OOwwwwwwwwwwwwwsssOO..OCCO",
+    "OCCCCCOwwwwwwwwwwwwwwssssOCCCCCO",
+    "OCCCCCOwwwwwswwwwwwwwssssOCCCCCO",
+    "OCCCCCOwwwwwmmmmmmmmwssssOCCCCCO",
+    "OOOOOOOwwwwwOOOOOOOOwssssOOOOOOO",
+    "OFFFFFOmmmmmOOeOeeOOmmmmmOFFFDDO",
+    "OOOOOOOOOOOOOOeOeeOOOOOOOOOOOOOO",
+    "OFO..OFO.OddOOOOOOOODDO.OFO..ODO",
+    "OFO..OFO.OddO......ODDO.OFO..ODO",
+    "OFO..OFO.OddO......ODDO.OFO..ODO",
+    "OOO..OOO.OOOO......OOOO.OOO..OOO",
+]
+KITCHEN_TABLE_KEY = {
+    "O": OUT, "W": "tee3", "w": "tee2", "s": "stone6", "m": "green1",   # クロスの上の面・垂れた所・右の影と折り目・裾の緑の線
+    "g": "green1",                                                      # 箸立ての箸
+    "C": "brown2", "F": "brown1", "D": "brown1",                        # 椅子（光の側・影の側。D は右の椅子の脚）
+    "d": "brown2", "e": "brown0",                                       # テーブルの手前の脚・奥の脚
+}
+
+
 def kitchen_table():
-    """台所のテーブル（32x22）：二人用。上にラップをかけた皿は無い（おかずは冷蔵庫）。箸立てだけ。"""
+    """台所のテーブル（32x22）：二人用の小さなテーブルに、ビニールのテーブルクロス（上の面は無地の白。前に垂れ、手前の 2 つの角は
+    長く垂れて折り目、裾に緑の線、右の端が影）。両端に横から見た椅子（背の板と座面。家の椅子の色）。箸立ては前のまま。
+    ラップをかけた皿は無い（おかずは冷蔵庫）。大きさは前と同じなので、置く位置と当たり判定も同じ。"""
     cv = Canvas(32, 22)
-    cv.rect(0, 4, 31, 13, OUT)
-    cv.rect(1, 5, 30, 9, "brown3")                 # 上の面（明るい木）
-    cv.line(0, 10, 31, 10, OUT)
-    cv.rect(1, 11, 30, 12, "brown2")
-    cv.rect(28, 11, 30, 12, "brown1")
-    for x in (3, 27):                              # 脚
-        cv.rect(x - 1, 13, x + 1, 21, OUT)
-        cv.line(x, 13, x, 20, "brown2")
-    cv.rect(21, 1, 23, 6, OUT)                     # 箸立て
-    cv.line(22, 2, 22, 5, "green1")
+    cv.stamp(KITCHEN_TABLE, KITCHEN_TABLE_KEY, 0, 0)
     return cv.img
 
 

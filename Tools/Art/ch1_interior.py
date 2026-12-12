@@ -14,16 +14,17 @@ from ch1_assets import OUT, Canvas, frame_box, lattice_door
 
 
 def floor_wood(variant):
-    """板張りの床：板は 4 ドット幅で横向き。継ぎ目は暗い 1 本線（同じ色にはさまれる）、板の端は互い違い。"""
+    """板張りの床（案 F1、ユーザーが選んだ、2026-12-11）：板は 4 ドット幅で横向き、色は前のまま。
+    板の端の継ぎ目を減らして、板が長く見えるようにした（variant 0 は板の線だけ、variant 1 は継ぎ目 1 つと節）。
+    資料：Logs/redraw_work/research/floor_wood.md。"""
     cv = Canvas(16, 16)
     cv.rect(0, 0, 15, 15, "brown1")
     for y in (3, 7, 11, 15):
         cv.line(0, y, 15, y, "brown0")
-    joints = [(5, 0), (12, 4), (2, 8), (9, 12)] if variant == 0 else [(10, 0), (3, 4), (13, 8), (6, 12)]
-    for (x, y) in joints:
-        cv.line(x, y, x, y + 2, "brown0")
-    if variant == 1:  # 節（2x1 のかたまり）
-        cv.rect(7, 9, 8, 9, "brown0")
+    # 仕上げ版（短い木目を消した。並べると点の格子に見えたため。ユーザーの決定、2026-12-12）：variant 0 は継ぎ目の線だけ
+    if variant == 1:
+        cv.line(5, 8, 5, 10, "brown0")         # 板の端の継ぎ目 1 つ
+        cv.rect(11, 1, 12, 1, "brown0")        # 節（2x1 のかたまり）
     return cv.img
 
 
@@ -170,21 +171,26 @@ def shelf_lamps():
 
 
 def counter():
-    """カウンター（48x26）：上面（明るい板）＋正面（板張り）。上に古いランタン、呼び鈴、開いた帳面。"""
+    """カウンター（案 K2、ユーザーが選んだ、2026-12-11。48x26）：木のまま、実物の作りに寄せた。
+    手前に張り出した天板（前のふちに月明かり brown3）、正面ははめ板 3 枚（くぼんだ板：上と左が影、下と右のふちが明るい）、
+    右の端は影、下は 1 ドットずつ引っこんだ台輪。上に古いランタン、呼び鈴、開いた帳面（物語の置き場所は前のまま）。
+    資料：Logs/redraw_work/research/counter.md。"""
     cv = Canvas(48, 26)
-    cv.rect(0, 8, 47, 25, OUT)
-    cv.rect(1, 9, 46, 13, "brown2")            # 上面
-    cv.line(0, 14, 47, 14, OUT)
-    cv.rect(1, 15, 46, 24, "brown1")           # 正面
-    for x in (12, 24, 36):
-        cv.line(x, 15, x, 24, "brown0")
-    cv.rect(44, 15, 46, 24, "brown0")          # 右のふちの影（3 列）
-    # 帳面（白い紙、文字は短い線）
-    cv.rect(4, 8, 15, 12, OUT)
-    cv.rect(5, 9, 14, 11, "stone7")
-    cv.line(9, 9, 9, 11, "stone5")
-    cv.line(6, 10, 8, 10, "stone5")
-    cv.line(11, 10, 13, 10, "stone5")
+    cv.rect(0, 8, 47, 23, OUT)
+    cv.rect(1, 9, 46, 13, "brown2")            # 天板の上面
+    cv.line(1, 9, 46, 9, "brown3")             # 天板の前のふち（月明かり）
+    cv.rect(1, 15, 46, 22, "brown1")           # 正面
+    for x0 in (4, 16, 28):                     # はめ板 3 枚：くぼみは影、下と右のふちが光を受ける
+        cv.rect(x0, 16, x0 + 9, 21, "brown0")
+        cv.line(x0 + 1, 21, x0 + 9, 21, "brown2")
+        cv.line(x0 + 9, 17, x0 + 9, 21, "brown2")
+    cv.rect(40, 15, 46, 22, "brown0")          # 右の端の影（3/4 ビュー）
+    cv.line(1, 24, 46, 24, OUT)                # 台輪（左右 1 ドットずつ引っこむ）
+    cv.line(2, 24, 45, 24, "brown0")
+    cv.line(2, 25, 45, 25, OUT)
+    # 帳面（開いた白い紙、文字は短い線、まん中に綴じ目）
+    cv.stamp(["OOOOOOOOOOOO", "OPPPPlPPPPPO", "OPpppPPpppPO", "OPPPPlPPPPPO", "OOOOOOOOOOOO"],
+             {"O": OUT, "P": "stone7", "p": "stone5", "l": "stone5"}, 4, 8)
     # 呼び鈴
     cv.stamp([".OO.", "OYyO", "OOOO"], {"O": OUT, "Y": "warm4", "y": "warm3"}, 19, 8)
     # 古いランタン（ネムの住みか）：ぼんやり灯る
@@ -205,60 +211,120 @@ def counter():
 
 
 def workbench():
-    """作業台（32x24）：分解したランプの部品と道具。"""
+    """作業台（案 W1、ユーザーが選んだ、2026-12-11。32x24）：時計屋の作業机の形。
+    左右に引き出し 3 段ずつ（取っ手は真ちゅうの点）、まん中はひざを入れるすき間（上に浅い引き出し）、緑の作業マット。
+    上にガラスのほや 3 本（物語の「ガラスのほやが並んでいる」）、ねじ回し、右に万力、左の奥に緑のかさのスタンド。
+    資料：Logs/redraw_work/research/workbench.md（新光時計店の作業机、時計職人の作業机の写真）。"""
     cv = Canvas(32, 24)
-    cv.rect(0, 6, 31, 17, OUT)
-    cv.rect(1, 7, 30, 12, "brown2")            # 上面
-    cv.line(0, 13, 31, 13, OUT)
-    cv.rect(1, 14, 30, 16, "brown1")           # 正面
-    cv.rect(28, 14, 30, 16, "brown0")
-    for x in (2, 27):                          # 脚
-        cv.rect(x - 1, 17, x + 2, 23, OUT)
-        cv.rect(x, 17, x + 1, 22, "brown1")
-    # 部品：ガラスのほや、ねじ回し、ねじ
-    cv.stamp([".OO.", "OSsO", "OssO", ".OO."], {"O": OUT, "S": "moon2", "s": "night5"}, 4, 4)
-    cv.line(12, 9, 18, 9, "stone6")
-    cv.rect(19, 9, 20, 9, "red1")
-    cv.dots([(23, 10), (25, 9)], "stone6")
+    cv.rect(0, 6, 31, 22, OUT)
+    cv.rect(0, 23, 9, 23, OUT)                 # 足元は左右の引き出しの下だけ
+    cv.rect(22, 23, 31, 23, OUT)
+    cv.rect(1, 7, 30, 11, "brown2")            # 天板
+    cv.rect(9, 8, 22, 10, "green1")            # 緑の作業マット
+    # 左の引き出し 3 段
+    cv.rect(1, 13, 9, 22, "brown1")
+    for y in (16, 19):
+        cv.line(1, y, 9, y, OUT)
+    cv.dots([(5, 14), (5, 17), (5, 20)], "warm3")
+    # ひざのすき間（上に浅い引き出し、奥は暗い）
+    cv.rect(10, 13, 21, 14, "brown1")
+    cv.dot(15, 13, "warm3")
+    cv.rect(11, 16, 20, 21, "night0")
+    # 右の引き出し 3 段（右のふちは影）
+    cv.rect(22, 13, 30, 22, "brown1")
+    for y in (16, 19):
+        cv.line(22, y, 30, y, OUT)
+    cv.dots([(26, 14), (26, 17), (26, 20)], "warm3")
+    cv.rect(29, 13, 30, 22, "brown0")
+    # 上の品：ガラスのほや 3 本、ねじ回し、万力
+    for x in (9, 14, 19):
+        cv.stamp([".OO.", "OghO", "OghO", "OhhO", "OOOO"], {"O": OUT, "g": "moon2", "h": "night5"}, x, 4)
+    cv.line(3, 9, 7, 9, "stone6")
+    cv.dot(8, 9, "red1")
+    cv.stamp(["OOOO", "OVVO", "OOOO"], {"O": OUT, "V": "stone4"}, 24, 6)
+    # 左の奥のスタンド（緑のかさ）
+    cv.stamp(["...OOOO.", "..OAAAaO", "..OOOOOO", "....O...", "...O....", "..O.....", ".OOO...."],
+             {"O": OUT, "A": "green1", "a": "green0"}, 0, 0)
     return cv.img
+
+
+# 柱時計（案 C2、ユーザーが選んだ、2026-12-11。10x22、壁に掛ける）。資料：Logs/redraw_work/research/clock.md
+# （精工舎のゼンマイ式の振り子の掛け時計の写真：上の軒、箱の幅いっぱいの丸い白い文字盤、ガラス戸の中の真ちゅうの丸い振り子、
+# 下の帯と小さな台。縦横はおよそ 1:2）。日本の柱時計は床に立てず壁に掛けるので、床に立つ大きな箱の形をやめた。
+# 針は 3 時 12 分。記号：O 輪郭、K 針、H 軒の上の面（月明かり）、L 左の柱（明）、C 箱、D 右の影、W/w 文字盤（明/影）、
+# G/g ガラス（暗/つや）、R 振り子の棒、B/b 振り子の円板（明/暗）。
+CLOCK = [
+    "...OOOO...",
+    ".OOOOOOOO.",
+    "OHHHHCCCDO",
+    "OOOOOOOOOO",
+    "OCCOOOCCDO",
+    "OCOWWWOCDO",
+    "OOWWWKWODO",
+    "OOWWKKWODO",
+    "OOWWWWwODO",
+    "OCOwwwOCDO",
+    "OCCOOOCCDO",
+    "OOOOOOOOOO",
+    "OLgGRGGCDO",
+    "OLgGRGGCDO",
+    "OLGGRGGCDO",
+    "OLGBBbGCDO",
+    "OLGBbbGCDO",
+    "OOOOOOOOOO",
+    "OHHHCCCCDO",
+    "OOOOOOOOOO",
+    "..OCCCDO..",
+    "...OOOO...",
+]
 
 
 def grandfather_clock():
-    """柱時計（16x40）：木の箱、白い文字盤、振り子の窓。"""
-    cv = Canvas(16, 40)
-    cv.rect(1, 0, 14, 39, OUT)
-    cv.rect(2, 1, 13, 38, "brown1")
-    cv.rect(11, 1, 13, 38, "brown0")           # 右の影
-    cv.rect(2, 1, 13, 2, "brown2")             # 上の面
-    cv.stamp([
-        "..OOOOO..",
-        ".OWWWWWO.",
-        "OWWWOWWWO",
-        "OWWWOWWWO",
-        "OWWWOOOWO",
-        "OWWWWWWWO",
-        ".OWWWWWO.",
-        "..OOOOO..",
-    ], {"O": OUT, "W": "stone7"}, 3, 4)
-    frame_box(cv, 4, 16, 10, 34, "night2", frame="brown2")
-    cv.line(7, 19, 7, 28, "warm3")             # 振り子
-    cv.rect(6, 29, 8, 30, "warm4")
+    """柱時計（10x22）：壁に掛ける振り子時計。白い丸い文字盤、ガラス戸の中の真ちゅうの振り子。"""
+    cv = Canvas(10, 22)
+    cv.stamp(CLOCK, {"O": OUT, "K": OUT, "H": "brown3", "L": "brown2", "C": "brown1", "D": "brown0",
+                     "W": "stone7", "w": "stone6", "G": "night2", "g": "night3", "R": "warm3", "B": "warm4",
+                     "b": "warm3"}, 0, 0)
     return cv.img
 
 
+# 吊りランプ（案 A3w、ユーザーが選んだ、2026-12-11。14x18）。資料：Logs/redraw_work/research/lamp.md。
+# 白い平たい笠（2 行）と短い煙突、笠の下に丸いほや、赤むらさきのガラスの油つぼ。まわりの細い針金の枠（輪郭なし）が
+# 笠のふちから下りて、油つぼの下の小皿で閉じる。点くと明るくなるのは笠の裏とほやだけ（笠の上と煙突は消えたときのまま）。
+# 笠の白は moon3（lamp_shop に足した）。記号：O 輪郭、C/c 煙突のガラス、W/w 笠の上（明/右）、U/u 笠の裏、
+# G/g ほや、X 炎、F/f 油つぼ、Z 針金の枠。
+HANGING_LAMP = [
+    "......O.......",
+    ".....OOOO.....",
+    ".....OCcO.....",
+    ".OOOOOCcOOOOO.",
+    "OWWWWWWWWwwwwO",
+    "OUUUUUUUUUUuuO",
+    ".OOOOOOOOOOOO.",
+    ".Z...OGgO...Z.",
+    ".Z..OGGggO..Z.",
+    ".Z..OGXggO..Z.",
+    ".Z..OGgggO..Z.",
+    ".Z...OggO...Z.",
+    ".Z..OOOOOO..Z.",
+    ".Z..OFFffO..Z.",
+    ".Z..OFfffO..Z.",
+    "..Z..OOOO..Z..",
+    "...Z......Z...",
+    "....ZZZZZZ....",
+]
+
+
 def hanging_lamp(on):
-    """天井から下がるランプ（8x16）。"""
-    cv = Canvas(8, 16)
-    cv.line(3, 0, 3, 5, OUT)
-    cv.stamp([
-        "..OOO...",
-        ".OSSSO..",
-        "OSSSSSO.",
-        "OOOOOOO.",
-        ".OGGGO..",
-        ".OgGGO..",
-        "..OOO...",
-    ], {"O": OUT, "S": "brown2", "G": "warm5" if on else "night4", "g": "warm6" if on else "night5"}, 0, 6)
+    """天井から下がるランプ（14x18）。"""
+    key = {"O": OUT, "W": "moon3", "w": "stone7", "C": "stone6", "c": "stone5", "F": "red1", "f": "red0",
+           "Z": "stone3"}
+    if on:
+        key.update({"U": "warm5", "u": "warm4", "G": "warm5", "g": "warm5", "X": "warm6"})
+    else:
+        key.update({"U": "stone5", "u": "stone5", "G": "stone4", "g": "night4", "X": "night4"})  # G：ほやの左のつや
+    cv = Canvas(14, 18)
+    cv.stamp(HANGING_LAMP, key, 0, 0)
     return cv.img
 
 
@@ -306,17 +372,30 @@ def stool():
 
 
 def rug():
-    """床の敷物（48x24）：赤い地に、2 ドット幅の縁取りと、まん中の模様。"""
+    """床の敷物（案 R2、ユーザーが選んだ、2026-12-11。48x24）：前の赤いラグのまま、房を短い辺（左右）だけに移し、
+    まん中にメダリオン（菱形の模様）を 1 つ、四隅に小さな模様。実物のじゅうたんは房が短い辺にだけある。
+    資料：Logs/redraw_work/research/rug.md。"""
     cv = Canvas(48, 24)
-    cv.rect(2, 1, 45, 22, "red0")
-    cv.rect(4, 3, 43, 20, "red1")
-    cv.rect(8, 7, 39, 16, "red0")
-    cv.rect(10, 9, 37, 14, "red1")
-    for x in range(14, 36, 6):                 # 菱形の小さな模様
-        cv.stamp([".Y.", "YYY", ".Y."], {"Y": "warm3"}, x, 10)
-    for x in range(2, 46, 3):                  # 房（上下のふち）
-        cv.dot(x, 0, "stone6")
-        cv.dot(x, 23, "stone6")
+    cv.rect(2, 0, 45, 23, "red0")
+    cv.rect(4, 2, 43, 21, "stone6")            # 縁取りの帯（2 ドット）
+    cv.rect(6, 4, 41, 19, "red0")
+    cv.rect(7, 5, 40, 18, "red1")              # 赤い地
+    cv.stamp([                                 # メダリオン（13x9）
+        "......d......",
+        "....ddcdd....",
+        "..ddcYYYcdd..",
+        "ddcYYdddYYcdd",
+        "dcYYddYddYYcd",
+        "ddcYYdddYYcdd",
+        "..ddcYYYcdd..",
+        "....ddcdd....",
+        "......d......",
+    ], {"d": "red0", "c": "stone6", "Y": "warm3"}, 17, 7)
+    for cx in (9, 38):                         # 四隅の模様
+        for cy in (7, 16):
+            cv.rect(cx, cy, cx + 1, cy, "stone6")
+    for y in range(1, 23, 2):                  # 房（短い辺だけ）
+        cv.dots([(0, y), (1, y), (46, y), (47, y)], "stone6")
     return cv.img
 
 

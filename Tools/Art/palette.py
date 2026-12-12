@@ -45,6 +45,9 @@ RAMPS = {
     "fluff": ["#9aa6bf", "#d3dbe8", "#f4f6fb"],
     # おばあさん（ハル）のカーディガン（ばら色。夜の青で少しくすむ）
     "rose": ["#5a2c3e", "#86475a", "#b06c7b", "#d39aa3"],
+    # 海斗（第 2 章）の琥珀色のひとみ（暗い → 明るい）。brown はくすんでいて、夜の中でひとみに見えなかった。
+    # 歩く絵は amber1 だけ。顔グラフィックは 3 段とも使う
+    "amber": ["#5a2a14", "#b0642a", "#eaa24a"],
 }
 
 
@@ -97,12 +100,15 @@ MAP_PALETTES = {
                         # 序章のルリのパジャマ（v0.19）
                         "slp0", "slp1", "slp2", "slp3",
                         # 主人（青柳）の藍のシャツの影（v0.19）
-                        "night4"),
+                        "night4",
+                        # 第 2 章の海斗の琥珀色のひとみ（歩く絵は amber1、顔グラフィックは 3 段とも）
+                        "amber1", "amber0", "amber2"),
     # ランプ屋の中（第 1 章）：木・しっくい・消えたランプ・灯り
     # brown3：丸椅子の座面（木の上の面の明るい色。ユーザーが案 (c) を承認、2026-11-19）
+    # moon3：吊りランプの白い笠（案 A3w。ユーザーが選んだ、2026-12-11）
     "lamp_shop": _pick("night0", "night1", "night2", "night3", "night4", "night5", "stone3", "stone4", "stone5",
                        "stone6", "stone7", "brown0", "brown1", "brown2", "brown3", "warm3", "warm4", "warm5", "warm6",
-                       "red0", "red1", "red1", "green0", "green1", "moon2"),
+                       "red0", "red1", "red1", "green0", "green1", "moon2", "moon3"),
     # ルリの家（序章・終章）：しっくい・畳・クッションフロア・土間、木の家具、ふとんの青、マフラー、冷蔵庫の書き置き
     "ruri_home": _pick("night1", "night2", "night3", "stone1", "stone2", "stone3", "stone4", "stone5", "stone6", "stone7",
                        "brown0", "brown1", "brown2", "brown3", "warm3", "warm4", "warm5", "moon1", "moon2", "moon3",

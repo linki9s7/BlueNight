@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using BlueNight.Audio;
 using BlueNight.Core;
 using BlueNight.Player;
@@ -11,7 +12,9 @@ namespace BlueNight.Dialogue
     /// <summary>
     /// 画面下の会話ウィンドウ。1 文字ずつ表示し、決定ボタンで進める。
     /// UI は起動時にコードで組み立てる（480x270 基準で拡大）。
-    /// 話し手の顔グラフィック（48x48）をウィンドウの左に出す（ユーザーの希望：名前だけでは一目で分かりにくい）。
+    /// 字の量は、ユーザーの希望で『UNREAL LIFE』に寄せた：文字は 12 ドット、1 行 31 字・2 行。
+    /// 板の見た目と配置は前のまま（青みのある板と水色のふち、板の中の左に顔 48x48、その右に名前と本文）。
+    /// 透ける黒い箱・名前を板の外に出す形は、ユーザーが「見にくい」と言ったのでやめた。
     /// </summary>
     public class DialogueRunner : MonoBehaviour
     {
@@ -49,6 +52,7 @@ namespace BlueNight.Dialogue
         }
 
         DialogueLine[] lines;
+        string current = string.Empty;   // いま出している文（折り返し済み）
         Action onComplete;
         int index;
         float shown;
@@ -61,18 +65,34 @@ namespace BlueNight.Dialogue
         Text bodyText;
         Text nextMark;
         Image faceImage;
-        RectTransform speakerRect;
         RectTransform bodyRect;
+        RectTransform speakerRect;
         Vector2 bodyBasePosition;
 
-        // 本文の位置（ウィンドウの左上から、480x270 のドット）。名前があるときは名前の欄の下、無いときは上から
-        static readonly Vector2 BodyWithSpeaker = new Vector2(10f, -21f);
-        static readonly Vector2 BodyWithoutSpeaker = new Vector2(10f, -8f);
-
-        // 顔グラフィック（48x48）はウィンドウの左、上下の真ん中。顔があるときは、名前と本文をその右から書く
+        // 寸法はどれも 480x270 のドット。板は画面の下。顔は板の中の左、上下の真ん中。名前と本文はその右
+        const float BoxLeft = 12f;
+        const float BoxBottom = 8f;
+        const float BoxWidth = 456f;
+        const float BoxHeight = 68f;
         const float FaceSize = 48f;
         const float FaceLeft = 8f;
-        const float TextLeftWithFace = FaceLeft + FaceSize + 8f;
+        const float TextLeft = FaceLeft + FaceSize + 8f;
+        // 顔の絵が無いとき（影の声・ト書き・画面の文字）は、顔の場所を空けずに左へ詰める
+        const float TextLeftNoFace = 12f;
+        // 本文の位置（板の左上から）。名前があるときは名前の欄の下、無いとき（ト書き・画面の文字）は少し上
+        const float BodyTopNamed = 21f;
+        const float BodyTopUnnamed = 13f;
+
+        // 文字の大きさ（480x270 のドット）。DotGothic16 は 16 ドット用の字なので、12 では 1 ドットの太さが少しふぞろいになる
+        const int FontPx = 12;
+        // 行の間隔（480x270 のドット）。2 行で箱に収まる
+        const float LinePitch = 20f;
+        // フォントが持っている行の間隔（字の大きさ 1 あたり。DotGothic16 は 16 の字で約 23.5）
+        const float FontPitchPerPx = 23.5f / 16f;
+
+        /// <summary>1 行に入る字数（全角。半角は 0.5 字）と、1 ウィンドウの行数。台本の字数の点検（Tools/Story/count_lines.py）と同じ数にする。</summary>
+        public const int CharsPerLine = 31;
+        public const int MaxLines = 2;
 
         public void Configure(Font dialogueFont) => font = dialogueFont;
 
@@ -150,15 +170,15 @@ namespace BlueNight.Dialogue
                 return;
 
             var line = lines[index];
-            int total = line.text.Length;
+            int total = current.Length;
             if (shown < total)
             {
                 int before = (int)shown;
                 shown = Mathf.Min(total, shown + charactersPerSecond * Time.unscaledDeltaTime);
-                bodyText.text = line.text.Substring(0, (int)shown);
+                bodyText.text = current.Substring(0, (int)shown);
                 // 文字送りの音：2 文字に 1 回（空白・句読点では鳴らさない）
                 for (int i = before; i < (int)shown; i++)
-                    if (i % 2 == 0 && !char.IsWhiteSpace(line.text[i]) && "、。！？…「」".IndexOf(line.text[i]) < 0)
+                    if (i % 2 == 0 && !char.IsWhiteSpace(current[i]) && "、。！？…「」".IndexOf(current[i]) < 0)
                     {
                         SoundEffects.Play("text_blip", line.shadowVoice ? 0.5f : 0.7f, 0.04f);
                         break;
@@ -180,7 +200,7 @@ namespace BlueNight.Dialogue
             if (!done)
             {
                 shown = total;
-                bodyText.text = line.text;
+                bodyText.text = current;
                 return;
             }
 
@@ -192,24 +212,64 @@ namespace BlueNight.Dialogue
                 Close();
         }
 
+        // 行の頭に置かない字（句読点・閉じかっこ・小さい字・のばす音）
+        const string NoLineHead = "、。，．！？…‥ー」』）ゃゅょっぁぃぅぇぉゎャュョッァィゥェォヮ々";
+
+        /// <summary>
+        /// 画面に出す形にする：1 行 CharsPerLine 字で折り返す（台本の改行はそのまま生かす）。
+        /// uGUI の Text に任せると、半角の空白の所で早く折れたり、行の頭に「。」が来たりするので、ここで決めてしまう。
+        /// 行の頭に置けない字が来たら、前の行の最後の 1 字といっしょに次の行へ送る。
+        /// </summary>
+        public static string ForDisplay(string text)
+        {
+            var sb = new StringBuilder(text.Length + 4);
+            float width = 0f;
+            foreach (char c in text)
+            {
+                if (c == '\n')
+                {
+                    sb.Append(c);
+                    width = 0f;
+                    continue;
+                }
+                float w = c < 0x80 ? 0.5f : 1f;
+                if (width + w > CharsPerLine)
+                {
+                    if (c == ' ')
+                        continue;   // 行の変わり目の空白は出さない
+                    char last = sb.Length > 0 ? sb[sb.Length - 1] : '\n';
+                    if (NoLineHead.IndexOf(c) >= 0 && last != '\n')
+                    {
+                        sb.Length--;
+                        sb.Append('\n').Append(last);
+                        width = last < 0x80 ? 0.5f : 1f;
+                    }
+                    else
+                    {
+                        sb.Append('\n');
+                        width = 0f;
+                    }
+                }
+                sb.Append(c);
+                width += w;
+            }
+            return sb.ToString();
+        }
+
         void ShowLine()
         {
             var line = lines[index];
             shown = 0f;
             speakerText.text = line.speaker;
-            bool hasSpeaker = !string.IsNullOrEmpty(line.speaker);
-            speakerText.enabled = hasSpeaker;
-            // 名前の無いト書き・画面の文字は、名前の欄の高さを詰めて上から書く（1 行目の上に空き行ができないように）
-            bodyBasePosition = hasSpeaker ? BodyWithSpeaker : BodyWithoutSpeaker;
+            speakerText.enabled = !string.IsNullOrEmpty(line.speaker);
             var face = FindFace(line.face);
             faceImage.enabled = face != null;
             faceImage.sprite = face;
-            float left = face != null ? TextLeftWithFace : BodyWithSpeaker.x;
-            bodyBasePosition.x = left;
-            bodyRect.sizeDelta = new Vector2(-left - 10f, bodyRect.sizeDelta.y);
+            float left = face != null ? TextLeft : TextLeftNoFace;
             speakerRect.anchoredPosition = new Vector2(left, speakerRect.anchoredPosition.y);
-            speakerRect.sizeDelta = new Vector2(-left - 10f, speakerRect.sizeDelta.y);
+            bodyBasePosition = new Vector2(left, speakerText.enabled ? -BodyTopNamed : -BodyTopUnnamed);
             bodyRect.anchoredPosition = bodyBasePosition;
+            current = ForDisplay(line.text);
             bodyText.text = string.Empty;
             bodyText.color = line.shadowVoice ? shadowTextColor : textColor;
         }
@@ -241,46 +301,51 @@ namespace BlueNight.Dialogue
             // 拡大率は 480×270 の整数倍に固定（文字もゲーム画面と同じドットの大きさになる）
             var pixelCanvas = canvasGo.AddComponent<PixelPerfectCanvas>();
 
+            // 会話ウィンドウ全体（板の入れ物）。画面の左下が原点
             window = new GameObject("Window", typeof(RectTransform));
             window.transform.SetParent(pixelCanvas.Frame, false);
             var windowRect = (RectTransform)window.transform;
-            windowRect.anchorMin = new Vector2(0f, 0f);
-            windowRect.anchorMax = new Vector2(1f, 0f);
-            windowRect.pivot = new Vector2(0.5f, 0f);
-            // 高さは「名前の欄＋本文 2 行」が収まるように（DotGothic16 は行の間隔が広いので、本文は lineSpacing で詰める）
-            windowRect.sizeDelta = new Vector2(-24f, 72f);
-            windowRect.anchoredPosition = new Vector2(0f, 8f);
-            var background = window.AddComponent<Image>();
+            windowRect.anchorMin = windowRect.anchorMax = windowRect.pivot = Vector2.zero;
+            windowRect.anchoredPosition = Vector2.zero;
+            windowRect.sizeDelta = new Vector2(480f, 96f);
+
+            // 板：青みのある板と、明るい水色のふち
+            var boxGo = new GameObject("Box", typeof(RectTransform));
+            boxGo.transform.SetParent(window.transform, false);
+            var boxRect = (RectTransform)boxGo.transform;
+            boxRect.anchorMin = boxRect.anchorMax = boxRect.pivot = Vector2.zero;
+            boxRect.anchoredPosition = new Vector2(BoxLeft, BoxBottom);
+            boxRect.sizeDelta = new Vector2(BoxWidth, BoxHeight);
+            var background = boxGo.AddComponent<Image>();
             background.color = new Color(0.03f, 0.04f, 0.1f, 0.88f);
-            var outline = window.AddComponent<Outline>();
+            background.raycastTarget = false;
+            var outline = boxGo.AddComponent<Outline>();
             outline.effectColor = new Color(0.62f, 0.82f, 1f, 0.6f);
             outline.effectDistance = new Vector2(1f, -1f);
 
             var faceGo = new GameObject("Face", typeof(RectTransform));
-            faceGo.transform.SetParent(window.transform, false);
+            faceGo.transform.SetParent(boxGo.transform, false);
             var faceRect = (RectTransform)faceGo.transform;
-            faceRect.anchorMin = faceRect.anchorMax = new Vector2(0f, 0.5f);
-            faceRect.pivot = new Vector2(0f, 0.5f);
-            faceRect.anchoredPosition = new Vector2(FaceLeft, 0f);
+            faceRect.anchorMin = faceRect.anchorMax = faceRect.pivot = Vector2.zero;
+            faceRect.anchoredPosition = new Vector2(FaceLeft, (BoxHeight - FaceSize) / 2f);
             faceRect.sizeDelta = new Vector2(FaceSize, FaceSize);
             faceImage = faceGo.AddComponent<Image>();
             faceImage.raycastTarget = false;
             faceImage.enabled = false;
 
-            speakerText = CreateText("Speaker", window.transform, new Vector2(10f, -3f), new Vector2(-20f, 18f), speakerColor);
+            speakerText = CreateText("Speaker", boxGo.transform, new Vector2(TextLeft, -4f), new Vector2(200f, 14f), speakerColor);
             speakerRect = (RectTransform)speakerText.transform;
-            bodyText = CreateText("Body", window.transform, BodyWithSpeaker, new Vector2(-20f, 48f), textColor);
-            bodyText.lineSpacing = 0.85f;
+
+            bodyText = CreateText("Body", boxGo.transform, new Vector2(TextLeft, -BodyTopNamed),
+                new Vector2(CharsPerLine * FontPx + 4f, BoxHeight), textColor);
+            bodyText.lineSpacing = LinePitch / (FontPitchPerPx * FontPx);
+            bodyText.horizontalOverflow = HorizontalWrapMode.Overflow;   // 折り返しは ForDisplay で済ませてある
             bodyRect = (RectTransform)bodyText.transform;
             bodyBasePosition = bodyRect.anchoredPosition;
 
-            nextMark = CreateText("Next", window.transform, new Vector2(0f, 0f), new Vector2(16f, 16f), speakerColor);
-            var markRect = (RectTransform)nextMark.transform;
-            markRect.anchorMin = markRect.anchorMax = new Vector2(1f, 0f);
-            markRect.pivot = new Vector2(1f, 0f);
-            markRect.anchoredPosition = new Vector2(-6f, 2f);
+            // 送りの印：板の中の右下
+            nextMark = CreateText("Next", boxGo.transform, new Vector2(BoxWidth - 17f, -BoxHeight + 16f), new Vector2(16f, 14f), speakerColor);
             nextMark.text = "▼";
-            nextMark.alignment = TextAnchor.LowerRight;
         }
 
         Text CreateText(string name, Transform parent, Vector2 position, Vector2 size, Color color)
@@ -288,15 +353,14 @@ namespace BlueNight.Dialogue
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             var rect = (RectTransform)go.transform;
-            rect.anchorMin = new Vector2(0f, 1f);
-            rect.anchorMax = new Vector2(1f, 1f);
-            rect.pivot = new Vector2(0f, 1f);
+            // 位置と大きさは、親の左上からの 480x270 のドット
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
             rect.anchoredPosition = position;
             rect.sizeDelta = size;
 
             var text = go.AddComponent<Text>();
             text.font = font;
-            text.fontSize = 16;
+            text.fontSize = FontPx;
             text.lineSpacing = 1.05f;
             text.color = color;
             text.alignment = TextAnchor.UpperLeft;

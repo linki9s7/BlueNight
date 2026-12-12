@@ -47,6 +47,11 @@ namespace BlueNight.Shadows
         [SerializeField, Tooltip("ルリが近づくか、光が当たるまで、その場で待つ（作戦を立てる時間）")] bool waitUntilNoticed;
         [SerializeField] float noticeDistance = 4f;
         [SerializeField, Tooltip("向きが変わるマスで止まる秒数（海斗の影：投げる前の間）。0 で止まらない")] float cornerPause;
+        [SerializeField, Tooltip("角で止まっている間のコマ（次に進む向きごと。止まる時間をかけて 1 回だけ進める）。空なら待機のコマのまま")]
+        Sprite[] cornerDown = Array.Empty<Sprite>();
+        [SerializeField] Sprite[] cornerUp = Array.Empty<Sprite>();
+        [SerializeField] Sprite[] cornerLeft = Array.Empty<Sprite>();
+        [SerializeField] Sprite[] cornerRight = Array.Empty<Sprite>();
         [SerializeField, Tooltip("気づく距離より、この分だけ手前でルリのほうを向く（気づく一歩手前の合図）")] float alertMargin = 2f;
         [SerializeField, Tooltip("追いつめられた合図を出す、ルリとの距離")] float corneredDistance = 6f;
 
@@ -57,6 +62,7 @@ namespace BlueNight.Shadows
         Cell startCell;
         Cell lastStep;
         float pauseTimer;
+        Vector2 cornerDirection;
         Action exitFinished;
         bool alert;
         bool cornered;
@@ -107,6 +113,15 @@ namespace BlueNight.Shadows
             waitUntilNoticed = wait;
             noticeDistance = notice;
             cornerPause = pauseAtCorners;
+        }
+
+        /// <summary>角で止まっている間のコマ（海斗の影：投げる前の間）。渡さなければ今までどおり。</summary>
+        public void ConfigureCornerFrames(Sprite[] down, Sprite[] up, Sprite[] left, Sprite[] right)
+        {
+            cornerDown = down;
+            cornerUp = up;
+            cornerLeft = left;
+            cornerRight = right;
         }
 
         static readonly Vector3 FootOffset = new Vector3(0f, -0.45f, 0f); // マスの中心 → 足元
@@ -209,6 +224,19 @@ namespace BlueNight.Shadows
                 oneShot = null;
             }
 
+            // 角で止まっている間（投げる前の間）：次に進む向きの専用のコマを、止まる時間をかけて 1 回だけ進める
+            if (state == State.Fleeing && pauseTimer > 0f && cornerPause > 0f)
+            {
+                var corner = CornerFrames(cornerDirection);
+                if (corner != null && corner.Length > 0)
+                {
+                    int frame = Mathf.Clamp((int)((1f - pauseTimer / cornerPause) * corner.Length), 0, corner.Length - 1);
+                    spriteRenderer.sprite = corner[frame];
+                    moveDirection = cornerDirection;
+                    return;
+                }
+            }
+
             Sprite[] set = moving ? MoveFrames() : frames;
             if (set == null || set.Length == 0)
                 set = frames;
@@ -223,6 +251,13 @@ namespace BlueNight.Shadows
             if (Mathf.Abs(moveDirection.x) > Mathf.Abs(moveDirection.y))
                 return moveDirection.x < 0f ? moveLeft : moveRight;
             return moveDirection.y > 0f ? moveUp : moveDown;
+        }
+
+        Sprite[] CornerFrames(Vector2 direction)
+        {
+            if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+                return direction.x < 0f ? cornerLeft : cornerRight;
+            return direction.y > 0f ? cornerUp : cornerDown;
         }
 
         void PlayOnce(Sprite[] shot)
@@ -329,7 +364,10 @@ namespace BlueNight.Shadows
             if (step != default(Cell))
             {
                 if (cornerPause > 0f && lastStep != default(Cell) && step != lastStep)
+                {
                     pauseTimer = cornerPause;
+                    cornerDirection = world.CellToWorld(target) - world.CellToWorld(current); // 次に進む向き
+                }
                 lastStep = step;
             }
             // 向きの絵が無いときだけ、左右を反転して向きを見せる（影には陰影が無いので反転してよい）
