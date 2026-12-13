@@ -14,12 +14,17 @@
 | ファイル | 大きさ | 役割 |
 | --- | --- | --- |
 | Characters/Kaito/kaito_cap_fall_0.png | 14x6 | 浮く：頭の上の帽子と同じ画素（後ろ向き。白いベルトと穴が手前） |
-| Characters/Kaito/kaito_cap_fall_1.png | 13x8 | 傾く：時計回りに 25° ほど。ベルトの白が右下がり、つばの先が右下にのぞく |
-| Characters/Kaito/kaito_cap_fall_2.png | 13x7 | 向きが変わる：落ちた形（つばは右）になり、まだ傾いてつばの先が上がっている |
-| Characters/Kaito/kaito_cap_fall_3.png | 13x7 | 水の上：落ちた形（つばは右手前）で、水面の少し上 |
-| Characters/Kaito/kaito_cap_puddle.png | 13x9 | 落ちた帽子（案 C）：水ぎわの光・つばの下の暗い水・手前の逆さの像を含む |
-| Effects/fx_cap_splash_0〜2.png | 27x16 | 着水のしぶきと輪だけ（帽子は含まない。帽子と重なる画素は空けてあるので、前後の順はどちらでもよい） |
+| Characters/Kaito/kaito_cap_fall_1.png | 14x8 | 傾く：時計回りに 25° ほど。ベルトの白が右下がり、つばの先が右下にのぞく |
+| Characters/Kaito/kaito_cap_fall_2.png | 14x8 | 向きが変わる：落ちた形（つばは右）になり、まだ傾いてつばの先が上がっている |
+| Characters/Kaito/kaito_cap_fall_3.png | 14x8 | 水の上：落ちた形（つばは右手前）で、水面の少し上 |
+| Characters/Kaito/kaito_cap_puddle.png | 14x10 | 落ちた帽子（案 C）：水ぎわの光・つばの下の暗い水・手前の逆さの像を含む |
+| Effects/fx_cap_splash_0〜2.png | 28x16 | 着水のしぶきと輪だけ（帽子は含まない。帽子と重なる画素は空けてあるので、前後の順はどちらでもよい） |
 | Props/ch2_puddle_2.png（ch2_alley.py） | 40x16 | 帽子が落ちる大きめの水たまり |
+
+大きさはどれも縦横とも偶数（2026-12-13 に直した。決まり「動かす演出の絵・重ねる絵は、縦横を偶数ドットにする」）。
+奇数だと、取り込みの基準（Characters は足元まんなか、Effects は真ん中）が半ドットの位置になり、Unity の画面で
+1 列ずれたり 1 ドット欠けたりした（kaito_cap_puddle 13x9 のつばの右先 (12, 5) が消えていた）。
+描いた画素は変えず、右の列・下の行に透明を足しただけなので、絵の左上の位置（下の合わせ方の数字）は変わらない。
 
 雨の輪（落ちたあとのくり返し）は、第 1 章の Effects/fx_ripple_0〜3（16x8）をそのまま使う（新しい絵は作らない）。
 
@@ -210,15 +215,25 @@ def splash_frames():
     return frames
 
 
+def even(im):
+    """縦横を偶数にする：右の列・下の行に透明を足す（描いた画素と左上の位置は変えない）。"""
+    w, h = im.width + im.width % 2, im.height + im.height % 2
+    if (w, h) == im.size:
+        return im
+    out = Image.new("RGBA", (w, h), CLEAR)
+    out.paste(im, (0, 0))
+    return out
+
+
 def make_all():
-    """名前 → (フォルダ, 絵)。"""
+    """名前 → (フォルダ, 絵)。どれも縦横を偶数にしてから書き出す（even）。"""
     items = {}
     fall = [cap_from_head(), _img(FALL_1), _img(FALL_2), _img(dry(CAP_PUDDLE))]
     for i, im in enumerate(fall):
-        items[f"kaito_cap_fall_{i}"] = (("Characters", "Kaito"), im)
-    items["kaito_cap_puddle"] = (("Characters", "Kaito"), _img(CAP_PUDDLE))
+        items[f"kaito_cap_fall_{i}"] = (("Characters", "Kaito"), even(im))
+    items["kaito_cap_puddle"] = (("Characters", "Kaito"), even(_img(CAP_PUDDLE)))
     for i, im in enumerate(splash_frames()):
-        items[f"fx_cap_splash_{i}"] = (("Effects",), im)
+        items[f"fx_cap_splash_{i}"] = (("Effects",), even(im))
     return items
 
 
