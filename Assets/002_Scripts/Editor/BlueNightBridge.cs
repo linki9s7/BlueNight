@@ -121,6 +121,7 @@ namespace BlueNight.EditorTools
                         case "title": BlueNightSetup.BuildTitleScene(); break;
                         case "ch1": BlueNightSetup.BuildChapter1Scene(); break;
                         case "ch2proto": BlueNightSetup.BuildChapter2ProtoScene(); break;
+                        case "ch2alley": BlueNightSetup.BuildChapter2AlleyScene(); break;
                         default: throw new ArgumentException($"unknown scene: {r.arg}");
                     }
                     return $"built {r.arg}";

@@ -21,12 +21,14 @@ import json  # noqa: E402
 import ch1_assets  # noqa: E402
 import ch1_interior  # noqa: E402
 import ch1_more  # noqa: E402
+import ch2_alley  # noqa: E402
 import ch2_proto  # noqa: E402
 import m1_assets  # noqa: E402
 import nemu  # noqa: E402
 import npc  # noqa: E402
 import kaito  # noqa: E402
 import kaito_shadow  # noqa: E402
+import kaito_cap  # noqa: E402
 import kids  # noqa: E402
 import portrait  # noqa: E402
 import room  # noqa: E402
@@ -671,6 +673,7 @@ def main():
     nemu = build_nemu()
     kaito_sheets = build_kaito()   # 第 2 章の海斗
     kaito_shadow.build(save)       # 第 2 章：海斗の影（逃げた影）
+    kaito_cap.build(save)          # 第 2 章：海斗の帽子が水たまりに落ちる場面（帽子・しぶき）
     tiles = build_tiles()
     props = build_props()
     m1 = m1_assets.build(save)
@@ -683,6 +686,7 @@ def main():
     home = room.build(save)
     kids.build(save)   # 回想 1 の 8 歳のルリとミオ
     ch2_proto.build(save)   # 第 2 章の試作：門灯・ランタン立て
+    alley = ch2_alley.build(save)   # 第 2 章：雨の路地（バッティングセンターの裏）の建物・地面・小物
     faces = portrait.build(save)
     faces.update({f"nemu_{k}": v for k, v in NEMU_FACES.items()})
     ui = ui_title.build_ui(save)
@@ -701,6 +705,7 @@ def main():
         os.path.join(PREVIEW, "faces.png"))
     build_ui_title_preview(ui, title, faces)
     build_room_preview(home)
+    ch2_alley.build_preview(alley)   # preview/ch2_alley.png
     print("done")
 
 

@@ -24,7 +24,9 @@
   .  透明
   H  髪        h 髪のつや   k 刈り上げ・もみあげ（暗い髪）
   S  肌        Z 顔の内側の平らな肌（口のまわりに影を付けない）   a 光の側（画面左）の腕   n 奥の手（暗い肌）
-  E  まつげ    e 目のつや   I ひとみ（琥珀）   r ほお   m 口
+  U  正面の耳（肌）
+  E  まつげ    e 目のつや   I ひとみ（琥珀）   r ほお   m 口（こげ茶。今は使っていない）   M 口（赤みのある濃い色 rose1）
+  o  横顔の口角（肌の影の色 skin0）
   C  帽子（正面・後ろ）   V 帽子（横）   c 帽子のボタン   w 帽子のベルト   d 帽子のつば（奥）   D 後ろ姿のつば（上の面）
   J  ジャージ   L そで   l 奥のそで（暗い）   T T シャツ   K サポーター
   Q  ズボン    R 奥の脚    F くつ   f 奥のくつ（暗い）
@@ -41,7 +43,8 @@ ANIMS = ("idle", "walk")
 
 MATS = {
     "H": Mat("hair2", "hair1", "hair3", group="Hhk", d=2),
-    "S": Mat("skin1", "skin0", "skin2", group="SZEeIrma"),
+    "S": Mat("skin1", "skin0", "skin2", group="SZEeIrmaUMo"),
+    "U": Mat("skin1", "skin0", "skin2", group="SZEeIrmaUMo"),   # 正面の耳：顔と同じ部品（顔の右ふちに影の線を二重に出さない）
     "C": Mat("red1", "red0", "red2", group="CcwD", d=2),      # 帽子（つば d は別の部品。後ろ姿のつば D の上は影にしない＝帯に見えないように）
     "V": Mat("red1", "red0", "red2", group="Vd"),             # 横向きの帽子：影は下の縁 1 行だけ
     "D": Mat("red2", "red1", "red2", group="D"),              # 後ろ姿のつば（上の面）：月明かりを受けて帽子の山より明るい
@@ -54,7 +57,7 @@ MATS = {
     "F": Mat("tee2", "tee1", "tee3", group="F"),
     "Y": Mat("tee2", "tee1", "tee3", group="Yyx"),            # ボール：左上が白く光り、右下が影
 }
-DIRECT = {"E": "hair0", "e": "moon3", "I": "amber1", "r": "blush0", "m": "brown2", "Z": "skin1", "a": "skin2",
+DIRECT = {"E": "hair0", "e": "moon3", "I": "amber1", "r": "blush0", "m": "brown2", "M": "rose1", "o": "skin0", "Z": "skin1", "a": "skin2",
           "n": "skin0", "h": "hair3", "k": "hair1", "c": "red2", "w": "tee3", "d": "red0", "l": "red0",
           "f": "tee1", "x": "red2", "y": "red1"}
 
@@ -65,14 +68,14 @@ def _mirror(rows):
 
 
 # ---------------------------------------------------------------- 頭（14 行：帽子 6＋額 1＋顔 7）
-FACE_DOWN = [
-    "..SZEEZZZZEEZS..",
-    "..SEeIZZZZeIES..",
-    "..SZIIZZZZIIZS..",
-    "..SrZZZZZZZZrS..",
-    "...SZZmZZmZZS...",   # 両方の口角を上げた笑い口
-    "...SZZZmmZZZS...",
-    "....SZZZZZZS....",
+FACE_DOWN = [   # 試作 v5 の F8（ユーザーの「いいね」、2026-12-13）。丸いパンに見えないように：
+    "..kSZEEZZEEZSk..",   # 顔の幅 10（両わきは刈り上げのもみあげ）。目は 1 ずつ内へ（間 2 ドット、ルリと同じ）
+    "..USEeIZZeIESU..",   # 耳（U）が左右に 1 ドット出る（顔グラフィックと同じ、耳の上は暗い刈り上げ）
+    "..USZIIZZIIZSU..",
+    "...SrZZZZZZrS...",   # ほおの赤みは目じりの真下（顔のはしにしない）
+    "....SZMZZMZS....",   # ほおから下を早めにすぼめる（10 → 8 → 6 → あご 4）。口は両方の口角を上げた笑い口（M：赤みのある濃い色）
+    ".....SZMMZS.....",
+    "......SSSS......",
 ]
 HEAD_DOWN = {
     "cap": [
@@ -129,14 +132,14 @@ HEAD_UP = {
     ],
 }
 # 右向き：頭のうしろの髪は帽子の下の 3 行だけ（短い髪）。耳は平らな肌、耳の前に細いもみあげ
-FACE_RIGHT = [
+FACE_RIGHT = [   # 試作 v7（ユーザーが「入れる」、2026-12-13）。口は案 H の位置（あごのすぐ上の行、前のふちから後ろへ）
     "..kHHHHkSSSEES..",
     "...kHZZkSSSeIS..",
     "...kHZZZZZZIIS..",
-    "....kkZZZZZZrS..",
-    ".....SZZZZZmS...",   # 口角（前）が上がる
-    "......SZZmmZS...",
-    ".......SZZZS....",
+    "....kkZZZZrZZZS.",   # 鼻を 1 ドット前へ（月明かりで明るい点）。ほおの赤みは口角の 1 つ後ろの上
+    ".....SZZZZZoZZ..",   # 上くちびる（ふちを 1 前へ）。o：口角（肌の影の色）が後ろ上へ上がる
+    "......SZZZZZMM..",   # 口は 2 ドット（rose1）。前のはしが輪郭に出て、くちびるの合わせ目に見える。口のまわりは平らな肌 Z（自動の影で口が読めなくならないように）
+    ".......SZZZZZ...",   # あごの先も平らな肌（影の色だと口の前から暗い点が下へ続いて、への字・人相が悪く見えた）
 ]
 HEAD_RIGHT = {
     "cap": [
