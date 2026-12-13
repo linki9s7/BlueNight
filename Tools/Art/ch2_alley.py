@@ -1047,7 +1047,7 @@ def alley_scene(items, with_people=True):
     put_tl(im["ch2_downpipe"], 288 + 40, G - 80)
     # 小物
     put(im["ch2_ac_unit_stack"], 470, G + 6)
-    put(im["ch2_ac_unit"], 330, G + 22)
+    put(im["ch2_ac_unit"], 330, G + 6)   # 室外機は壁ぎわに（道の真ん中に出さない。ユーザーの指摘）
     put(im["ch2_trash_station"], 248, G + 10)
     put(im["ch2_umbrella_lost"], 420, G + 2)
     put(im["ch2_ball"], 128, G + 6)

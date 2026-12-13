@@ -231,7 +231,7 @@ namespace BlueNight.EditorTools
 
             // 見本と同じ位置
             Collide(AlleyPut(props, "Props/ch2_ac_unit_stack", 470, g + 6, lit), 1.2f, 0.5f);
-            Collide(AlleyPut(props, "Props/ch2_ac_unit", 330, g + 22, lit), 1.1f, 0.5f);
+            Collide(AlleyPut(props, "Props/ch2_ac_unit", 330, g + 6, lit), 1.1f, 0.5f);
             Collide(AlleyPut(props, "Props/ch2_trash_station", 248, g + 10, lit), 2f, 0.6f);
             AlleyPut(props, "Props/ch2_umbrella_lost", 420, g + 2, lit);
             AlleyPut(props, "Props/ch2_ball", 128, g + 6, lit);
@@ -241,7 +241,7 @@ namespace BlueNight.EditorTools
             AlleyPut(props, "Props/ch2_puddle_0", 420, g + 90, lit, -95);
 
             // 右へ足した分
-            Collide(AlleyPut(props, "Props/ch2_ac_unit", 532, g + 20, lit), 1.1f, 0.5f);          // トタンの裏の前
+            Collide(AlleyPut(props, "Props/ch2_ac_unit", 532, g + 6, lit), 1.1f, 0.5f);          // トタンの裏の前
             Collide(AlleyPut(props, "Props/ch2_ac_unit_stack", 690, g + 6, lit), 1.2f, 0.5f);     // トタンの物置の前
             AlleyPut(props, "Props/ch2_umbrella_lost", 652, g + 2, lit);                            // 2 つ目の軒下
             AlleyPut(props, "Props/ch2_puddle_1", 560, g + 72, lit, -95);
