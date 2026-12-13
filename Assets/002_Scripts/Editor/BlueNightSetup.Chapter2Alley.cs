@@ -275,7 +275,7 @@ namespace BlueNight.EditorTools
 
         static void Collide(GameObject go, float width, float height) => AddFootCollider(go, new Vector2(width, height));
 
-        // ------------------------------------------------------------------ 海斗・落ちた帽子
+        // ------------------------------------------------------------------ 海斗・帽子が落ちる動き
 
         static void AlleyPeople(GameObject root, Material lit)
         {
@@ -285,10 +285,49 @@ namespace BlueNight.EditorTools
             // 海斗：的の壁（x 128〜161）の前に、後ろ向きで立つ（見本と同じ位置）
             CreateLoopWithFootShadow(people, "Kaito (idle up)", "Characters/Kaito/kaito_idle_up_", AlleyFoot(152, AlleyGround + 30), lit, 3f);
 
-            // 大きい水たまりに落ちた帽子：kaito_cap.py の LAYOUT。P＝水たまりの左上、帽子の左上＝P + (20, 2)
-            int px = 600, py = AlleyGround + 44;
+            AlleyCapFall(root, people, lit);
+        }
+
+        /// <summary>
+        /// 帽子が水たまりに落ちる動き（確認用。キー 8 で再生、CapFallPreview）。置き方は kaito_cap.py の LAYOUT（CapFallPreview にも同じ値）：
+        /// K＝正面の海斗の絵の左上、水たまりの左上 P＝K + (12, 27)、落ちた帽子の左上＝P + (20, 2)、しぶきの左上＝P + (14, −3)。
+        /// 大きい水たまりはこれまでと同じ左上 (600, G + 44) なので、K＝(588, G + 17)。
+        /// 落ちた帽子・しぶき・空中の帽子は、ほかの小物（ボール・忘れ傘）と同じく暗がりのタイルより手前（並び 0、足元の Y で前後）。
+        /// 空中の帽子は海斗の足元の 1 ドット手前で並べる（SortingGroup）ので、頭の上にある時も海斗より手前に描かれる。
+        /// </summary>
+        static void AlleyCapFall(GameObject root, GameObject people, Material lit)
+        {
+            int kx = 588, ky = AlleyGround + 17;
+            int px = kx + CapFallPreview.PuddleFromKaito.x, py = ky + CapFallPreview.PuddleFromKaito.y;
             AlleyPutTopLeft(people, "Props/ch2_puddle_2", px, py, lit, -95);
-            AlleyPutTopLeft(people, "Characters/Kaito/kaito_cap_puddle", px + 20, py + 2, lit, -94);
+
+            var kaito = CreateLoopWithFootShadow(people, "Kaito (cap fall)", "Characters/Kaito/kaito_idle_down_", AlleyFoot(kx + 8, ky + 35), lit, 3f);
+
+            var c = CapFallPreview.CapPuddleFromPuddle;
+            var fallen = AlleyPutTopLeft(people, "Characters/Kaito/kaito_cap_puddle", px + c.x, py + c.y, lit, 0);
+            fallen.name = "Kaito Cap (in puddle)";
+
+            // しぶき：Effects の絵は真ん中が基準（28x16）
+            var sp = CapFallPreview.SplashFromPuddle;
+            var splash = CreateSpriteObject(people, "Kaito Cap Splash", "Effects/fx_cap_splash_0", AlleyFoot(px + sp.x + 14, py + sp.y + 8), lit);
+
+            // 空中の帽子：並びの基準を海斗の足元の 1 ドット手前に置いた SortingGroup の子（位置は CapFallPreview が段ごとに置く）
+            var flight = new GameObject("Kaito Cap (flying)");
+            flight.transform.SetParent(people.transform, false);
+            flight.transform.position = AlleyFoot(kx + 8, ky + 36);
+            flight.AddComponent<SortingGroup>();
+            var flying = CreateSpriteObject(flight, "Cap", "Characters/Kaito/kaito_cap_fall_0", flight.transform.position, lit);
+
+            var preview = new GameObject("Cap Fall Preview").AddComponent<CapFallPreview>();
+            preview.transform.SetParent(root.transform, false);
+            var fall = new Sprite[4];
+            for (int i = 0; i < fall.Length; i++)
+                fall[i] = LoadSprite($"{TexturesRoot}/Characters/Kaito/kaito_cap_fall_{i}.png");
+            preview.Configure(kaito.GetComponent<SpriteRenderer>(), LoadFrames($"{TexturesRoot}/Characters/Kaito/kaito_idle_down_"),
+                LoadFrames($"{TexturesRoot}/Characters/Kaito/kaito_nocap_idle_down_"), 3f, fall,
+                LoadSprite($"{TexturesRoot}/Characters/Kaito/kaito_cap_puddle.png"), AlleyFrames("fx_cap_splash_", 3),
+                flying.GetComponent<SpriteRenderer>(), fallen.GetComponent<SpriteRenderer>(), splash.GetComponent<SpriteRenderer>(),
+                AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
         }
 
         // ------------------------------------------------------------------ 当たり判定

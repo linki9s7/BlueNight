@@ -26,13 +26,15 @@
 1 列ずれたり 1 ドット欠けたりした（kaito_cap_puddle 13x9 のつばの右先 (12, 5) が消えていた）。
 描いた画素は変えず、右の列・下の行に透明を足しただけなので、絵の左上の位置（下の合わせ方の数字）は変わらない。
 
-雨の輪（落ちたあとのくり返し）は、第 1 章の Effects/fx_ripple_0〜3（16x8）をそのまま使う（新しい絵は作らない）。
+雨の輪（落ちたあとのくり返し）は、雨の仕組み（Rendering/RainEffect.cs）が水たまりに出す輪（Effects/fx_rain_ripple_*、ch2_rain.py）を使う。
+ch2_puddle_2 では、帽子にかからない左の水面だけに出る設定（BlueNightSetup.Chapter2Alley.cs の AlleyRain）。
+初めは第 1 章の fx_ripple_0〜3 を使う案だったが、第 2 章の水の色では最後のコマが見えなかったので使わない
+（下の LAYOUT["ripple"]・TIMING["wait"・"ripple"] は v2 の見せる画像 cap_fall_v2.py を作り直すためだけに残してある）。
 
 合わせ方（ドット。どれも絵の左上の点どうし。K＝海斗の絵 16x35 の左上、P＝水たまり ch2_puddle_2 の左上）
   P = K + (12, 27)                       水たまり：海斗の足元の右ななめ前（下の LAYOUT["puddle"]）
   kaito_cap_puddle  = P + (20, 2)        落ちた帽子（水ぎわの行 = 帽子の絵の 7 行目 → 水たまりの 9 行目）
   fx_cap_splash_*   = P + (14, -3)       しぶき（= 落ちた帽子の左上 + (-6, -5)）
-  fx_ripple_*       = P + (3, 4)         雨の輪（帽子の左の水面。輪が水の外へ出ない位置）
   kaito_cap_fall_0  = K + (2, -4)        頭の上の帽子（K + (2, 1)）から 5 ドット浮く。髪の先とは 1 ドットあく
   kaito_cap_fall_1  = K + (12, 3)
   kaito_cap_fall_2  = K + (20, 13)
@@ -44,7 +46,9 @@ Unity は絵の中心（または足元）が基準なので、C# では「左�
   0.25 fall_0（ここで海斗は kaito_nocap_idle_down_* に替わる。帽子が一瞬止まって見える「ふわっ」）
   0.12 fall_1 → 0.12 fall_2 → 0.10 fall_3
   0.08 splash_0（帽子は kaito_cap_puddle に替わる）→ 0.10 splash_1 → 0.14 splash_2
-  そのあと kaito_cap_puddle のまま。1〜3 秒おき（ばらつかせる）に fx_ripple_0〜3 を 0.10・0.12・0.12・0.14 秒
+  そのあと kaito_cap_puddle のまま（雨の輪は RainEffect が出す）
+Unity の確認用シーン（Ch2_AlleyPreview、キー 8）で再生する部品 Rendering/CapFallPreview.cs に、LAYOUT と TIMING と同じ値を書いてある。
+どちらかを変えたら、もう片方も同じに直すこと。
 """
 
 from PIL import Image, ImageDraw
@@ -58,12 +62,12 @@ LAYOUT = {
     "puddle": (12, 27),        # K からの水たまりの左上
     "cap_puddle": (20, 2),     # P から
     "splash": (14, -3),        # P から
-    "ripple": (3, 4),          # P から（fx_ripple_*）
+    "ripple": (3, 4),          # P から（fx_ripple_*。今は使わない：上の説明）
     "fall": [(2, -4), (12, 3), (20, 13), (30, 24)],   # K から
 }
 TIMING = {
     "stand": 0.8, "fall": [0.25, 0.12, 0.12, 0.10], "splash": [0.08, 0.10, 0.14],
-    "wait": (1.0, 3.0), "ripple": [0.10, 0.12, 0.12, 0.14],
+    "wait": (1.0, 3.0), "ripple": [0.10, 0.12, 0.12, 0.14],   # wait・ripple は今は使わない（上の説明）
 }
 
 # ---------------------------------------------------------------- 記号 → 色
