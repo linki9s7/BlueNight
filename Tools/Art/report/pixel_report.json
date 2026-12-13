@@ -659,6 +659,83 @@
   "reviewed": "v0.16（輪郭線なし）：目・ほお・口・組んだ手は形の細部。光の向き（茶）：杖は体の右側（影の側）なので暗い色の 1 ドットの線"
  },
  {
+  "file": "Characters/Kaito/kaito_cap_fall_0.png",
+  "group": "characters",
+  "colors": 5,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 0.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 帽子が水たまりに落ちる場面（kaito_cap.py、2026-12-13）：浮いた AA 候補はボタン・つばの先・ベルトの白の端で、形の細部。バンディング（kaito_cap_puddle）：水ぎわの光の線と、その下の手前の逆さの像（1 行）は水面の映り込みで、陰影の帯ではない"
+ },
+ {
+  "file": "Characters/Kaito/kaito_cap_fall_1.png",
+  "group": "characters",
+  "colors": 5,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 1.6,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 帽子が水たまりに落ちる場面（kaito_cap.py、2026-12-13）：浮いた AA 候補はボタン・つばの先・ベルトの白の端で、形の細部。バンディング（kaito_cap_puddle）：水ぎわの光の線と、その下の手前の逆さの像（1 行）は水面の映り込みで、陰影の帯ではない"
+ },
+ {
+  "file": "Characters/Kaito/kaito_cap_fall_2.png",
+  "group": "characters",
+  "colors": 6,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 1,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 帽子が水たまりに落ちる場面（kaito_cap.py、2026-12-13）：浮いた AA 候補はボタン・つばの先・ベルトの白の端で、形の細部。バンディング（kaito_cap_puddle）：水ぎわの光の線と、その下の手前の逆さの像（1 行）は水面の映り込みで、陰影の帯ではない"
+ },
+ {
+  "file": "Characters/Kaito/kaito_cap_fall_3.png",
+  "group": "characters",
+  "colors": 6,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 1,
+  "noisePercent": 3.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 帽子が水たまりに落ちる場面（kaito_cap.py、2026-12-13）：浮いた AA 候補はボタン・つばの先・ベルトの白の端で、形の細部。バンディング（kaito_cap_puddle）：水ぎわの光の線と、その下の手前の逆さの像（1 行）は水面の映り込みで、陰影の帯ではない"
+ },
+ {
+  "file": "Characters/Kaito/kaito_cap_puddle.png",
+  "group": "characters",
+  "colors": 9,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 4,
+  "bandingColors": [
+   "#7a2340"
+  ],
+  "floatingAA": 2,
+  "noisePercent": 6.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "第 2 章の海斗（試作 v8 をユーザーが承認、2026-12-12。輪郭線なし・月明かりの縁取り）。バンディング：正面の帽子のベルトとまつげに挟まれた額の 1 行の肌、横向きの腕と胴のあいだにのぞく 1 列のジャージ、左向きの斜めに下ろした 1 ドット幅の腕（光の側を明るい肌）、歩幅の脚の段差とボールに接するズボンの影は、形の線。浮いた AA 候補：ほお・くつのつや・サポーターの角・ツンツンの髪の先・奥の手は形の細部。光の向き：hair の系統は髪と紺のズボン（基本が hair3）、tee は T シャツ・ボール・くつ、skin は顔と腕で共有しているので、系統の重心では逆に見える（陰影は chara.py の自動で、部品ごとに右下が影・左上の縁が光）。正面の顔（v5 の F8、ユーザーの「いいね」、2026-12-13）：内へ寄せた目のまつげの斜めの線と、口角・ほおの赤み・あごの線に挟まれた肌は顔の形の線（帯ではない）。額の右はし（もみあげの横）の影の 1 ドットとほおの赤みは形の細部 ／ 帽子が水たまりに落ちる場面（kaito_cap.py、2026-12-13）：浮いた AA 候補はボタン・つばの先・ベルトの白の端で、形の細部。バンディング（kaito_cap_puddle）：水ぎわの光の線と、その下の手前の逆さの像（1 行）は水面の映り込みで、陰影の帯ではない"
+ },
+ {
   "file": "Characters/Kaito/kaito_idle_down_0.png",
   "group": "characters",
   "colors": 18,
@@ -11900,6 +11977,56 @@
   "reviewed": "演出（光の輪・つぶ・波紋・小さな蛾）は点や輪そのものが絵で、陰影ではない"
  },
  {
+  "file": "Effects/fx_cap_splash_0.png",
+  "group": "effects",
+  "colors": 2,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 24.1,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "moon": [
+    -0.2,
+    -6.0
+   ]
+  },
+  "reviewed": "演出（光の輪・つぶ・波紋・小さな蛾）は点や輪そのものが絵で、陰影ではない ／ 着水のしぶき（kaito_cap.py）：光の向き（moon）は、はねた粒の明るい点（moon2）が上、輪（moon1 の粒）が下にあるためで、陰影ではない"
+ },
+ {
+  "file": "Effects/fx_cap_splash_1.png",
+  "group": "effects",
+  "colors": 2,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 10.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "演出（光の輪・つぶ・波紋・小さな蛾）は点や輪そのものが絵で、陰影ではない ／ 着水のしぶき（kaito_cap.py）：光の向き（moon）は、はねた粒の明るい点（moon2）が上、輪（moon1 の粒）が下にあるためで、陰影ではない"
+ },
+ {
+  "file": "Effects/fx_cap_splash_2.png",
+  "group": "effects",
+  "colors": 2,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 25.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "演出（光の輪・つぶ・波紋・小さな蛾）は点や輪そのものが絵で、陰影ではない ／ 着水のしぶき（kaito_cap.py）：光の向き（moon）は、はねた粒の明るい点（moon2）が上、輪（moon1 の粒）が下にあるためで、陰影ではない"
+ },
+ {
   "file": "Effects/fx_capture_0.png",
   "group": "effects",
   "colors": 1,
@@ -14010,6 +14137,23 @@
   ],
   "floatingAA": 0,
   "noisePercent": 0.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "水たまり：映った空の横の筋は映り込みで、陰影ではない"
+ },
+ {
+  "file": "Props/ch2_puddle_2.png",
+  "group": "street_night",
+  "colors": 4,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#243266"
+  ],
+  "floatingAA": 0,
+  "noisePercent": 0.2,
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "水たまり：映った空の横の筋は映り込みで、陰影ではない"

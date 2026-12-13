@@ -158,6 +158,25 @@ PUDDLE_2 = [  # 2 マス 32x12（石畳の目地にそって横に長い）
     "................................",
 ]
 
+PUDDLE_3 = [  # 40x16（ひと回り大きい。海斗の帽子が落ちる水たまり。帽子・しぶき・雨の輪が水の中に収まる広さ。kaito_cap.py）
+    "..........OOOOOOOOO.....................",
+    "......OOOOwwwwwwwwwOOOOO........OOOO....",
+    "....OOwwwwmsswwwwwwwwwwwOOOOOOOOwwwwOO..",
+    "..OOwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwO.",
+    ".OwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwO.",
+    "OwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwO",
+    "OwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwO",
+    "OwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwsswwwwO",
+    ".OwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwO.",
+    ".OwwwwwwwwwwwsssswwwwwwwwwwwwwwwwwwwwwO.",
+    "..OOwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwOO..",
+    "....OOOwwwwwwwwwwwwwwwwwwwwwwwwwwwOOO...",
+    ".......OOOOwwwwwwwwwwwwwwwwwwwOOOO......",
+    "...........OOOOOOOOOOOOOOOOOOOO.........",
+    "........................................",
+    "........................................",
+]
+
 
 # ================================================================ バッティングセンター
 # 裏の路地から見上げる形：手前に低い壁（海斗が投げる壁）、その上に高い支柱と緑の網、網ごしに中の打席と機械。
@@ -897,6 +916,7 @@ def make_all():
     items["ch2_roof_tin"] = ("Tiles", tile_roof_tin())
     items["ch2_puddle_0"] = ("Props", from_map(PUDDLE_1, PUDDLE_KEY))
     items["ch2_puddle_1"] = ("Props", from_map(PUDDLE_2, PUDDLE_KEY))
+    items["ch2_puddle_2"] = ("Props", from_map(PUDDLE_3, PUDDLE_KEY))
     # バッティングセンター
     items["ch2_bc_wall_0"] = ("Buildings", bc_wall("plain"))
     items["ch2_bc_wall_1"] = ("Buildings", bc_wall("marks"))
@@ -1066,6 +1086,7 @@ LABELS = {
     "ch2_roof_tin": ("上から見たトタン屋根", "建物の上・通れない"),
     "ch2_puddle_0": ("水たまり（1 マス）", "地面・通れる（逆さの影の場所）"),
     "ch2_puddle_1": ("水たまり（2 マス）", "地面・通れる（逆さの影の場所）"),
+    "ch2_puddle_2": ("水たまり（大きめ 40x16）", "地面・通れる（海斗の帽子が落ちる所）"),
     "ch2_bc_wall_0": ("バッティングセンターの裏の壁", "壁・通れない（並べる）"),
     "ch2_bc_wall_1": ("同じ壁（ボールの跡）", "壁・通れない（並べる）"),
     "ch2_bc_wall_target": ("同じ壁（的の四角）", "壁・通れない（海斗が投げる壁）"),
