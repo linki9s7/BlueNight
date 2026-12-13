@@ -1,6 +1,7 @@
 using BlueNight.Core;
 using BlueNight.LightShadow;
 using BlueNight.Player;
+using BlueNight.Rendering;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -65,6 +66,8 @@ namespace BlueNight.EditorTools
 
             var follow = camera.gameObject.AddComponent<CameraFollow2D>();
             follow.Configure(player.transform, new Rect(0f, 0f, AlleyWidth / 16f, AlleyBottom / 16f));
+
+            AlleyRain(root, lit);   // 雨（案 A・B・C・B と C の間をキー 1/2/3/4/0 で切り替えて見比べる試作）
 
             EditorSceneManager.SaveScene(scene, Chapter2AlleyScenePath);
             Debug.Log($"[BlueNight] {Chapter2AlleyScenePath} を作成しました。再生して、ルリを歩かせて第 2 章の路地の絵を見て回れます。");
@@ -293,6 +296,79 @@ namespace BlueNight.EditorTools
             AddWall(edges, "Fence", new Vector2(w / 2f, -0.125f), new Vector2(w + 2f, 3.75f));   // y −2〜1.75
             AddWall(edges, "Left", new Vector2(-0.5f, wallFoot / 2f), new Vector2(1f, wallFoot + 2f));
             AddWall(edges, "Right", new Vector2(w + 0.5f, wallFoot / 2f), new Vector2(1f, wallFoot + 2f));
+        }
+
+        // ------------------------------------------------------------------ 雨（試作：案 A・B・C を見比べる）
+
+        /// <summary>
+        /// 雨（Tools/Art/ch2_rain.py の fx_rain_*）と、案を切り替える確認用の部品。数字は Logs/ch2_work/rain/rain_v1.py の見本と同じ。
+        /// 色は 1 色（淡い水色）で、色合いは灯りで付く。darkAlpha は暗がりでの見え方（A ほぼ見えない／B うっすら／C はっきり）の調整（RainEffect の説明）。
+        /// はねは石畳の上だけ（軒下の乾いた石は除く）。水たまりには雨の輪。
+        /// </summary>
+        static void AlleyRain(GameObject root, Material lit)
+        {
+            Sprite[] Lines(string key, params int[] lengths)
+            {
+                var list = new Sprite[lengths.Length];
+                for (int i = 0; i < lengths.Length; i++)
+                    list[i] = LoadSprite($"{TexturesRoot}/Effects/fx_rain_{key}_{lengths[i]}.png");
+                return list;
+            }
+            Sprite[] Frames(string prefix, int count)
+            {
+                var list = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                    list[i] = LoadSprite($"{TexturesRoot}/Effects/{prefix}{i}.png");
+                return list;
+            }
+
+            var styles = new[]
+            {
+                new RainEffect.Style { label = "A まばらで静か", lineCount = 55, lines = Lines("a", 4, 5), slope = 4, pixelsPerSecond = 160f,
+                    darkAlpha = 0.25f, splashChance = 0.6f, rippleInterval = 1.6f },
+                new RainEffect.Style { label = "B ふつう", lineCount = 110, lines = Lines("b", 5, 6), slope = 3, pixelsPerSecond = 220f,
+                    darkAlpha = 0.5f, splashChance = 0.8f, rippleInterval = 0.9f },
+                new RainEffect.Style { label = "C やや強め", lineCount = 190, lines = Lines("c", 6, 7), slope = 2, pixelsPerSecond = 280f,
+                    darkAlpha = 0.85f, splashChance = 1f, rippleInterval = 0.5f },
+                // B と C の間（ユーザーが B か C で迷っているので足した）。傾きは B と同じ 3：1（5：2 は短い線では段がふぞろいになる）
+                new RainEffect.Style { label = "B と C の間", lineCount = 150, lines = Lines("b", 6, 7), slope = 3, pixelsPerSecond = 250f,
+                    darkAlpha = 0.68f, splashChance = 0.9f, rippleInterval = 0.7f },
+            };
+
+            int groundTop = AlleyBottom - AlleyGround;        // 石畳の上のふち（ワールドのドット 128）
+            int fenceTop = AlleyBottom - 240;                 // 塀の上のふち（32）
+            var ground = new[] { new RectInt(0, fenceTop, AlleyWidth, groundTop - fenceTop) };
+            var dry = new[] { new RectInt(25 * 16, groundTop - 16, 64, 16), new RectInt(38 * 16, groundTop - 16, 64, 16) };   // 軒下の乾いた石畳
+            int g = AlleyGround;
+            var puddles = new[]
+            {
+                AlleyPuddle("Props/ch2_puddle_1", 196, g + 46, true),
+                AlleyPuddle("Props/ch2_puddle_0", 420, g + 90, false),
+                AlleyPuddle("Props/ch2_puddle_1", 560, g + 72, true),
+                AlleyPuddle("Props/ch2_puddle_0", 742, g + 58, false),
+                AlleyPuddle("Props/ch2_puddle_0", 120, g + 84, false),
+                // 帽子の落ちた大きい水たまり（左上 600, g + 44、40x16）：帽子（右寄り）にかからない左の水面だけ
+                new RainEffect.Puddle { rect = new RectInt(602, AlleyBottom - (g + 44) - 16 + 2, 18, 12), large = true },
+            };
+
+            var rainGo = new GameObject("Rain");
+            rainGo.transform.SetParent(root.transform, false);
+            var rain = rainGo.AddComponent<RainEffect>();
+            rain.Configure(styles, 1, lit, Frames("fx_rain_splash_", 3), Frames("fx_rain_ripple_", 4), Frames("fx_rain_ripple_s_", 4),
+                ground, dry, puddles);
+
+            var switcher = new GameObject("Rain Preview Switcher").AddComponent<RainPreviewSwitcher>();
+            switcher.transform.SetParent(root.transform, false);
+            switcher.Configure(rain, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
+        }
+
+        /// <summary>AlleyPut と同じ置き方の水たまりの、水面の四角（ワールドのドット座標。ふちを 1〜2 ドット内側へ）。</summary>
+        static RainEffect.Puddle AlleyPuddle(string texture, int x, int footY, bool large)
+        {
+            var sprite = LoadSprite($"{TexturesRoot}/{texture}.png");
+            int w = (int)sprite.rect.width, h = (int)sprite.rect.height;
+            int left = x - w / 2, bottom = AlleyBottom - footY;
+            return new RainEffect.Puddle { rect = new RectInt(left + 2, bottom + 1, w - 4, h - 2), large = large };
         }
     }
 }
