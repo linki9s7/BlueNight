@@ -15,6 +15,8 @@ namespace BlueNight.Rendering
     /// ただし降る線は暗がりのタイル（地面だけを暗くする）より手前にあるので、灯りだけでは暗がりでも見えすぎる。
     /// そこで、場面の点の灯り（Point Light 2D）からの近さで線の不透明度を 3 段に分ける（灯りの中 1／ふち／暗がり darkAlpha）。
     /// 半透明は同じ 1 ドットの格子の上で重ねるだけ（Tools/Art/STYLE.md 6）。
+    /// 水たまりの雨の輪は、暗がりのタイルより手前に描く（奥だと暗がりに沈んで見えなかった）。濃さは降る線と同じ 3 段。
+    /// 降り方は 1 つ（ユーザーが「B と C の間」に決めた。2026-12-13。数字はシーンを作る側 AlleyRain）。
     /// 音は出さない。
     /// </summary>
     public class RainEffect : MonoBehaviour
@@ -27,16 +29,15 @@ namespace BlueNight.Rendering
         static readonly float[] SplashFrameTime = { 0.05f, 0.05f, 0.06f };
         static readonly float[] RippleFrameTime = { 0.10f, 0.12f, 0.12f, 0.14f };
 
-        /// <summary>雨の降り方 1 つ分（案 A・B・C）。</summary>
+        /// <summary>雨の降り方。</summary>
         [Serializable]
         public class Style
         {
-            public string label = "B ふつう";
-            public int lineCount = 110;
+            public int lineCount = 150;
             public Sprite[] lines;                                   // 長さ違いの線（どれも同じ傾き）
             public int slope = 3;                                    // 下へ slope ドットで横へ 1 ドット
-            public float pixelsPerSecond = 220f;
-            [Range(0f, 1f)] public float darkAlpha = 0.5f;            // 暗がりでの不透明度（A ほぼ見えない／B うっすら／C はっきり）
+            public float pixelsPerSecond = 250f;
+            [Range(0f, 1f)] public float darkAlpha = 0.68f;           // 暗がりでの不透明度
             [Range(0f, 1f)] public float splashChance = 0.8f;
             public float rippleInterval = 0.9f;                       // 水たまり 1 つに輪が出るおおよその間隔（秒）
         }
@@ -49,8 +50,8 @@ namespace BlueNight.Rendering
             public bool large;
         }
 
-        [SerializeField] Style[] styles = new Style[0];
-        [SerializeField] int styleIndex = 1;
+        [SerializeField] Style style = new Style();
+        [SerializeField] bool raining = true;
         [SerializeField] Material material;
         [SerializeField] Sprite[] splashFrames = new Sprite[0];
         [SerializeField] Sprite[] rippleLarge = new Sprite[0];
@@ -59,7 +60,8 @@ namespace BlueNight.Rendering
         [SerializeField] RectInt[] noSplashAreas = new RectInt[0];    // その中でも出さない所（軒下の乾いた石畳など）
         [SerializeField] Puddle[] puddles = new Puddle[0];
         [SerializeField] int lineOrder = 900;                         // 降る線：すべての手前
-        [SerializeField] int groundOrder = -92;                       // はね・輪：水たまり（-95）より手前、暗がり（-90）・人物より奥
+        [SerializeField] int groundOrder = -92;                       // はね：水たまり（-95）より手前、暗がり（-90）・人物より奥
+        [SerializeField] int rippleOrder = -89;                       // 雨の輪：暗がり（-90）より手前、人物より奥
 
         struct Drop
         {
@@ -84,16 +86,12 @@ namespace BlueNight.Rendering
         const float LightReach = 0.75f;                               // 灯りの外の半径のうち、雨が光って見える割合
         System.Random random = new System.Random(20261213);
 
-        public int StyleIndex => styleIndex;
-        public int StyleCount => styles.Length;
-        public bool Raining => styleIndex >= 0 && styleIndex < styles.Length;
-        public string Label => Raining ? styles[styleIndex].label : "雨なし";
+        public bool Raining => raining;
 
-        public void Configure(Style[] rainStyles, int startStyle, Material litMaterial, Sprite[] splash, Sprite[] large, Sprite[] small,
+        public void Configure(Style rainStyle, Material litMaterial, Sprite[] splash, Sprite[] large, Sprite[] small,
             RectInt[] groundAreas, RectInt[] dryAreas, Puddle[] puddleSpots)
         {
-            styles = rainStyles;
-            styleIndex = startStyle;
+            style = rainStyle;
             material = litMaterial;
             splashFrames = splash;
             rippleLarge = large;
@@ -108,7 +106,7 @@ namespace BlueNight.Rendering
             drops = new Drop[MaxLines];
             lineRenderers = MakePool("Rain Line", MaxLines, lineOrder);
             splashRenderers = MakePool("Rain Splash", MaxSplashes, groundOrder);
-            rippleRenderers = MakePool("Rain Ripple", MaxRipples, groundOrder);
+            rippleRenderers = MakePool("Rain Ripple", MaxRipples, rippleOrder);
             splashes = new Anim[MaxSplashes];
             ripples = new Anim[MaxRipples];
             puddleTimers = new float[puddles.Length];
@@ -118,7 +116,7 @@ namespace BlueNight.Rendering
         {
             cam = Camera.main;
             lights = Array.FindAll(FindObjectsOfType<Light2D>(), l => l.lightType == Light2D.LightType.Point);
-            SetStyle(styleIndex);
+            SetRaining(raining);
         }
 
         SpriteRenderer[] MakePool(string name, int count, int order)
@@ -140,10 +138,10 @@ namespace BlueNight.Rendering
             return pool;
         }
 
-        /// <summary>案を替える。範囲の外（−1 など）なら雨を止める（降っている線・はね・輪も消す）。</summary>
-        public void SetStyle(int index)
+        /// <summary>雨を降らせる／止める（止めると、降っている線・はね・輪も消す）。</summary>
+        public void SetRaining(bool on)
         {
-            styleIndex = index;
+            raining = on;
             if (lineRenderers == null)
                 return;
             foreach (var r in lineRenderers) r.enabled = false;
@@ -154,7 +152,6 @@ namespace BlueNight.Rendering
             if (!Raining)
                 return;
 
-            var style = styles[styleIndex];
             int count = Mathf.Min(style.lineCount, MaxLines);
             for (int i = 0; i < count; i++)
             {
@@ -191,7 +188,6 @@ namespace BlueNight.Rendering
         {
             if (!Raining)
                 return;
-            var style = styles[styleIndex];
             float dt = Time.deltaTime;
             int count = Mathf.Min(style.lineCount, MaxLines);
 
@@ -296,7 +292,7 @@ namespace BlueNight.Rendering
                     PlaceBottomLeft(r, a.x, a.y);                         // 輪：四角の左下
                 else
                     PlaceBottomLeft(r, a.x - (int)r.sprite.rect.width / 2, a.y);   // はね：真ん中の下が着いた点
-                r.color = new Color(1f, 1f, 1f, Alpha(a.x, a.y, styles[styleIndex]));
+                r.color = new Color(1f, 1f, 1f, Alpha(a.x, a.y, style));
                 r.enabled = true;
             }
         }

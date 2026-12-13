@@ -67,7 +67,7 @@ namespace BlueNight.EditorTools
             var follow = camera.gameObject.AddComponent<CameraFollow2D>();
             follow.Configure(player.transform, new Rect(0f, 0f, AlleyWidth / 16f, AlleyBottom / 16f));
 
-            AlleyRain(root, lit);   // 雨（案 A・B・C・B と C の間をキー 1/2/3/4/0 で切り替えて見比べる試作）
+            AlleyRain(root, lit);   // 雨・軒先のしずく・映りこみ（雨どいの水は AlleyShopBacks で雨どいといっしょに置く）
 
             EditorSceneManager.SaveScene(scene, Chapter2AlleyScenePath);
             Debug.Log($"[BlueNight] {Chapter2AlleyScenePath} を作成しました。再生して、ルリを歩かせて第 2 章の路地の絵を見て回れます。");
@@ -167,8 +167,13 @@ namespace BlueNight.EditorTools
         // ------------------------------------------------------------------ 店の裏（見本の x 288〜。右へ足した）
 
         /// <summary>店の裏を左から並べる（輪郭を 1 ドット重ねる）。壁に重ねる物は同じ組（SortingGroup）に入れて、壁より手前・ルリより奥に。</summary>
+        // AlleyShopBacks が置いた軒（ch2_back_wall_eave の左のドット x）と、灯りの点いた裏口の灯りの x。雨（AlleyRain）が使う
+        static readonly System.Collections.Generic.List<int> alleyEaveLefts = new System.Collections.Generic.List<int>();
+        static float alleyDoorLightX;
+
         static void AlleyShopBacks(GameObject root, Material lit)
         {
+            alleyEaveLefts.Clear();
             var shops = new GameObject("Shop Backs");
             shops.transform.SetParent(root.transform, false);
 
@@ -207,9 +212,11 @@ namespace BlueNight.EditorTools
                     AlleyPutTopLeft(group, "Props/ch2_gas_pipes", x + 26, AlleyGround - 30, lit, 1);
                 }
                 if (i == 0)   // 雨どい：見本と同じ、裏口の右
-                    AlleyPutTopLeft(group, "Props/ch2_downpipe", 288 + 40, AlleyGround - 80, lit, 1);
+                    AlleyDownpipe(group, 288 + 40, lit);
                 if (i == 5)   // 右へ足した裏口：右の角に雨どい
-                    AlleyPutTopLeft(group, "Props/ch2_downpipe", x + w - 6, AlleyGround - 80, lit, 1);
+                    AlleyDownpipe(group, x + w - 6, lit);
+                if (order[i] == "eave")
+                    alleyEaveLefts.Add(x);
                 if (i == 8)   // モルタルの裏：ガスのメーター
                     AlleyPutTopLeft(group, "Props/ch2_gas_pipes", x + 6, AlleyGround - 30, lit, 1);
                 if (i == 5)
@@ -217,6 +224,7 @@ namespace BlueNight.EditorTools
                     // 裏口の小さな灯り（絵の左上から 38, 50.5 ドット）：弱い暖色
                     var light = CreatePointLight(group, "Back Door Light", Vector3.zero, Hex("#ffc98a"), 0.9f, 3f);
                     light.transform.position = AlleyFoot(x + 38.5f, AlleyGround - h + 51f);
+                    alleyDoorLightX = x + 38.5f;
                     var source = light.gameObject.AddComponent<GridLightSource>();
                     source.Configure(2f, light);
                 }
@@ -298,41 +306,39 @@ namespace BlueNight.EditorTools
             AddWall(edges, "Right", new Vector2(w + 0.5f, wallFoot / 2f), new Vector2(1f, wallFoot + 2f));
         }
 
-        // ------------------------------------------------------------------ 雨（試作：案 A・B・C を見比べる）
+        // ------------------------------------------------------------------ 雨（ユーザーが「B と C の間」に決めた。2026-12-13）
 
         /// <summary>
-        /// 雨（Tools/Art/ch2_rain.py の fx_rain_*）と、案を切り替える確認用の部品。数字は Logs/ch2_work/rain/rain_v1.py の見本と同じ。
-        /// 色は 1 色（淡い水色）で、色合いは灯りで付く。darkAlpha は暗がりでの見え方（A ほぼ見えない／B うっすら／C はっきり）の調整（RainEffect の説明）。
-        /// はねは石畳の上だけ（軒下の乾いた石は除く）。水たまりには雨の輪。
+        /// 雨どい（左上 x, 壁の上 G − 80）と、その下の口から落ちる水（fx_rain_spout_0〜3、4 コマのくり返し）。
+        /// 水の絵の左上＝雨どいの絵の (1, 78)：口の下のふちのすぐ下から 3 行落ち、4 行目（地面）で左右に広がる。
+        /// </summary>
+        static void AlleyDownpipe(GameObject group, int left, Material lit)
+        {
+            AlleyPutTopLeft(group, "Props/ch2_downpipe", left, AlleyGround - 80, lit, 1);
+            var water = AlleyPutTopLeft(group, "Effects/fx_rain_spout_0", left + 1, AlleyGround - 80 + 78, lit, 2);
+            water.name = "Downpipe Water";
+            water.AddComponent<SimpleSpriteAnimator>().Configure(AlleyFrames("fx_rain_spout_", 4), 8f);
+        }
+
+        static Sprite[] AlleyFrames(string prefix, int count)
+        {
+            var list = new Sprite[count];
+            for (int i = 0; i < count; i++)
+                list[i] = LoadSprite($"{TexturesRoot}/Effects/{prefix}{i}.png");
+            return list;
+        }
+
+        /// <summary>
+        /// 雨（Tools/Art/ch2_rain.py の fx_rain_*）と、軒先のしずく、灯りの映りこみ、確認用の切り替え（キー 0 で雨、9 で映りこみ）。
+        /// 雨の数字はユーザーが決めた「B と C の間」：150 本・長さ 6〜7・傾き 3：1・1 秒 250 ドット・暗がりでの濃さ 0.68。
+        /// 色は 1 色（淡い水色）で、色合いは灯りで付く（RainEffect の説明）。はねは石畳の上だけ（軒下の乾いた石は除く）。水たまりには雨の輪。
         /// </summary>
         static void AlleyRain(GameObject root, Material lit)
         {
-            Sprite[] Lines(string key, params int[] lengths)
+            var style = new RainEffect.Style
             {
-                var list = new Sprite[lengths.Length];
-                for (int i = 0; i < lengths.Length; i++)
-                    list[i] = LoadSprite($"{TexturesRoot}/Effects/fx_rain_{key}_{lengths[i]}.png");
-                return list;
-            }
-            Sprite[] Frames(string prefix, int count)
-            {
-                var list = new Sprite[count];
-                for (int i = 0; i < count; i++)
-                    list[i] = LoadSprite($"{TexturesRoot}/Effects/{prefix}{i}.png");
-                return list;
-            }
-
-            var styles = new[]
-            {
-                new RainEffect.Style { label = "A まばらで静か", lineCount = 55, lines = Lines("a", 4, 5), slope = 4, pixelsPerSecond = 160f,
-                    darkAlpha = 0.25f, splashChance = 0.6f, rippleInterval = 1.6f },
-                new RainEffect.Style { label = "B ふつう", lineCount = 110, lines = Lines("b", 5, 6), slope = 3, pixelsPerSecond = 220f,
-                    darkAlpha = 0.5f, splashChance = 0.8f, rippleInterval = 0.9f },
-                new RainEffect.Style { label = "C やや強め", lineCount = 190, lines = Lines("c", 6, 7), slope = 2, pixelsPerSecond = 280f,
-                    darkAlpha = 0.85f, splashChance = 1f, rippleInterval = 0.5f },
-                // B と C の間（ユーザーが B か C で迷っているので足した）。傾きは B と同じ 3：1（5：2 は短い線では段がふぞろいになる）
-                new RainEffect.Style { label = "B と C の間", lineCount = 150, lines = Lines("b", 6, 7), slope = 3, pixelsPerSecond = 250f,
-                    darkAlpha = 0.68f, splashChance = 0.9f, rippleInterval = 0.7f },
+                lineCount = 150, lines = AlleyFrames("fx_rain_line_", 2), slope = 3, pixelsPerSecond = 250f,
+                darkAlpha = 0.68f, splashChance = 0.9f, rippleInterval = 0.7f,
             };
 
             int groundTop = AlleyBottom - AlleyGround;        // 石畳の上のふち（ワールドのドット 128）
@@ -354,12 +360,55 @@ namespace BlueNight.EditorTools
             var rainGo = new GameObject("Rain");
             rainGo.transform.SetParent(root.transform, false);
             var rain = rainGo.AddComponent<RainEffect>();
-            rain.Configure(styles, 1, lit, Frames("fx_rain_splash_", 3), Frames("fx_rain_ripple_", 4), Frames("fx_rain_ripple_s_", 4),
+            rain.Configure(style, lit, AlleyFrames("fx_rain_splash_", 3), AlleyFrames("fx_rain_ripple_", 4), AlleyFrames("fx_rain_ripple_s_", 4),
                 ground, dry, puddles);
+
+            // 軒先のしずく：軒（64 ドット幅）のふちに 8 ドットおき 7 か所。ふちの輪郭は絵の 46 行目（ROOF_H + 14）、
+            // そのすぐ下の行（ワールドのドット 160）にぶら下がり、軒下の乾いた石畳と道の境目（ワールドの 111）に落ちる
+            var behaviours = new System.Collections.Generic.List<Behaviour> { rain };
+            int edgeY = AlleyBottom - (AlleyGround - 80 + 47) - 1;
+            int landY = groundTop - 16 - 1;
+            foreach (int left in alleyEaveLefts)
+            {
+                var spots = new int[7];
+                for (int k = 0; k < spots.Length; k++)
+                    spots[k] = left + 7 + 8 * k;
+                var drips = new GameObject($"Eave Drips ({left})").AddComponent<EaveDrips>();
+                drips.transform.SetParent(rainGo.transform, false);
+                drips.Configure(spots, edgeY, landY, LoadSprite($"{TexturesRoot}/Effects/fx_rain_drip_0.png"),
+                    LoadSprite($"{TexturesRoot}/Effects/fx_rain_drip_1.png"), LoadSprite($"{TexturesRoot}/Effects/fx_rain_drip_2.png"),
+                    AlleyFrames("fx_rain_splash_", 3), lit);
+                behaviours.Add(drips);
+            }
+            foreach (var spout in root.GetComponentsInChildren<SimpleSpriteAnimator>())
+                if (spout.name == "Downpipe Water")
+                    behaviours.Add(spout);
+
+            // 灯りの映りこみ（ぬれた石畳）：形のある灯り（Light 2D の Sprite）。石畳の色に掛け合わさるので、明るい石の面だけが明るくなり、目地は暗いまま。
+            // 防犯灯（灯りの x ≈ 454）の足元から手前へ 40 ドット、灯りの点いた裏口の前の地面に 24 ドット
+            var reflections = new[]
+            {
+                AlleyReflection(rainGo, "Wet Reflection (lamp)", "fx_rain_reflect_lamp", 454f, g + 22 - 2 + 20, Hex("#d0dcff"), 0.9f),
+                AlleyReflection(rainGo, "Wet Reflection (door)", "fx_rain_reflect_door", alleyDoorLightX + 0.5f, g + 2 + 12, Hex("#ffc98a"), 0.8f),
+            };
 
             var switcher = new GameObject("Rain Preview Switcher").AddComponent<RainPreviewSwitcher>();
             switcher.transform.SetParent(root.transform, false);
-            switcher.Configure(rain, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
+            switcher.Configure(rain, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath), behaviours.ToArray(), reflections);
+        }
+
+        /// <summary>映りこみの灯り：絵（8x40 など）の真ん中を、見本のドット座標 (x, centerY) に置く。</summary>
+        static GameObject AlleyReflection(GameObject parent, string name, string texture, float x, float centerY, Color color, float intensity)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent.transform, false);
+            go.transform.position = AlleyFoot(x, centerY);
+            var light = go.AddComponent<UnityEngine.Rendering.Universal.Light2D>();
+            light.lightType = UnityEngine.Rendering.Universal.Light2D.LightType.Sprite;
+            light.lightCookieSprite = LoadSprite($"{TexturesRoot}/Effects/{texture}.png");
+            light.color = color;
+            light.intensity = intensity;
+            return go;
         }
 
         /// <summary>AlleyPut と同じ置き方の水たまりの、水面の四角（ワールドのドット座標。ふちを 1〜2 ドット内側へ）。</summary>

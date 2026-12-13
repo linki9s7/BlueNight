@@ -5,24 +5,31 @@ using UnityEngine.UI;
 namespace BlueNight.Rendering
 {
     /// <summary>
-    /// 確認用シーン（Ch2_AlleyPreview）だけの部品：雨の案を再生中に切り替えて見比べる。本番のシーンには置かない。
-    /// キー 1＝A、2＝B、3＝C、4＝B と C の間、0＝雨なし。画面の左上に「雨：B ふつう」と小さく出す。
-    /// ブリッジからは invoke BlueNight.Rendering.RainPreviewSwitcher.UseA（UseB / UseC / UseBC / UseNone）。
-    /// ToggleFreeze で雨の動きを止めて撮れる（線の形を 1 ドットずつ確かめるため）。
-    /// 雨の案が決まったら、この部品と選ばれなかった案は消す。
+    /// 確認用シーン（Ch2_AlleyPreview）だけの部品：雨と、ぬれた石畳の映りこみを、再生中に入れたり消したりして見比べる。
+    /// 本番のシーンには置かない。
+    /// キー 0＝雨あり／なし（始まりは雨あり）、9＝映りこみあり／なし（始まりはあり）。切り替えた時だけ、画面の左上に 2 秒ほど小さく出す。
+    /// ブリッジからは invoke BlueNight.Rendering.RainPreviewSwitcher.RainOn（RainOff / DripsOnly / ReflectionsOn / ReflectionsOff / ToggleFreeze）。
+    /// ToggleFreeze は雨・しずく・雨どいの水の動きをその場で止める（形を 1 ドットずつ確かめて撮るため）。
     /// </summary>
     public class RainPreviewSwitcher : MonoBehaviour
     {
+        const float LabelTime = 2f;
         static RainPreviewSwitcher instance;
 
         [SerializeField] RainEffect rain;
         [SerializeField] Font font;
+        [SerializeField] Behaviour[] moving = new Behaviour[0];     // 止める時に止める部品（雨・しずく・雨どいの水）
+        [SerializeField] GameObject[] reflections = new GameObject[0];
         Text label;
+        float labelTimer;
+        bool frozen;
 
-        public void Configure(RainEffect target, Font labelFont)
+        public void Configure(RainEffect target, Font labelFont, Behaviour[] animated, GameObject[] wetReflections)
         {
             rain = target;
             font = labelFont;
+            moving = animated;
+            reflections = wetReflections;
         }
 
         void Awake()
@@ -37,59 +44,86 @@ namespace BlueNight.Rendering
                 instance = null;
         }
 
-        void Start() => Refresh();
-
         void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard == null)
-                return;
-            if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame) Use(0);
-            else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame) Use(1);
-            else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame) Use(2);
-            else if (keyboard.digit4Key.wasPressedThisFrame || keyboard.numpad4Key.wasPressedThisFrame) Use(3);
-            else if (keyboard.digit0Key.wasPressedThisFrame || keyboard.numpad0Key.wasPressedThisFrame) Use(-1);
+            if (keyboard != null)
+            {
+                if (keyboard.digit0Key.wasPressedThisFrame || keyboard.numpad0Key.wasPressedThisFrame)
+                    SetRain(!rain.Raining);
+                else if (keyboard.digit9Key.wasPressedThisFrame || keyboard.numpad9Key.wasPressedThisFrame)
+                    SetReflections(!ReflectionsShown);
+            }
+            if (labelTimer > 0f)
+            {
+                labelTimer -= Time.unscaledDeltaTime;
+                if (labelTimer <= 0f)
+                    label.gameObject.SetActive(false);
+            }
         }
 
-        void Use(int index)
+        bool ReflectionsShown => reflections.Length > 0 && reflections[0] != null && reflections[0].activeSelf;
+
+        void SetRain(bool on)
         {
             if (rain == null)
                 return;
-            rain.SetStyle(index);
-            Refresh();
+            rain.SetRaining(on);
+            foreach (var b in moving)
+                if (b != null && b != rain && !(b is RainEffect))
+                    b.gameObject.SetActive(on);                         // しずく・雨どいの水も雨といっしょに
+            Show();
         }
 
-        void Refresh()
+        void SetReflections(bool on)
         {
-            if (label != null && rain != null)
-                label.text = "雨：" + rain.Label + "（1/2/3/4/0 で切り替え）";
+            foreach (var r in reflections)
+                if (r != null)
+                    r.SetActive(on);
+            Show();
+        }
+
+        void Show()
+        {
+            if (label == null)
+                return;
+            label.text = $"雨：{(rain != null && rain.Raining ? "あり" : "なし")}　映りこみ：{(ReflectionsShown ? "あり" : "なし")}（0 / 9）";
+            label.gameObject.SetActive(true);
+            labelTimer = LabelTime;
         }
 
         // ブリッジ（invoke）から呼ぶ
-        public static string UseA() => UseFromBridge(0);
-        public static string UseB() => UseFromBridge(1);
-        public static string UseC() => UseFromBridge(2);
-        public static string UseBC() => UseFromBridge(3);
-        public static string UseNone() => UseFromBridge(-1);
-
-        /// <summary>撮影の確かめ用：雨の動きを止める／また動かす（線はその場に残る）。</summary>
-        public static string ToggleFreeze()
+        public static string RainOn() => Call(s => s.SetRain(true));
+        public static string RainOff() => Call(s => s.SetRain(false));
+        /// <summary>確かめ用：降る線・はね・輪だけを止め、しずくと雨どいの水は残す（小さい物の形を見るため）。</summary>
+        public static string DripsOnly() => Call(s =>
         {
-            if (instance == null || instance.rain == null)
-                return "RainPreviewSwitcher がありません";
-            instance.rain.enabled = !instance.rain.enabled;
-            return instance.rain.enabled ? "moving" : "frozen";
-        }
+            s.rain.SetRaining(false);
+            foreach (var b in s.moving)
+                if (b != null && !(b is RainEffect))
+                    b.gameObject.SetActive(true);
+        });
+        public static string ReflectionsOn() => Call(s => s.SetReflections(true));
+        public static string ReflectionsOff() => Call(s => s.SetReflections(false));
 
-        static string UseFromBridge(int index)
+        /// <summary>雨・しずく・雨どいの水の動きを止める／また動かす（絵はその場に残る）。</summary>
+        public static string ToggleFreeze() => Call(s =>
+        {
+            s.frozen = !s.frozen;
+            foreach (var b in s.moving)
+                if (b != null)
+                    b.enabled = !s.frozen;
+        });
+
+        static string Call(System.Action<RainPreviewSwitcher> action)
         {
             if (instance == null)
                 return "RainPreviewSwitcher がありません（Ch2_AlleyPreview を再生中か確認）";
-            instance.Use(index);
-            return instance.rain != null ? instance.rain.Label : "no rain";
+            action(instance);
+            return $"rain={(instance.rain != null && instance.rain.Raining)} reflections={instance.ReflectionsShown} frozen={instance.frozen}";
         }
 
-        // 画面の左上に小さく出す（「見渡す」の表示と同じ、480×270 の整数倍の UI）
+        // 画面の左上に小さく出す（「見渡す」の表示と同じ、480×270 の整数倍の UI）。切り替えた時だけ 2 秒
         void BuildLabel()
         {
             var canvasGo = new GameObject("Rain Preview Canvas");
@@ -117,6 +151,7 @@ namespace BlueNight.Rendering
             var outline = go.AddComponent<Outline>();
             outline.effectColor = new Color(0.03f, 0.04f, 0.1f, 0.9f);
             outline.effectDistance = new Vector2(1f, -1f);
+            go.SetActive(false);
         }
     }
 }

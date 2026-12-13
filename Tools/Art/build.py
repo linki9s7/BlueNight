@@ -688,7 +688,7 @@ def main():
     kids.build(save)   # 回想 1 の 8 歳のルリとミオ
     ch2_proto.build(save)   # 第 2 章の試作：門灯・ランタン立て
     alley = ch2_alley.build(save)   # 第 2 章：雨の路地（バッティングセンターの裏）の建物・地面・小物
-    ch2_rain.build(save)   # 第 2 章：雨（降る線・はね・水たまりの輪。案 A・B・C を見比べる試作）
+    ch2_rain.build(save)   # 第 2 章：雨（「B と C の間」に決定。降る線・はね・水たまりの輪・軒先のしずく・雨どいの水・ぬれた石畳の映りこみ）
     faces = portrait.build(save)
     faces.update({f"nemu_{k}": v for k, v in NEMU_FACES.items()})
     ui = ui_title.build_ui(save)
