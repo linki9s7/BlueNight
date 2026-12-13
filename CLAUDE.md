@@ -47,7 +47,7 @@ Unity エディタでプロジェクトを開いたままだとバッチモー�
 
 ```
 python Tools/Bridge/unity_bridge.py refresh            # 変更の取り込み（スクリプトはコンパイル）
-python Tools/Bridge/unity_bridge.py build gallery      # gallery / m1 / title / ch1 / ch2proto
+python Tools/Bridge/unity_bridge.py build gallery      # gallery / m1 / title / ch1 / ch2proto / ch2alley
 python Tools/Bridge/unity_bridge.py play               # stop で停止
 python Tools/Bridge/unity_bridge.py move 6 -6          # 再生中のルリを移動。face down/up/left/right で向き
 python Tools/Bridge/unity_bridge.py capture Logs/shots/a.png --scale 2
@@ -76,7 +76,7 @@ URP・Input System・UI の代用品（`Tools/CodeCheck/Stubs.cs`）を使って
 - ドット絵（第 1 章分）：商店街の建物・小物・タイル（`ch1_assets.py`）、人物と影（`npc.py`）、顔グラフィック 48×48（`portrait.py`）、UI・タイトル（`ui_title.py`）、ランタン屋の中（`ch1_interior.py`）、ルリの家（`room.py`）を制作済み。建物は横に並べるとき輪郭を 1 ドット重ねる。第 1 章のシーンに配置済み。全体の一覧と残りは `Tools/Art/art_plan.md`。第 1 章の素材は Unity のメニュー「BlueNight > 4. 第 1 章の素材を並べたシーンを作成」（`BlueNightSetup.Gallery.cs` → `Assets/001_Scenes/Ch1_ArtGallery.unity`）で並べて確認できる。
 - M2（第 1 章の本番版）：序章と第 1 章は、会話・演出まで入り、タイトルの「はじめから」から最後まで通して遊べる。計画は `docs/M2_PLAN.md`。
   物語の設計図と台本 `docs/STORY.md`・人物のプロフィール `docs/CHARACTERS.md` は、ストーリー担当のセッションの持ち物（小さな共有の修正以外は触らない）。セリフを書くときは CHARACTERS.md の話し方と STORY.md 19 節の約束に合わせ、文字数は `python Tools/Story/count_lines.py` で確かめる。
-- メニュー：1 プロジェクト設定、2 M0、3 M1、4 第 1 章の素材、5 音のデータ、6 タイトル画面、7 第 1 章のシーン（`Chapter1Maps` から 5 エリアとルリの家を並べる）、8 第 2 章の追いかけっこの試作。
+- メニュー：1 プロジェクト設定、2 M0、3 M1、4 第 1 章の素材、5 音のデータ、6 タイトル画面、7 第 1 章のシーン（`Chapter1Maps` から 5 エリアとルリの家を並べる）、8 第 2 章の追いかけっこの試作、9 第 2 章の路地の絵を並べて歩けるシーン（`Ch2_AlleyPreview.unity`。絵の確認用。音・会話なし）。
 - マップ：`Logic/Chapter1Maps.cs`（第 1 章の 5 エリアとルリの家・出入口のつながり）とテスト `Chapter1MapTests`、`Logic/Chapter2ProtoMap.cs`（第 2 章の試作）。ロジックのテストは Unity を開いたままでも `dotnet test Tools/LogicTests` で走る。
 - 第 2 章：設計書 `docs/superpowers/specs/2026-11-10-chapter2-design.md`（ユーザー承認済み）と、計画 1（追いかけっこの試作。`Ch2_Proto.unity`）まで済み。人物は海斗の歩く絵と顔グラフィック（`Tools/Art/kaito.py`）、海斗の影（`Tools/Art/kaito_shadow.py`。試作に入れてある。ユーザーの「良い」済み。影は本人＋ふちの大きさが基本で、髪などを大きく伸ばさない）、走る絵（`kaito_run_*`。ユーザーの「良い」済み）まで。正面の顔は丸く見えたので直した（幅を細く、目を内へ、あごをすぼめる。ユーザーの「いいね」済み）。横顔も直した（口は顔の前のふちから短く、鼻を 1 ドット、あごの先に影色を置かない。ユーザーの「入れる」済み。経過は仕様書 11.1）。帽子が脱げるのは影を届ける瞬間で、水たまりに落ちる（仕様書 11.1）。その絵（`Tools/Art/kaito_cap.py`。置く位置と長さは `LAYOUT`・`TIMING`）は作った（ユーザーの「良い」済み。場面には未実装）。舞台は「閉まったバッティングセンターの裏の、雨の路地」で、建物・地面・小物の絵（`Tools/Art/ch2_alley.py` → `ch2_*.png` 34 枚）を足した（ユーザーの確認はまだ。シーンには未配置）。雨と傘・人物の絵・マップと物語の計画は、まだ書いていない。
 - 人物以外の素材は、実物の写真と見比べて描き直している途中（手順は `Tools/Art/STYLE.md` 1。済んだものは `docs/SPEC.md` 11.1）。

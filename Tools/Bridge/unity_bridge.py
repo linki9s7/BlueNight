@@ -2,7 +2,7 @@
 
 使い方（リポジトリのルートで）:
     python Tools/Bridge/unity_bridge.py refresh
-    python Tools/Bridge/unity_bridge.py build gallery        # gallery / m1 / title
+    python Tools/Bridge/unity_bridge.py build gallery        # gallery / m1 / title / ch1 / ch2proto / ch2alley
     python Tools/Bridge/unity_bridge.py play
     python Tools/Bridge/unity_bridge.py move 12 -3            # 再生中のルリを (12, -3) へ
     python Tools/Bridge/unity_bridge.py face left
