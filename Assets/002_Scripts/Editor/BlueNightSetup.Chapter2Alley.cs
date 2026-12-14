@@ -53,7 +53,7 @@ namespace BlueNight.EditorTools
             AlleyShopBacks(root, lit);
             AlleyProps(root, lit);
             AlleyPeople(root, lit);
-            AlleyUmbrella(root, lit, unlit);   // 傘をさしたルリの見本 2 体（確認用。キー 7・6、UmbrellaPreview）
+            AlleyUmbrella(root, lit, unlit);   // 傘をさしたルリの見本 8 体＝4 つの向き × 2 か所（確認用。キー 7・6、UmbrellaPreview）
             AlleyColliders(root);
 
             // 暗がり：灯りの届かない地面を暗くする（試作と同じ仕組み。ここでは影の追いかけっこは無い）
@@ -334,10 +334,13 @@ namespace BlueNight.EditorTools
         // ------------------------------------------------------------------ 傘をさしたルリ（確認用の見本）
 
         /// <summary>
-        /// 傘をさしたルリ（Tools/Art/ruri_umbrella.py。正面・立ち 1 枚）の、動かない見本 2 体：暗がり（x 310）と防犯灯の下（x 432）。
-        /// どちらも雨の中（軒下ではない）で、足元は G + 56。手にはふだんと同じランタン（同じ灯りと、暗がりを晴らす光の源）と、ふたの上にとまったネム。
-        /// 置き方は ruri_umbrella.py の LAYOUT（UmbrellaPreview にも同じ値）。1 体ずつ SortingGroup にまとめ、足元の Y で前後を決める
-        /// （ふだんのルリと同じ。並び 0 なので暗がりのタイル −90 より手前）。中の並び：体 0 → ランタン 1 → ネム 2 → 膜 20 → ふち 21。
+        /// 傘をさしたルリ（Tools/Art/ruri_umbrella.py）の立ち姿 4 つの向きの、動かない見本 8 体。どれも雨の中（軒下ではない）で、足元は G + 56。
+        /// 防犯灯の下：正面 x 432 の右に 左 468 → 背中 504 → 右 540（36 ドットおき）。
+        /// 暗がり：正面 x 310 はそのまま。その右は防犯灯の組と防犯灯の光にぶつかるので、左・背中・右の 3 体は、灯りの無い右の端
+        /// （裏口の灯りより右）に 左 656 → 背中 692 → 右 728 と並べる。
+        /// 手にはふだんと同じランタン（同じ灯りと、暗がりを晴らす光の源）と、ふたの上にとまったネム。
+        /// 置き方は ruri_umbrella.py の LAYOUT（UmbrellaPreview.Layout に同じ値）。1 体ずつ SortingGroup にまとめ、足元の Y で前後を決める
+        /// （ふだんのルリと同じ。並び 0 なので暗がりのタイル −90 より手前）。中の並びは向きごと（背中だけ、柄 −1・ネム −2・ランタン −3 がルリより奥）。
         /// 当たりは足元の小さな四角だけ（ルリが横まで歩いて行って、ふだんの絵と見くらべられるように）。
         /// </summary>
         static void AlleyUmbrella(GameObject root, Material lit, Material unlit)
@@ -345,17 +348,27 @@ namespace BlueNight.EditorTools
             var group = new GameObject("Umbrella Ruri (preview)");
             group.transform.SetParent(root.transform, false);
             int g = AlleyGround;
-            var figures = new[]
+            var places = new (string name, int x, string dir)[]
             {
-                AlleyUmbrellaFigure(group, "Umbrella Ruri (dark)", AlleyFoot(310, g + 56), lit, unlit, out var filmDark),
-                AlleyUmbrellaFigure(group, "Umbrella Ruri (lamp)", AlleyFoot(432, g + 56), lit, unlit, out var filmLamp),
+                ("Umbrella Ruri (dark)", 310, "down"),
+                ("Umbrella Ruri (dark, left)", 656, "left"),
+                ("Umbrella Ruri (dark, up)", 692, "up"),
+                ("Umbrella Ruri (dark, right)", 728, "right"),
+                ("Umbrella Ruri (lamp)", 432, "down"),
+                ("Umbrella Ruri (lamp, left)", 468, "left"),
+                ("Umbrella Ruri (lamp, up)", 504, "up"),
+                ("Umbrella Ruri (lamp, right)", 540, "right"),
             };
+            var figures = new GameObject[places.Length];
+            var films = new SpriteRenderer[places.Length];
+            for (int i = 0; i < places.Length; i++)
+                figures[i] = AlleyUmbrellaFigure(group, places[i].name, AlleyFoot(places[i].x, g + 56), places[i].dir, lit, unlit, out films[i]);
             var preview = new GameObject("Umbrella Preview").AddComponent<UmbrellaPreview>();
             preview.transform.SetParent(root.transform, false);
-            preview.Configure(figures, new[] { filmDark, filmLamp }, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
+            preview.Configure(figures, films, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
         }
 
-        static GameObject AlleyUmbrellaFigure(GameObject parent, string name, Vector3 foot, Material lit, Material unlit, out SpriteRenderer film)
+        static GameObject AlleyUmbrellaFigure(GameObject parent, string name, Vector3 foot, string dir, Material lit, Material unlit, out SpriteRenderer film)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent.transform, false);
@@ -363,25 +376,35 @@ namespace BlueNight.EditorTools
             go.AddComponent<SortingGroup>();
             AddFootCollider(go, new Vector2(0.6f, 0.3f));
 
-            SpriteRenderer Part(string partName, string texture, Vector2Int topLeft, int order, Material material)
+            film = null;
+            foreach (var p in UmbrellaPreview.Layout(dir))
             {
-                var part = CreateSpriteObject(go, partName, texture, foot, material);
+                string texture, partName;
+                Material material = lit;
+                switch (p.Layer)
+                {
+                    case "body": texture = $"Characters/Ruri/ruri_umb_idle_{dir}_0"; partName = "Body"; break;
+                    case "shaft": texture = $"Characters/Ruri/ruri_umb_shaft_{dir}_0"; partName = "Umbrella Shaft (behind)"; break;
+                    // ランタン：ふだん持っているランタンと同じ絵・同じ灯り（ガラスは月明かりに左右されない unlit）
+                    case "lantern": texture = "Props/lantern"; partName = "Lantern"; material = unlit; break;
+                    case "nemu": texture = $"Characters/Nemu/nemu_perch_{dir}_0"; partName = "Nemu (perched)"; break;
+                    case "film": texture = $"Characters/Ruri/ruri_umb_film_{dir}_0"; partName = "Umbrella Film"; break;
+                    default: texture = $"Characters/Ruri/ruri_umb_frame_{dir}_0"; partName = "Umbrella Frame"; break;
+                }
+                var part = CreateSpriteObject(go, partName, texture, foot + p.Offset, material);
                 var r = part.GetComponent<SpriteRenderer>();
-                if (r.sprite != null)
-                    part.transform.position = foot + UmbrellaPreview.OffsetFromFoot(topLeft, r.sprite.rect.size);
-                r.sortingOrder = order;
-                return r;
+                r.sortingOrder = p.Order;
+                if (p.Layer == "lantern")
+                {
+                    var light = CreatePointLight(part, "Lantern Light", new Vector3(0f, 0.4f, 0f), Hex("#ffb866"), 1.15f, BlueNight.Logic.M1Map.LanternRadius);
+                    part.AddComponent<GridLightSource>().Configure(BlueNight.Logic.M1Map.LanternRadius, light);
+                }
+                else if (p.Layer == "film")
+                {
+                    r.color = new Color(1f, 1f, 1f, UmbrellaPreview.FilmAlphaB);
+                    film = r;
+                }
             }
-
-            Part("Body", "Characters/Ruri/ruri_umb_idle_down_0", Vector2Int.zero, UmbrellaPreview.BodyOrder, lit);
-            // ランタン：ふだん持っているランタンと同じ絵・同じ灯り（ガラスは月明かりに左右されない unlit）
-            var lantern = Part("Lantern", "Props/lantern", UmbrellaPreview.LanternFromRuri, UmbrellaPreview.LanternOrder, unlit);
-            var light = CreatePointLight(lantern.gameObject, "Lantern Light", new Vector3(0f, 0.4f, 0f), Hex("#ffb866"), 1.15f, BlueNight.Logic.M1Map.LanternRadius);
-            lantern.gameObject.AddComponent<GridLightSource>().Configure(BlueNight.Logic.M1Map.LanternRadius, light);
-            Part("Nemu (perched)", "Characters/Nemu/nemu_perch_down_0", UmbrellaPreview.NemuFromRuri, UmbrellaPreview.NemuOrder, lit);
-            film = Part("Umbrella Film", "Characters/Ruri/ruri_umb_film_down_0", UmbrellaPreview.CanopyFromRuri, UmbrellaPreview.FilmOrder, lit);
-            film.color = new Color(1f, 1f, 1f, UmbrellaPreview.FilmAlphaB);
-            Part("Umbrella Frame", "Characters/Ruri/ruri_umb_frame_down_0", UmbrellaPreview.CanopyFromRuri, UmbrellaPreview.FrameOrder, lit);
             return go;
         }
 

@@ -105,7 +105,7 @@ static RainShelter Shelter() => new RainShelter { Left = 100, Right = 121, FootY
 ### Task 4: ネムが止まる（NemuFollower）
 
 **Files:**
-- Modify: `Assets/002_Scripts/Player/NemuFollower.cs`、`Assets/002_Scripts/Player/Lantern.cs`（背中向きの番号を −1 から −2 に）
+- Modify: `Assets/002_Scripts/Player/NemuFollower.cs`、`Assets/002_Scripts/Player/Lantern.cs`（傘をさしている間だけ、背中向きの番号を −1 から −3 に）
 
 **Interfaces:**
 - Consumes: `Lantern.IsCarried`、`Lantern` の `transform` と `SpriteRenderer.sortingOrder`、`Umbrella.Held`。
@@ -114,7 +114,7 @@ static RainShelter Shelter() => new RainShelter { Left = 100, Right = 121, FootY
 
 - [ ] **Step 1:** 止まるかどうか：`umbrella != null && umbrella.Held`。止まる先：`lantern.IsCarried` なら `lid`、そうでなければ `ride`（絵が空なら飛ぶ）。
 - [ ] **Step 2:** 止まっている間は `SmoothDamp` を使わず、毎コマ「止まる先の今の位置 + オフセット」に置く（ランタンの揺れと一緒に動く）。絵は `lidFrames`／`rideFrames` の向きの 0 コマ目。3〜5 秒に 1 度、0.15 秒だけ 1 コマ目（触角がぴくっと動く。「生きている動き」＝ストーリー担当の意見）。コマが 1 枚しか無ければ 0 コマ目のまま。
-- [ ] **Step 3:** `sortingOrder`：`lid` のときはランタンの番号 + 1。背中向きは、ランタンを −2、ネムを −1 にする（`Lantern.LateUpdate` の −1 を −2 に変える。体は 0 なので、今の見え方は変わらない）。`ride` のときは、正面・横は 5、背中向きは −5。
+- [ ] **Step 3:** `sortingOrder`：`lid` のときはランタンの番号 + 1。背中向きは、ランタンを −3、ネムを −2、傘の柄を −1 にする（ユーザーが選んだ背中の見本 U1 の並び。`Lantern.LateUpdate` の −1 を、傘をさしている間だけ −3 にする。体は 0 なので、傘なしの見え方は変わらない）。`ride` のときは、正面・横は 5、背中向きは −5。
 - [ ] **Step 4:** 向きが変わったコマに、止まる位置も同じコマで変わること（今の「0.2 秒おくれて振り向く」は、飛んでいる間だけ）。
 - [ ] **Step 5:** 飛ぶ ↔ 止まるの切りかえ：飛ぶ絵のまま止まる先へ `SmoothDamp` し、2 ドット以内に来たら止まる絵に替える。`SnapToTarget()` は、止まる条件のときは止まる位置へ直接置く。
 - [ ] **Step 6:** `sh Tools/CodeCheck/check.sh`。Unity での確かめは Task 6。
