@@ -14,7 +14,7 @@ namespace BlueNight.Rendering
     /// 始まりは「傘あり・30%・切る・見本あり」。押した時だけ、画面の左上に 2 秒ほど小さく出す。
     /// ブリッジからは invoke BlueNight.Rendering.UmbrellaPreview.UmbrellaOn（UmbrellaOff / FilmB / FilmC / ClipOn / ClipOff /
     /// Show / Hide＝見本 8 体 / State＝今の状態を返すだけ / Where＝見本の足元の位置 / WalkLeft・WalkRight・WalkUp・WalkDown・WalkStop＝歩かせる /
-    /// Pause・Resume＝時間を止めて途中の 1 コマを撮る）。
+    /// Pause・Resume＝時間を止めて途中の 1 コマを撮る / Slow＝時間を 1/10 に）。
     ///
     /// 置く位置と並びの番号は Tools/Art/ruri_umbrella.py の LAYOUT と同じ値（どちらかを変えたら、もう片方も同じに直すこと）。
     /// どれも「足元のまん中から右へ何ドット・上へ何ドット」と、ルリの SortingGroup の中の並びの番号。
@@ -102,12 +102,8 @@ namespace BlueNight.Rendering
 
         void Start()
         {
-            // 雨の「どの傘の下を切るか」はシーンに保存されないので、再生のはじめに渡す
             if (rain != null)
-            {
-                rain.SetShelter(umbrella);
                 rain.ShelterEnabled = true;
-            }
             if (umbrella != null)
                 umbrella.ForceHeld(true);
         }
@@ -209,6 +205,13 @@ namespace BlueNight.Rendering
         {
             Time.timeScale = 1f;
             return "resumed";
+        }
+
+        /// <summary>時間を 1/10 にする（ネムが追いつく動きなど、速い動きを何コマも撮るため）。Resume で戻す。</summary>
+        public static string Slow()
+        {
+            Time.timeScale = 0.1f;
+            return "slow (x0.1)";
         }
 
         static string Walk(Vector2? move)
