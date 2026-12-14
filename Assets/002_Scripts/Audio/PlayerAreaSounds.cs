@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BlueNight.Audio
 {
     /// <summary>
-    /// ルリの足音（歩き・小走りの歩幅に合わせて）と、屋内に入ったときの環境音のこもり。
+    /// ルリの足音（歩き・小走りの歩幅に合わせて）と、屋根の下に入ったときの環境音のこもり（今いる AreaZone の Cover を渡す）。
     /// 足音の種類は AreaZone で決まる（どこにも入っていなければ石畳）。
     /// </summary>
     [RequireComponent(typeof(PlayerController))]
@@ -17,17 +17,17 @@ namespace BlueNight.Audio
 
         PlayerController controller;
         float timer;
-        bool wasIndoor;
+        float lastCover;   // 0＝外。どこのゾーンにも入っていなければ外
 
         void Awake() => controller = GetComponent<PlayerController>();
 
         void Update()
         {
             var zone = AreaZone.At(transform.position);
-            bool indoor = zone != null && zone.Indoor;
-            if (indoor != wasIndoor && AmbiencePlayer.Instance != null)
-                AmbiencePlayer.Instance.SetIndoor(indoor);
-            wasIndoor = indoor;
+            float cover = zone != null ? zone.Cover : 0f;
+            if (cover != lastCover && AmbiencePlayer.Instance != null)
+                AmbiencePlayer.Instance.SetCover(cover);
+            lastCover = cover;
 
             if (!controller.IsMoving)
             {
