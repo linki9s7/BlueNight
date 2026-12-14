@@ -42,7 +42,7 @@ DIRECTIONS = ("down", "up", "right", "left")
 ANIMS = ("idle", "walk")
 
 MATS = {
-    "H": Mat("hair2", "hair1", "hair3", group="Hhk", d=2),
+    "H": Mat("hair2", "hair1", "hair3", group="Hhkb", d=2),
     "S": Mat("skin1", "skin0", "skin2", group="SZEeIrmaUMo"),
     "U": Mat("skin1", "skin0", "skin2", group="SZEeIrmaUMo"),   # 正面の耳：顔と同じ部品（顔の右ふちに影の線を二重に出さない）
     "C": Mat("red1", "red0", "red2", group="CcwD", d=2),      # 帽子（つば d は別の部品。後ろ姿のつば D の上は影にしない＝帯に見えないように）
@@ -59,7 +59,8 @@ MATS = {
 }
 DIRECT = {"E": "hair0", "e": "moon3", "I": "amber1", "r": "blush0", "m": "brown2", "M": "rose1", "o": "skin0", "Z": "skin1", "a": "skin2",
           "n": "skin0", "h": "hair3", "k": "hair1", "c": "red2", "w": "tee3", "d": "red0", "l": "red0",
-          "f": "tee1", "x": "red2", "y": "red1"}
+          "f": "tee1", "x": "red2", "y": "red1",
+          "b": "hair2", "p": "hair2", "q": "hair1"}   # 帽子なし正面の生えぎわ用（HEAD_DOWN の nocap を参照）
 
 
 def _mirror(rows):
@@ -87,16 +88,22 @@ HEAD_DOWN = {
         "..kCCCwwwwCCCkdd",
         "..kSSSSHSSSSSk..",
     ],
+    # 帽子なしの生えぎわ（案 C、ユーザーが選んだ、2026-12-14）。参考：Wikimedia Commons の短髪の写真 4 枚
+    # （Crew Cut, Semi Short Taper／Marc Bartra 2014／Baozhong Junior High の男子／Colton Haynes 2012）。
+    # 学び：生えぎわは切れ目のない 1 本の線で、こめかみで下がる。まんなかの房の両わきに肌の切れこみを作らない（はげて見えた）。
+    # 前髪の先は 3 本（左・まんなか・右）、眉の上だけ肌を残す。6・7 行目と顔の 1 行目（FACE_DOWN_NOCAP）は色を直に指定
+    # （b/p＝中間の髪、k/q＝暗い髪。b・k は上の髪と同じ部品、p・q は別の部品＝上の行の自動の影を今のまま保つため）。
     "nocap": [
         "................",
         "................",
         "...H...HH...H...",
         "...HH.HHHH.HH...",
         "..HHhHHHHHHHHH..",
-        "..kHHSHHHHSHHk..",
-        "..kSSSSHSSSSSk..",
+        "..bkbqkbkkpkkk..",
+        "..kqqSSkqSSqqk..",
     ],
 }
+FACE_DOWN_NOCAP = ["..kqZEEZZEEZqk.."] + FACE_DOWN[1:]   # こめかみの髪を 2 ドット幅で眉の高さまで
 HEAD_UP = {
     "cap": [
         ".......cc.......",
@@ -165,7 +172,7 @@ HEAD_RIGHT = {
 
 def head(view, hat):
     if view == "down":
-        return HEAD_DOWN[hat] + FACE_DOWN
+        return HEAD_DOWN[hat] + (FACE_DOWN_NOCAP if hat == "nocap" else FACE_DOWN)
     if view == "up":
         return HEAD_UP[hat]
     rows = HEAD_RIGHT[hat] + FACE_RIGHT
