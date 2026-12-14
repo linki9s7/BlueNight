@@ -2,6 +2,7 @@
 
 使い方: python3 Tools/Music/sfx.py
       python3 Tools/Music/sfx.py --candidates   # 試聴用の候補だけを Tools/Music/out/se_candidates/ に WAV で（Assets には書かない）
+      python3 Tools/Music/sfx.py --promote      # 「良い」が出た候補（PROMOTED）の WAV をそのまま OGG にして Assets と一覧へ
 
 方針
 - 現実の物の音（足音・ランタン・スイッチ）は、録音（sources/、パブリックドメイン・CC0・CC BY）を材料に組み立てる。
@@ -484,6 +485,9 @@ def place_denied(m, rng):
 
 
 # (ファイル名, 作り方, ピーク dBFS（ループは None＝RMS でそろえる）, 鳴らす所)
+# 注意：ユーザーが聞いて「良い」を出した WAV（out/se_candidates/）が正本。CATALOG に移して作り直してはいけない
+# （乱数の種はファイル名から、大きさのそろえ方も音ごとに違うので、作り直すと別の音になる）。
+# ゲームに入れるときは、下の PROMOTED に 1 行足して `--promote`（WAV をそのまま OGG にして、一覧に足す）。手順は se_plan.md。
 CANDIDATE_LIST = [
     ("umbrella_rain_a", lambda m, rng: umbrella_rain(m, rng, heavy=False), None, "傘に当たる雨（ループ）：細かい粒が多い"),
     ("umbrella_rain_b", lambda m, rng: umbrella_rain(m, rng, heavy=True), None, "傘に当たる雨（ループ）：粒が大きく、しずくと膜の低い鳴りつき"),
@@ -512,7 +516,11 @@ def build_candidates():
     os.makedirs(CANDIDATES, exist_ok=True)
     m = Materials()
     m.rain_stereo = load_stereo("rain_mike_koenig.ogg")
+    promoted = {entry[0] for entry in PROMOTED}
     for name, make, peak_db, title in CANDIDATE_LIST:
+        if name in promoted and os.path.exists(os.path.join(CANDIDATES, f"{name}.wav")):
+            print(f"{name:18s} ゲームに入れた正本なので、書き直さない")
+            continue
         rng = np.random.default_rng(sum(map(ord, name)) * 7919)
         sound = make(m, rng)
         if peak_db is None:
@@ -521,6 +529,40 @@ def build_candidates():
             sound = peak_to(sound, peak_db)
         write_wav16(os.path.join(CANDIDATES, f"{name}.wav"), sound)
         print(f"{name:18s} {len(sound) / RATE:5.2f} 秒  {title}")
+
+
+# ユーザーの「良い」が出て、ゲームに入れた候補。WAV（正本）をそのまま OGG にする（作り直さない・大きさも変えない）。
+# (候補の WAV の名前, ゲームでのグループ名, Assets/006_Audio/SE/ の中のフォルダ, くり返し再生か, 説明)
+# 例：("umbrella_rain_a", "umbrella_rain", "umbrella", True, "傘に当たる雨（傘をさして屋根の外にいる間くり返す）")
+PROMOTED = []
+
+
+def promote_entry(candidate, name, group, loop, title, out_dir=OUT):
+    """候補の WAV を、音を一切変えずに out_dir/<group>/<name>.ogg にし、se_manifest.json の 1 項目を返す。"""
+    wav = os.path.join(CANDIDATES, f"{candidate}.wav")
+    with wave.open(wav, "rb") as w:
+        frames = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+    peak_db = round(20 * math.log10(max(1, int(np.max(np.abs(frames)))) / 32767), 1)
+    path = os.path.join(out_dir, group, f"{name}.ogg")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    # blue_song.encode と同じ設定（ほかの効果音と同じ Vorbis q6）
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", wav, "-c:a", "libvorbis", "-q:a", "6", path], check=True)
+    return {"name": name, "title": title, "files": [f"{group}/{name}.ogg"], "loop": loop,
+            "randomOrder": False, "peakDb": peak_db}
+
+
+def promote(out_dir=OUT):
+    """PROMOTED の候補を OGG にして、se_manifest.json の同じ名前の項目を入れかえる（無ければ足す）。ほかの項目はそのまま。"""
+    manifest_path = os.path.join(out_dir, "se_manifest.json")
+    with open(manifest_path, encoding="utf-8") as f:
+        manifest = json.load(f)
+    for entry in PROMOTED:
+        group = promote_entry(*entry, out_dir=out_dir)
+        manifest["groups"] = [g for g in manifest["groups"] if g["name"] != group["name"]] + [group]
+        print(f"{group['name']:16s} ← out/se_candidates/{entry[0]}.wav  ピーク {group['peakDb']} dB")
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 # ---------------------------------------------------------------- UI（uisfx dreamy、CC0）
@@ -593,6 +635,10 @@ def main():
             ui_sounds.append(sound)
             print(f"{name:16s} 1 パターン  {title}")
 
+        for entry in PROMOTED:  # ゲームに入れた候補は、作り直さずに WAV（正本）から
+            manifest["groups"].append(promote_entry(*entry))
+            print(f"{entry[1]:16s} 1 パターン  {entry[4]}（out/se_candidates/{entry[0]}.wav から）")
+
         with open(os.path.join(OUT, "se_manifest.json"), "w", encoding="utf-8") as f:
             json.dump(manifest, f, ensure_ascii=False, indent=2)
             f.write("\n")
@@ -653,5 +699,7 @@ def write_previews(tmp, m, preview, ui_sounds):
 if __name__ == "__main__":
     if "--candidates" in sys.argv:
         build_candidates()
+    elif "--promote" in sys.argv:
+        promote()
     else:
         main()

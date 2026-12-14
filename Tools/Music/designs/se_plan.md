@@ -32,7 +32,21 @@
 ## 第 2 章の新しい音（候補。ユーザーが聞いて「良い」を出すまで、ゲームには入れない）
 
 `python3 Tools/Music/sfx.py --candidates` で `Tools/Music/out/se_candidates/` に WAV で書き出す（Assets と `se_manifest.json` には書かない）。
-「良い」が出たものだけ上の一覧（`sfx.py` の `CATALOG`）に移して、ふつうの書き出しで Assets に入れる。
+**ユーザーが聞いて「良い」を出した WAV（`Tools/Music/out/se_candidates/` の中のもの）が正本。**
+`CATALOG` に移して作り直してはいけない（候補の乱数の種はファイル名から作り、大きさのそろえ方も音ごとに違うので、作り直すと聞いてもらった音とは別の音になる）。
+ゲームに入れる手順（聞いてもらった音と同じ音が入る）：
+
+1. `sfx.py` の `PROMOTED` に 1 行足す：（候補の WAV の名前, ゲームでのグループ名, `Assets/006_Audio/SE/` の中のフォルダ, くり返し再生か, 説明）。
+   例：`("umbrella_rain_a", "umbrella_rain", "umbrella", True, "傘に当たる雨（傘をさして屋根の外にいる間くり返す）")`。
+2. `python3 Tools/Music/sfx.py --promote` を実行する。WAV を**作り直さず、大きさも変えずに**、ほかの効果音と同じ設定（Vorbis q6）で
+   `Assets/006_Audio/SE/<フォルダ>/<グループ名>.ogg` にし、`se_manifest.json` に同じ名前の項目を入れる（あれば入れかえ。ほかの項目はそのまま）。
+   ピーク（`peakDb`）は WAV から測った値を書く。
+3. Unity のメニュー「BlueNight > 5. 音のデータを作成」で、音の一覧（AudioLibrary）を作り直す。
+4. あとでふつうの書き出し（`sfx.py`）をしても、`PROMOTED` の音は同じ WAV から OGG にし直すだけなので、変わらない。
+   だから、正本の WAV は消さない。`--candidates` をもう一度実行しても、`PROMOTED` に入れた WAV は書き直さない（作り方の関数を直しても、正本は変わらない）。
+5. 正本の WAV はコミットしておく（無いと `--promote` もふつうの書き出しも作れない）。
+
+OGG は圧縮なので、ほかの効果音と同じく、ごく小さな差は出る（試しに傘の雨を変換して測ると、長さは同じ 10.000 秒、RMS は −36.0 → −36.2 dB、継ぎ目は OK のまま）。
 同じフォルダに、音の高さと時間の図（スペクトログラム、`*.png`）を置いた。作った側（Claude）は音を聞けないので、長さ・大きさ・音の高さの分布を測って確かめただけ。
 
 - 追いかけっこの 5 つ（`shadow_notice` 〜 `place_denied`）は、今は設計書 3.4 のとおり、ある音を使い回している（気配＝`shadow_presence`、追いつめた＝`decide`、ふさがった＝`cursor`、やり直し＝`menu_close`、置けない＝`cancel`）。それを専用の音に替えるための候補。

@@ -64,6 +64,9 @@ namespace BlueNight.Audio
             return source;
         }
 
+        /// <summary>シーンに SoundEffects があり、音の一覧（AudioLibrary）も渡されているか。</summary>
+        public static bool Ready => Instance != null && Instance.library != null;
+
         /// <summary>そのグループの音があるか（無くても警告は出さない）。一覧にまだ入れていない音を、黙って鳴らさないために。</summary>
         public static bool Has(string group)
         {

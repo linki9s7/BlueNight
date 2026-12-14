@@ -22,7 +22,7 @@ namespace BlueNight.Audio
 
         AudioSource source;
         AudioFade fade = new AudioFade(0f);
-        bool looked;                             // ループを作ろうとしたか（無いと分かったら、もう探さない）
+        bool absent;                             // 効果音の一覧が読めた上で umbrella_rain が無いと分かった（もう探さない）
 
         public void Configure(Umbrella heldUmbrella, RainEffect rainEffect)
         {
@@ -45,11 +45,15 @@ namespace BlueNight.Audio
 
             if (source == null)
             {
-                if (fade.IsSilent || looked)
+                if (fade.IsSilent || absent)
                     return;
-                looked = true;
+                if (!SoundEffects.Ready)
+                    return;                       // 効果音の係や一覧がまだ用意できていない：次のフレームでまた見る
                 if (!SoundEffects.Has(Group))
-                    return;                       // まだ一覧に無い：黙っておく
+                {
+                    absent = true;                // 一覧が読めた上で無い：もう探さない（黙っておく）
+                    return;
+                }
                 source = SoundEffects.CreateLoop(Group, transform);
                 if (source == null)
                     return;
