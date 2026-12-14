@@ -5,12 +5,16 @@ using UnityEngine.UI;
 namespace BlueNight.Rendering
 {
     /// <summary>
-    /// 確認用シーン（Ch2_AlleyPreview）だけの部品：傘をさしたルリの立ち姿（正面・左・背中・右の 4 つの向き）を、本物の灯り・雨・前後の並びの中で見るための
-    /// 動かない 8 体（暗がりに 4 体、防犯灯の下に 4 体）を出したり消したりする。本番のシーンには置かない。RainPreviewSwitcher と同じ立場。
+    /// 確認用シーン（Ch2_AlleyPreview）だけの部品：傘をさしたルリを、本物の灯り・雨・前後の並びの中で見るための切り替え。本番のシーンには置かない。RainPreviewSwitcher と同じ立場。
+    /// 見るものは 2 つ：動かせるルリの傘（Player/Umbrella。ゲームのフラグは立てずに ForceHeld で出す）と、
+    /// 立ち姿（正面・左・背中・右の 4 つの向き）の動かない見本 8 体（暗がりに 4 体、防犯灯の下に 4 体。見くらべ用）。
     ///
-    /// キー 7＝8 体を出す／消す（始まりは出ている）、6＝傘の膜の不透明度を 0.3（B。Unity で見たユーザーの選び、2026-12-15）と 0.5（C。見本での最初の選び）で切り替える。
-    /// 押した時だけ、画面の左上に 2 秒ほど小さく出す。
-    /// ブリッジからは invoke BlueNight.Rendering.UmbrellaPreview.Show（Hide / FilmC / FilmB / State＝今の状態を返すだけ / Where＝足元の位置）。
+    /// キー 7＝動かせるルリの傘あり／なし、6＝傘の膜の不透明度を 0.3（B。Unity で見たユーザーの選び、2026-12-15）と 0.5（C。見本での最初の選び）で切り替える
+    /// （動かせるルリと見本 8 体の両方）、5＝雨の線を傘で切る／切らない（見くらべ用）、4＝見本 8 体を出す／消す。
+    /// 始まりは「傘あり・30%・切る・見本あり」。押した時だけ、画面の左上に 2 秒ほど小さく出す。
+    /// ブリッジからは invoke BlueNight.Rendering.UmbrellaPreview.UmbrellaOn（UmbrellaOff / FilmB / FilmC / ClipOn / ClipOff /
+    /// Show / Hide＝見本 8 体 / State＝今の状態を返すだけ / Where＝見本の足元の位置 / WalkLeft・WalkRight・WalkUp・WalkDown・WalkStop＝歩かせる /
+    /// Pause・Resume＝時間を止めて途中の 1 コマを撮る）。
     ///
     /// 置く位置と並びの番号は Tools/Art/ruri_umbrella.py の LAYOUT と同じ値（どちらかを変えたら、もう片方も同じに直すこと）。
     /// どれも「足元のまん中から右へ何ドット・上へ何ドット」と、ルリの SortingGroup の中の並びの番号。
@@ -69,6 +73,8 @@ namespace BlueNight.Rendering
         [SerializeField] GameObject[] figures = new GameObject[0];
         [SerializeField] SpriteRenderer[] films = new SpriteRenderer[0];
         [SerializeField] Font font;
+        [SerializeField, Tooltip("動かせるルリの傘")] BlueNight.Player.Umbrella umbrella;
+        [SerializeField, Tooltip("傘で線を切る雨")] RainEffect rain;
         Text label;
         float labelTimer;
         float filmAlpha = FilmAlphaB;
@@ -80,11 +86,30 @@ namespace BlueNight.Rendering
             font = labelFont;
         }
 
+        /// <summary>動かせるルリの傘と、それで線を切る雨（ルリと雨はシーンを作る処理の後のほうで作るので、別に渡す）。</summary>
+        public void ConfigureWalking(BlueNight.Player.Umbrella walkingUmbrella, RainEffect rainEffect)
+        {
+            umbrella = walkingUmbrella;
+            rain = rainEffect;
+        }
+
         void Awake()
         {
             instance = this;
             BuildLabel();
             SetFilm(FilmAlphaB, false);
+        }
+
+        void Start()
+        {
+            // 雨の「どの傘の下を切るか」はシーンに保存されないので、再生のはじめに渡す
+            if (rain != null)
+            {
+                rain.SetShelter(umbrella);
+                rain.ShelterEnabled = true;
+            }
+            if (umbrella != null)
+                umbrella.ForceHeld(true);
         }
 
         void OnDestroy()
@@ -99,9 +124,13 @@ namespace BlueNight.Rendering
             if (keyboard != null)
             {
                 if (keyboard.digit7Key.wasPressedThisFrame || keyboard.numpad7Key.wasPressedThisFrame)
-                    SetShown(!Shown);
+                    SetHeld(!Held);
                 else if (keyboard.digit6Key.wasPressedThisFrame || keyboard.numpad6Key.wasPressedThisFrame)
                     SetFilm(filmAlpha > (FilmAlphaB + FilmAlphaC) / 2f ? FilmAlphaB : FilmAlphaC, true);
+                else if (keyboard.digit5Key.wasPressedThisFrame || keyboard.numpad5Key.wasPressedThisFrame)
+                    SetClip(!Clipped);
+                else if (keyboard.digit4Key.wasPressedThisFrame || keyboard.numpad4Key.wasPressedThisFrame)
+                    SetShown(!Shown);
             }
             if (labelTimer > 0f)
             {
@@ -112,6 +141,8 @@ namespace BlueNight.Rendering
         }
 
         bool Shown => figures.Length > 0 && figures[0] != null && figures[0].activeSelf;
+        bool Held => umbrella != null && umbrella.Held;
+        bool Clipped => rain != null && rain.ShelterEnabled;
 
         void SetShown(bool on)
         {
@@ -121,22 +152,73 @@ namespace BlueNight.Rendering
             ShowLabel();
         }
 
+        /// <summary>動かせるルリの傘を出す／しまう（ゲームのフラグは立てない。体の絵も一緒に替わる）。</summary>
+        void SetHeld(bool on)
+        {
+            if (umbrella != null)
+                umbrella.ForceHeld(on);
+            ShowLabel();
+        }
+
+        void SetClip(bool on)
+        {
+            if (rain != null)
+                rain.ShelterEnabled = on;
+            ShowLabel();
+        }
+
         void SetFilm(float alpha, bool announce)
         {
             filmAlpha = alpha;
             foreach (var r in films)
                 if (r != null)
                     r.color = new Color(1f, 1f, 1f, alpha);
+            if (umbrella != null)
+                umbrella.FilmAlpha = alpha;
             if (announce)
                 ShowLabel();
         }
 
         // ブリッジ（invoke）から呼ぶ
-        public static string Show() => Call(p => p.SetShown(true));
-        public static string Hide() => Call(p => p.SetShown(false));
+        public static string UmbrellaOn() => Call(p => p.SetHeld(true));
+        public static string UmbrellaOff() => Call(p => p.SetHeld(false));
         public static string FilmC() => Call(p => p.SetFilm(FilmAlphaC, true));
         public static string FilmB() => Call(p => p.SetFilm(FilmAlphaB, true));
+        public static string ClipOn() => Call(p => p.SetClip(true));
+        public static string ClipOff() => Call(p => p.SetClip(false));
+        public static string Show() => Call(p => p.SetShown(true));
+        public static string Hide() => Call(p => p.SetShown(false));
         public static string State() => Call(p => { });
+
+        // ブリッジから、歩いている途中を撮るために動かせるルリを歩かせる（演出と同じ ScriptedMove。WalkStop で止めて操作に戻す）
+        public static string WalkLeft() => Walk(Vector2.left);
+        public static string WalkRight() => Walk(Vector2.right);
+        public static string WalkUp() => Walk(Vector2.up);
+        public static string WalkDown() => Walk(Vector2.down);
+        public static string WalkStop() => Walk(null);
+
+        // 歩いている途中の 1 コマを止めて撮る（時間を止める／戻す）。Pause の返事は、その時のルリの位置
+        public static string Pause()
+        {
+            Time.timeScale = 0f;
+            var player = FindObjectOfType<BlueNight.Player.PlayerController>();
+            return player != null ? $"paused ruri=({player.transform.position.x:0.#####}, {player.transform.position.y:0.#####}) facing={player.Facing}" : "paused";
+        }
+
+        public static string Resume()
+        {
+            Time.timeScale = 1f;
+            return "resumed";
+        }
+
+        static string Walk(Vector2? move)
+        {
+            var player = FindObjectOfType<BlueNight.Player.PlayerController>();
+            if (player == null)
+                return "ルリがいません（再生中か確認）";
+            player.ScriptedMove = move;
+            return $"walk={(move.HasValue ? move.Value.ToString() : "stop")} at {player.transform.position}";
+        }
 
         /// <summary>撮った画面（480x270）の中の、8 体の足元のドットの位置を返す（見本の絵と 1 ドットずつ見くらべるため）。</summary>
         public static string Where()
@@ -162,14 +244,15 @@ namespace BlueNight.Rendering
             if (instance == null)
                 return "UmbrellaPreview がありません（Ch2_AlleyPreview を再生中か確認）";
             action(instance);
-            return $"shown={instance.Shown} film={instance.filmAlpha:0.0}";
+            return $"umbrella={instance.Held} film={instance.filmAlpha:0.0} clip={instance.Clipped} figures={instance.Shown}";
         }
 
         void ShowLabel()
         {
             if (label == null)
                 return;
-            label.text = $"傘のルリ：{(Shown ? "あり" : "なし")}　膜：{(filmAlpha > (FilmAlphaB + FilmAlphaC) / 2f ? "C 50%" : "B 30%")}（7 / 6）";
+            label.text = $"傘：{(Held ? "あり" : "なし")}　膜：{(filmAlpha > (FilmAlphaB + FilmAlphaC) / 2f ? "C 50%" : "B 30%")}\n" +
+                $"雨を切る：{(Clipped ? "する" : "しない")}　見本：{(Shown ? "あり" : "なし")}（7 / 6 / 5 / 4）";
             label.gameObject.SetActive(true);
             labelTimer = LabelTime;
         }

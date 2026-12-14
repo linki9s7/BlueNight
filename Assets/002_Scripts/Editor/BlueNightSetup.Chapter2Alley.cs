@@ -53,7 +53,8 @@ namespace BlueNight.EditorTools
             AlleyShopBacks(root, lit);
             AlleyProps(root, lit);
             AlleyPeople(root, lit);
-            AlleyUmbrella(root, lit, unlit);   // 傘をさしたルリの見本 8 体＝4 つの向き × 2 か所（確認用。キー 7・6、UmbrellaPreview）
+            // 傘をさしたルリの見本 8 体＝4 つの向き × 2 か所と、確認用の切り替え（UmbrellaPreview。キー 7＝動かせるルリの傘、6＝膜、5＝雨を切る、4＝見本）
+            UmbrellaPreview umbrellaPreview = AlleyUmbrella(root, lit, unlit);
             AlleyColliders(root);
 
             // 暗がり：灯りの届かない地面を暗くする（試作と同じ仕組み。ここでは影の追いかけっこは無い）
@@ -64,11 +65,14 @@ namespace BlueNight.EditorTools
             CreateLanternAndInteractor(player, unlit);
             player.GetComponent<PlayerInteractor>().Lantern.SetAllowPlacing(true);
             CreateNemu(lit, player);
+            Umbrella umbrella = AlleyWalkingUmbrella(player, lit);   // 動かせるルリの傘（第 2 章。確認用にフラグなしで出す）
 
             var follow = camera.gameObject.AddComponent<CameraFollow2D>();
             follow.Configure(player.transform, new Rect(0f, 0f, AlleyWidth / 16f, AlleyBottom / 16f));
 
-            AlleyRain(root, lit);   // 雨・軒先のしずく・映りこみ（雨どいの水は AlleyShopBacks で雨どいといっしょに置く）
+            RainEffect rain = AlleyRain(root, lit);   // 雨・軒先のしずく・映りこみ（雨どいの水は AlleyShopBacks で雨どいといっしょに置く）
+            rain.SetShelter(umbrella);
+            umbrellaPreview.ConfigureWalking(umbrella, rain);
 
             EditorSceneManager.SaveScene(scene, Chapter2AlleyScenePath);
             Debug.Log($"[BlueNight] {Chapter2AlleyScenePath} を作成しました。再生して、ルリを歩かせて第 2 章の路地の絵を見て回れます。");
@@ -343,7 +347,7 @@ namespace BlueNight.EditorTools
         /// （ふだんのルリと同じ。並び 0 なので暗がりのタイル −90 より手前）。中の並びは向きごと（背中だけ、柄 −1・ネム −2・ランタン −3 がルリより奥）。
         /// 当たりは足元の小さな四角だけ（ルリが横まで歩いて行って、ふだんの絵と見くらべられるように）。
         /// </summary>
-        static void AlleyUmbrella(GameObject root, Material lit, Material unlit)
+        static UmbrellaPreview AlleyUmbrella(GameObject root, Material lit, Material unlit)
         {
             var group = new GameObject("Umbrella Ruri (preview)");
             group.transform.SetParent(root.transform, false);
@@ -366,6 +370,52 @@ namespace BlueNight.EditorTools
             var preview = new GameObject("Umbrella Preview").AddComponent<UmbrellaPreview>();
             preview.transform.SetParent(root.transform, false);
             preview.Configure(figures, films, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
+            return preview;
+        }
+
+        /// <summary>
+        /// 動かせるルリに傘を持たせる（Player/Umbrella）。傘の 3 枚（膜・ふち・背中の柄）はルリの子＝ルリの SortingGroup の中で、見本と同じ lit の材質。
+        /// 体の絵は「傘を持っている間」の服（PlayerAnimator.AddOutfitWhile）、ネムはランタンのふたに止まる（NemuFollower.ConfigurePerch）。
+        /// 確認用のシーンなのでフラグ（Umbrella.Flag）は立てず、再生のはじめに UmbrellaPreview が ForceHeld(true) で出す。
+        /// </summary>
+        static Umbrella AlleyWalkingUmbrella(PlayerController player, Material lit)
+        {
+            var umbrellaGo = new GameObject("Umbrella");
+            umbrellaGo.transform.SetParent(player.transform, false);
+            umbrellaGo.transform.localPosition = Vector3.zero;
+            Vector3 foot = player.transform.position;
+            var film = CreateSpriteObject(umbrellaGo, "Umbrella Film", "Characters/Ruri/ruri_umb_film_down_0", foot, lit).GetComponent<SpriteRenderer>();
+            var frame = CreateSpriteObject(umbrellaGo, "Umbrella Frame", "Characters/Ruri/ruri_umb_frame_down_0", foot, lit).GetComponent<SpriteRenderer>();
+            var shaft = CreateSpriteObject(umbrellaGo, "Umbrella Shaft (behind)", "Characters/Ruri/ruri_umb_shaft_up_0", foot, lit).GetComponent<SpriteRenderer>();
+
+            var animator = player.GetComponent<PlayerAnimator>();
+            var umbrella = umbrellaGo.AddComponent<Umbrella>();
+            // 傘の絵の下のまん中の位置＝ルリの足元のまん中から右・上へのドット数。Tools/Art/ruri_umbrella.py の LAYOUT（film / frame の位置）と同じ値
+            // （UmbrellaPreview.Down / Up / Left / Right にも同じ値）
+            umbrella.Configure(player, animator, frame, film, shaft,
+                LoadDirectionalFrames("umb_frame"), LoadDirectionalFrames("umb_film"),
+                new PlayerAnimator.DirectionalFrames { up = LoadFrames($"{TexturesRoot}/Characters/Ruri/ruri_umb_shaft_up_") },   // 柄は背中の絵だけ
+                offsetDown: new Vector2Int(9, 25), offsetUp: new Vector2Int(-8, 25),
+                offsetLeft: new Vector2Int(-7, 25), offsetRight: new Vector2Int(8, 25), filmAlpha: UmbrellaPreview.FilmAlphaB);
+
+            // 傘を持つ体の絵。歩く・走る絵はまだ無いので、それができるまでの仮に立ち姿を歩き・走りにも使う
+            // （柄は体の絵に描いてあるので、ふだんの歩く絵にすると柄が消える）。調べる・掛ける・置くは空＝ふだんの絵
+            var umbIdle = LoadDirectionalFrames("umb_idle");
+            animator.AddOutfitWhile(Umbrella.Flag, umbIdle, umbIdle, umbIdle,
+                new PlayerAnimator.DirectionalFrames(), new PlayerAnimator.DirectionalFrames(), new PlayerAnimator.DirectionalFrames());
+
+            // ランタン：背中向きで傘をさしている間は、柄とネムより奥に
+            Lantern lantern = player.GetComponent<PlayerInteractor>().Lantern;
+            lantern.ConfigureUmbrella(umbrella);
+
+            // ネム：傘の間はランタンのふたの上。ふたの位置＝ランタンの絵の下のまん中から右・上へのドット数
+            // （ruri_umbrella.py の LAYOUT の nemu − lantern：正面 (9,13)−(7,6)、背中 (−9,13)−(−7,6)、横 (10,13)−(6,6)。左は x を反対にして使う）。
+            // ランタンが手に無い間にルリの体に止まる絵（ride）はまだ決まっていない（ユーザーの返事待ち）ので空＝その間は飛ぶ
+            var nemu = player.GetComponentInChildren<NemuFollower>();
+            nemu.ConfigurePerch(umbrella, lantern, LoadDirectionalFrames("perch", "Nemu/nemu"),
+                new Vector2Int(2, 7), new Vector2Int(-2, 7), new Vector2Int(4, 7),
+                new PlayerAnimator.DirectionalFrames(), Vector2Int.zero, Vector2Int.zero, Vector2Int.zero);
+            return umbrella;
         }
 
         static GameObject AlleyUmbrellaFigure(GameObject parent, string name, Vector3 foot, string dir, Material lit, Material unlit, out SpriteRenderer film)
@@ -450,7 +500,7 @@ namespace BlueNight.EditorTools
         /// 雨の数字はユーザーが決めた「B と C の間」：150 本・長さ 6〜7・傾き 3：1・1 秒 250 ドット・暗がりでの濃さ 0.68。
         /// 色は 1 色（淡い水色）で、色合いは灯りで付く（RainEffect の説明）。はねは石畳の上だけ（軒下の乾いた石は除く）。水たまりには雨の輪。
         /// </summary>
-        static void AlleyRain(GameObject root, Material lit)
+        static RainEffect AlleyRain(GameObject root, Material lit)
         {
             var style = new RainEffect.Style
             {
@@ -512,6 +562,7 @@ namespace BlueNight.EditorTools
             var switcher = new GameObject("Rain Preview Switcher").AddComponent<RainPreviewSwitcher>();
             switcher.transform.SetParent(root.transform, false);
             switcher.Configure(rain, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath), behaviours.ToArray(), reflections);
+            return rain;
         }
 
         /// <summary>映りこみの灯り：絵（8x40 など）の真ん中を、見本のドット座標 (x, centerY) に置く。</summary>
