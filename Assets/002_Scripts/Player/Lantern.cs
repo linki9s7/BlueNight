@@ -63,6 +63,9 @@ namespace BlueNight.Player
         }
 
         float swingTime;
+        [SerializeField, Tooltip("傘（第 2 章）。さしている間は、背中向きのランタンを傘の柄とネムより奥にする")] Umbrella umbrella;
+
+        public void ConfigureUmbrella(Umbrella umbrella) => this.umbrella = umbrella;
 
         public void Configure(PlayerController owner, SpriteRenderer sprite, GridLightSource source)
         {
@@ -138,8 +141,10 @@ namespace BlueNight.Player
             offset.y += Mathf.Sin(swingTime) * swingAmplitude;
 
             transform.position = holder.transform.position + (Vector3)offset;
-            // 背中を向けているときはランタンが体の向こう側になる
-            spriteRenderer.sortingOrder = holder.Facing == Facing.Up ? -1 : 1;
+            // 背中を向けているときはランタンが体の向こう側になる。
+            // 傘をさしている間は、奥から ランタン（-3）・ふたに止まるネム（-2）・傘の柄（-1）・体（0）の順
+            bool umbrellaHeld = umbrella != null && umbrella.Held;
+            spriteRenderer.sortingOrder = holder.Facing == Facing.Up ? (umbrellaHeld ? -3 : -1) : 1;
         }
     }
 }
