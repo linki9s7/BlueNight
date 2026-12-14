@@ -165,9 +165,12 @@ HEAD_RIGHT = {
         "....HHHHHHHHH...",
         "...HHhHHHHHHHH..",
         "..HHHHHHHHHHHH..",
-        "..kHHHHHSSHSSS..",
+        "..kHHHHHHHHSSS..",   # 正面の生えぎわ（案 C）に合わせる：こめかみの肌の切れこみを埋め、前髪は眉の上まで
     ],
 }
+# 帽子なしの横顔の 1 行目：もみあげを眉の高さだけ 2 ドット幅に（正面のこめかみ 2 ドットと同じ）。
+# 生えぎわは前髪から耳の前のもみあげまで、ななめの 1 本の線（参考：Crew Cut, Semi Short Taper の横顔の写真）。
+FACE_RIGHT_NOCAP = ["..kHHHHkkSSEES.."] + FACE_RIGHT[1:]
 
 
 def head(view, hat):
@@ -175,7 +178,7 @@ def head(view, hat):
         return HEAD_DOWN[hat] + (FACE_DOWN_NOCAP if hat == "nocap" else FACE_DOWN)
     if view == "up":
         return HEAD_UP[hat]
-    rows = HEAD_RIGHT[hat] + FACE_RIGHT
+    rows = HEAD_RIGHT[hat] + (FACE_RIGHT_NOCAP if hat == "nocap" else FACE_RIGHT)
     return rows if view == "right" else _mirror(rows)
 
 
