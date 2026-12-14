@@ -88,7 +88,7 @@ namespace BlueNight.Rendering
         Light2D[] lights = new Light2D[0];
         const float LightReach = 0.75f;                               // 灯りの外の半径のうち、雨が光って見える割合
         System.Random random = new System.Random(20261213);
-        Umbrella umbrella;
+        [SerializeField] Umbrella umbrella;
         RainShelter shelter;                                          // このフレームの傘の範囲（Update の始めに聞く）
 
         public bool Raining => raining;

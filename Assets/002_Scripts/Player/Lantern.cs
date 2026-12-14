@@ -135,6 +135,12 @@ namespace BlueNight.Player
                 default: offset = handOffsetDown; break;
             }
 
+            // 傘をさしている間だけ、手元のずれをドットの整数倍にそろえる（傘の絵はこの位置に合わせて描いた）。
+            // 体と傘は「ルリの位置 + 整数ドット」なので、ランタンも合わせないとルリの位置の端数で 1 ドット横にずれる。
+            // 傘なしは今までどおり（これまでの章はこの位置で確かめ済み）。
+            if (umbrella != null && umbrella.Held)
+                offset = new Vector2(Mathf.Round(offset.x * 16f) / 16f, Mathf.Round(offset.y * 16f) / 16f);
+
             // 歩いているときだけ、手元で小さく揺れる
             if (holder.IsMoving)
                 swingTime += Time.deltaTime * (holder.IsRunning ? 14f : 9f);

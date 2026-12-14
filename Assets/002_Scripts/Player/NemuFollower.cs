@@ -24,6 +24,8 @@ namespace BlueNight.Player
         const float TwitchLength = 0.15f;              // 触角がぴくっと動く長さ（秒）
         const float TwitchIntervalMin = 3f;
         const float TwitchIntervalMax = 5f;
+        const float ApproachSmoothFor = 0.6f;          // 止まる先へ向かうとき、はじめにゆっくり寄る時間（秒）。これで届かなければまっすぐ追う
+        const float CatchUpSpeedMin = 10f;             // まっすぐ追う速さの下限（ワールド単位／秒）。ルリの走る速さの 2 倍のほうが速ければそちら
 
         enum Perch { None, Lid, Ride }
 
@@ -60,6 +62,7 @@ namespace BlueNight.Player
         bool perched;               // 止まる先に着いて、止まる絵になっているか
         float twitchWait;           // 次に触角が動くまで（秒）
         float twitchLeft;           // 触角が動いている残り（秒）
+        float approachTime;         // 止まる先へ向かい始めてからの時間（秒）
 
         public void Configure(PlayerController follow, PlayerAnimator.DirectionalFrames frames)
         {
@@ -128,6 +131,7 @@ namespace BlueNight.Player
             {
                 perch = now;
                 perched = false;
+                approachTime = 0f;   // 新しく向かい始める
             }
 
             if (perch == Perch.None)
@@ -139,8 +143,23 @@ namespace BlueNight.Player
             Vector3 seat = Seat(perch, target.Facing);
             if (!perched)
             {
-                // 飛ぶ絵のまま止まる先へ向かい、2 ドット以内に来たら止まる
-                position = Vector3.SmoothDamp(position, seat, ref velocity, smoothTime);
+                // 飛ぶ絵のまま止まる先へ向かい、2 ドット以内に来たら止まる。
+                // はじめは今までどおりゆっくり寄る。ルリが歩きつづけると SmoothDamp は後ろを追うだけで届かないので、
+                // しばらくして止まれていなければ、ルリより確実に速くまっすぐ飛んで追いつく
+                approachTime += Time.deltaTime;
+                if (approachTime <= ApproachSmoothFor)
+                {
+                    position = Vector3.SmoothDamp(position, seat, ref velocity, smoothTime);
+                }
+                else
+                {
+                    float speed = Mathf.Max(CatchUpSpeedMin, target.RunSpeed * 2f);
+                    Vector3 from = position;
+                    Vector2 xy = Vector2.MoveTowards(position, seat, speed * Time.deltaTime);
+                    position = new Vector3(xy.x, xy.y, seat.z);
+                    // 途中で傘を閉じたときに、飛ぶ動きへなめらかにつながるよう速さを持っておく
+                    velocity = Time.deltaTime > 0f ? (position - from) / Time.deltaTime : Vector3.zero;
+                }
                 if ((position - seat).sqrMagnitude > PerchReach * PerchReach)
                 {
                     transform.position = position;
