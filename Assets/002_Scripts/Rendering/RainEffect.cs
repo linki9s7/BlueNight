@@ -1,4 +1,6 @@
 using System;
+using BlueNight.Logic;
+using BlueNight.Player;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -17,6 +19,7 @@ namespace BlueNight.Rendering
     /// 半透明は同じ 1 ドットの格子の上で重ねるだけ（Tools/Art/STYLE.md 6）。
     /// 水たまりの雨の輪は、暗がりのタイルより手前に描く（奥だと暗がりに沈んで見えなかった）。濃さは降る線と同じ 3 段。
     /// 降り方は 1 つ（ユーザーが「B と C の間」に決めた。2026-12-13。数字はシーンを作る側 AlleyRain）。
+    /// ルリが傘をさしている間は、傘の真下に落ちる線を傘より下では見せず、そのはねも出さない（SetShelter）。
     /// 音は出さない。
     /// </summary>
     public class RainEffect : MonoBehaviour
@@ -85,8 +88,16 @@ namespace BlueNight.Rendering
         Light2D[] lights = new Light2D[0];
         const float LightReach = 0.75f;                               // 灯りの外の半径のうち、雨が光って見える割合
         System.Random random = new System.Random(20261213);
+        Umbrella umbrella;
+        RainShelter shelter;                                          // このフレームの傘の範囲（Update の始めに聞く）
 
         public bool Raining => raining;
+
+        /// <summary>false なら傘を無視して降らせる（確認用に、傘で切る／切らないを見比べる）。</summary>
+        public bool ShelterEnabled { get; set; } = true;
+
+        /// <summary>この傘の下には線を入れない（null で傘なし）。</summary>
+        public void SetShelter(Umbrella umbrella) => this.umbrella = umbrella;
 
         public void Configure(Style rainStyle, Material litMaterial, Sprite[] splash, Sprite[] large, Sprite[] small,
             RectInt[] groundAreas, RectInt[] dryAreas, Puddle[] puddleSpots)
@@ -190,6 +201,8 @@ namespace BlueNight.Rendering
                 return;
             float dt = Time.deltaTime;
             int count = Mathf.Min(style.lineCount, MaxLines);
+            // 傘はこのフレームの位置で 1 回だけ聞く（傘なし・切りかえで無効・さしていないなら、今までどおり）
+            bool sheltered = umbrella != null && ShelterEnabled && umbrella.TryGetShelter(out shelter);
 
             for (int i = 0; i < count; i++)
             {
@@ -197,15 +210,22 @@ namespace BlueNight.Rendering
                 d.age += dt;
                 if (d.age >= d.life)
                 {
-                    if (random.NextDouble() < style.splashChance && CanSplash(d.landX, d.landY))
+                    // 傘の下に着いた線（最後まで見えなかった線）は、はねも出さない。乱数を引く順は傘があっても同じ
+                    if (random.NextDouble() < style.splashChance && CanSplash(d.landX, d.landY)
+                        && !(sheltered && Hidden(d.landX, d.landY, 0)))
                         StartSplash(d.landX, d.landY);
                     Respawn(i, style);
                 }
                 // まだ落ちる高さ（ドット）。横のずれは下へ slope ドットごとに 1 ドット（線の絵と同じ傾き）
                 int up = Mathf.RoundToInt(d.fall * (1f - d.age / d.life));
+                var r = lineRenderers[i];
+                if (sheltered && Hidden(d.landX, d.landY, up))
+                {
+                    r.enabled = false;                                    // 傘より下：傘にさえぎられて見えない
+                    continue;
+                }
                 int x = d.landX - up / Mathf.Max(1, style.slope);
                 int y = d.landY + up;
-                var r = lineRenderers[i];
                 r.sprite = style.lines.Length > 0 ? style.lines[d.sprite] : null;
                 PlaceBottomRight(r, x, y);
                 r.color = new Color(1f, 1f, 1f, Alpha(x, y, style));
@@ -237,6 +257,10 @@ namespace BlueNight.Rendering
                 Begin(ripples, x, y, pd.large);
             }
         }
+
+        /// <summary>(landX, landY) に落ちる線の、下の端が地面から up ドットの所にあるとき、傘にかくれるか。</summary>
+        bool Hidden(int landX, int landY, int up) =>
+            shelter.Covers(landX, landY) && up < shelter.HiddenBelowUp(landY);
 
         bool CanSplash(int x, int y)
         {
