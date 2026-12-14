@@ -1,33 +1,45 @@
-"""傘をさしたルリ（第 2 章の雨の路地）の正面・立ち 1 枚と、ランタンのふたにとまったネム。build.py から呼ぶ。
+"""傘をさしたルリ（第 2 章の雨の路地）の立ち姿 4 つの向き（正面・背中・右・左）と、ランタンのふたにとまったネム。build.py から呼ぶ。
 
-ユーザーが選んだ形（2026-12-14。見くらべの絵は Logs/ch2_work/umbrella/ の v1〜v4 と Logs/shots/ch2/umbrella_v*.png）：
-- 傘は L1：透明なビニール傘を、ランタンの側（画面右）へ 14 度ほど傾けてさす。3 回目に 2 ドット上げた高さ。
+ユーザーが選んだ形（正面は 2026-12-14、ほかの向きは 2026-12-15。見くらべの絵は Logs/ch2_work/umbrella/ の v1〜v6 と Logs/shots/ch2/umbrella_v*.png）：
+- 傘は L1：透明なビニール傘を、ランタンの側へ 14 度ほど傾けてさす。3 回目に 2 ドット上げた高さ。
+  正面・右向きは画面右へ、背中・左向きは画面左へ傾ける（ランタンがその側にあるため）。
 - 膜は C：左上が明るい膜（fluff2）と、右下の膜（stone6）。絵は不透明な画素だけで描き、Unity の SpriteRenderer の色で 30% に透かす（見本では 50% を選んだが、Unity で見たユーザーが 30% に決めた。2026-12-15）。
-- 腕は H1「ひじを曲げて胸の前」：二の腕は袖の下にたれ、ひじは体の横、短い前腕で胸のまんなか（マフラーの左）の手へ。
+- 正面の腕は H1「ひじを曲げて胸の前」：二の腕は袖の下にたれ、ひじは体の横、短い前腕で胸のまんなか（マフラーの左）の手へ。
   手は 2x2（左上が明るい肌）。手の下に白い J の持ち手（右に暗いふち）。柄は手の右上からあごの下の髪を通ってネムの後ろへ抜け、傘の頂点へ。
-- ネムは N2「雨やどり」：雨のあいだは飛ばずに、ランタンのふたの上に止まる。羽を肩から下ろし、こちらを向いて顔（大きな目・触角）を見せる。
+- 背中は U1：傘を持つ腕はひじを曲げて手を胸の前へ（手は体に隠れて見えない。腕が短く見える）。柄はルリより奥の別の絵で、
+  体と頭の向こうを通り、頭の左（ランタンの側）で頭の外へ出て頂点へ。ネムは背中を見せてとまる（オオミズアオが本当にとまる形。
+  羽を平たく開き、前羽の前のふちの赤茶の帯が「へ」の字。頭は丸い毛のかたまりで、目とほおは見えない）。
+- 左右は S2：傘を持つ手は奥の手で、体に隠れて見えない。柄は胸の前から鼻の前を真上へ上がり、ネムの後ろを通って頂点へ（顔には重ねない）。
+  ネムは進む向きのまま顔をこちらへ向ける「ななめ」（両目が見え、奥の目は少し細い。羽は左右へ下ろし、奥の羽は狭い）。
+- ネムは N2「雨やどり」：雨のあいだは飛ばずに、ランタンのふたの上に止まる。正面は羽を肩から下ろし、こちらを向いて顔（大きな目・触角）を見せる。
+
+手の決まり：
+- 傘：正面と背中は本人の右手（正面では画面の左、背中では画面の右）。横向きは奥の手（右向きも左向きも）。
+- ランタン：今のゲームと同じ位置（Lantern.cs の handOffsetDown／Up／Side）。正面と背中は本人の左手、横向きは手前の手。
+  横向きのゲームの絵は左向きが右向きの鏡写しなので、横向きでは左右の手が厳密には入れ替わる（4 方向のゲームの約束どおり、見た目は鏡写し）。
 
 資料：ビニール傘の写真（骨 8 本・透明な膜・ふちの白い光・柄は細い芯で持ち手は J）、とまっているオオミズアオ（Actias aliena）の写真
 （羽は淡い黄緑で大きく開く・前羽の前のふちの赤茶の帯が一直線・白い毛の体・黄色い羽毛の触角・尾は 2 本そろって下へ）。
-実物のオオミズアオはとまると背中を見せるが、ここでは「こちらを向いて顔を見せる」形にしている（ユーザーが了承した、わざとの違い）。
+実物のオオミズアオはとまると背中を見せるが、正面と左右では「こちらを向いて顔を見せる」形にしている（ユーザーが了承した、わざとの違い）。
 
-描き方：輪郭線なし・光は左上（月明かり）。ルリの体は ruri.py の正面の立ち絵（ruri.compose）に、腕・手・持ち手・柄だけを描き足す。
-顔・目・2 つの寝ぐせ（猫の耳のような髪。チャームポイント）は変えない。半透明はネムの羽の膜（215、飛ぶ絵と同じ）だけ。
+描き方：輪郭線なし・光は左上（月明かり）。ルリの体は ruri.py の立ち絵（ruri.frames("idle", 向き)[0]）に、腕・手・持ち手・柄だけを描き足す。
+顔・目・2 つの寝ぐせ（猫の耳のような髪。チャームポイント）は変えない（傘の骨・ふち・水滴は、目と寝ぐせのまわりには置いていない）。
+半透明はネムの羽の膜（215、飛ぶ絵と同じ）だけ。
+左向きは専用の絵（flipX は使わない）：ルリの体は ruri.py の左向き（図を反転してから陰影を付ける）、ネムも図を反転してから陰影を付け、
+傘は鏡写しの位置で形を作り直した物。どれも光は左上のまま（右向きの絵をそのまま反転した物とは、陰影の画素が違う）。
 
-書き出す絵（Assets/005_Textures/Characters/ の下。どれも足元まんなかが基準で、縦横は偶数）
+書き出す絵（Assets/005_Textures/Characters/ の下。どれも足元まんなか＝絵の下のふちのまんなかが基準で、縦横は偶数）。{d} は down／up／right／left
 | ファイル | 大きさ | 役割 |
 | --- | --- | --- |
-| Ruri/ruri_umb_idle_down_0.png | 16x32 | ルリの体（H1 の腕・手・J・体にかかる柄）。ふつうのルリの絵と同じ大きさ・同じ基準 |
-| Ruri/ruri_umb_frame_down_0.png | 22x16 | 傘のふち・骨・頂点・水滴と、体の外の柄（不透明） |
-| Ruri/ruri_umb_film_down_0.png | 22x16 | 傘の膜（不透明な画素だけ。Unity で色の不透明度 0.3） |
-| Nemu/nemu_perch_down_0.png | 10x12 | ランタンにとまったネム（羽の膜は 215） |
+| Ruri/ruri_umb_idle_{d}_0.png | 16x32 | ルリの体（正面は H1 の腕・手・J・体にかかる柄、背中は U1 の腕、横は体にかかる柄）。ふつうのルリの絵と同じ大きさ・同じ基準 |
+| Ruri/ruri_umb_shaft_up_0.png | 16x32 | 背中だけ：ルリより奥に置く柄（体と同じ大きさ・同じ位置） |
+| Ruri/ruri_umb_frame_{d}_0.png | 22x16（背中は 20x16） | 傘のふち・骨・頂点・水滴と、膜の下に見える柄（不透明） |
+| Ruri/ruri_umb_film_{d}_0.png | 22x16（背中は 20x16） | 傘の膜（不透明な画素だけ。Unity で色の不透明度 0.3） |
+| Nemu/nemu_perch_{d}_0.png | 10x12 | ランタンにとまったネム（羽の膜は 215） |
 
-合わせ方（ドット。R＝ルリの絵 16x32 の左上。足元＝R + (8, 32)）。下の LAYOUT と同じ値を Rendering/UmbrellaPreview.cs に書いてある。
-  ランタン（Props/lantern.png 8x12）の左上 = R + (11, 14)  → 足元から (+7, 6 上)。Lantern.cs の handOffsetDown (0.42, 0.35) を 1 ドットに丸めた位置
-  ネム            の左上 = R + (12, 7)   → 足元から (+9, 13 上)
-  傘（ふち・膜）    の左上 = R + (6, -9)   → 足元から (+9, 25 上)
-並び（ルリの SortingGroup の中の番号）：体 0 → ランタン 1 → ネム 2 → 膜 20 → ふち 21。
-傘はルリの頭より手前（頭の上の右寄りにかぶさる。目と寝ぐせには骨・ふちを置いていない）。
+合わせ方は下の LAYOUT（足元のまん中から右へ何ドット・上へ何ドット、ルリの SortingGroup の中の並びの番号）。
+ランタン（Props/lantern.png 8x12）は今のゲームの絵と位置をそのまま使う（Lantern.cs の handOffset を 1 ドットに丸めた位置）。
+傘はどの向きでもルリの頭より手前（膜 20・ふち 21）。背中だけ、ランタンとネムと柄がルリより奥。
 """
 
 from PIL import Image
@@ -38,15 +50,52 @@ from chara import P, render
 
 CLEAR = (0, 0, 0, 0)
 
+FILM_ALPHA = 0.30   # 膜の不透明度（Unity の SpriteRenderer の色）。ユーザーが Unity で見て 50% から変えた（2026-12-15）
+
+# 置き方：(足元のまん中から右へ何ドット, 上へ何ドット, 並びの番号)。マイナスは左／奥。
+# 絵の基準は足元まんなか（絵の下のふちのまんなか）なので、Unity では「足元 + (右, 上) / 16」に置けばよい。
+# 足元＝ルリの絵 16x32 の左上 R から (8, 32)。カッコの中は、これまでの書き方（R からの絵の左上）。
 LAYOUT = {
-    "lantern": (11, 14),    # R からのランタンの左上
-    "nemu": (12, 7),        # R から
-    "canopy": (6, -9),      # R から（膜とふちは同じ位置・同じ大きさ）
-    "order": {"body": 0, "lantern": 1, "nemu": 2, "film": 20, "frame": 21},
-    "film_alpha": 0.5,      # C（ユーザーの選択）。見くらべの B は 0.3
+    "down": {
+        "body": (0, 0, 0),
+        "lantern": (7, 6, 1),       # R + (11, 14)。Lantern.cs の handOffsetDown (0.42, 0.35)
+        "nemu": (9, 13, 2),         # R + (12, 7)
+        "film": (9, 25, 20),        # R + (6, -9)
+        "frame": (9, 25, 21),       # R + (6, -9)
+    },
+    "up": {
+        "body": (0, 0, 0),
+        "shaft": (0, 0, -1),        # R + (0, 0)。体より奥
+        "nemu": (-9, 13, -2),       # R + (-6, 7)
+        "lantern": (-7, 6, -3),     # R + (-3, 14)。handOffsetUp (-0.42, 0.4)。今のゲームでも背中はルリより奥
+        "film": (-8, 25, 20),       # R + (-10, -9)
+        "frame": (-8, 25, 21),      # R + (-10, -9)
+    },
+    "right": {
+        "body": (0, 0, 0),
+        "lantern": (6, 6, 1),       # R + (10, 14)。handOffsetSide (0.4, 0.35)
+        "nemu": (10, 13, 2),        # R + (13, 7)
+        "film": (8, 25, 20),        # R + (5, -9)
+        "frame": (8, 25, 21),       # R + (5, -9)
+    },
+    "left": {
+        "body": (0, 0, 0),
+        "lantern": (-6, 6, 1),      # R + (-2, 14)。handOffsetSide の左 (-0.4, 0.35)
+        "nemu": (-10, 13, 2),       # R + (-7, 7)
+        "film": (-7, 25, 20),       # R + (-10, -9)
+        "frame": (-7, 25, 21),      # R + (-10, -9)
+    },
 }
 
-# ---------------------------------------------------------------- ルリの体（H1）
+
+def top_left(d, layer, size):
+    """LAYOUT の値から、R（ルリの絵の左上）を (0, 0) とした、その絵の左上を出す（見本の画像を組むとき用）。"""
+    dx, up, _ = LAYOUT[d][layer]
+    w, h = size
+    return 8 + dx - w // 2, 32 - up - h
+
+
+# ---------------------------------------------------------------- ルリの体：正面（H1）
 # (x, y, 記号)。y は 16x32 の絵の行。"." は消す。a＝光の側の明るい肌、S＝肌（自動の陰影で右下が影）
 ARM_EDITS = (
     [(2, y, ".") for y in range(19, 23)]               # 体の横に下ろした左腕（2 列）を消す
@@ -64,6 +113,7 @@ SHAFT = [(7, 15), (8, 15), (9, 14), (10, 14), (11, 13), (12, 13), (12, 12), (13,
 
 
 def body():
+    """正面の体（H1）。"""
     rows = [list(r) for r in ruri.compose("down", "stand", 0)]
     for (x, y, ch) in ARM_EDITS:
         rows[y][x] = ch
@@ -74,10 +124,49 @@ def body():
     return img
 
 
+# ---------------------------------------------------------------- ルリの体：背中（U1）と横（S2）
+# 背中：傘を持つ右手（画面右、13 列）はひじを曲げて胸の前へ。下ろした腕の 21〜22 行を消し、22 行に袖の影（P）を 1 つ残す。
+ARM_EDITS_UP = [(13, 21, "."), (13, 22, "P")]
+# 背中の柄（stone4）：胸の前の手（体に隠れる）から、体と頭の向こうを左上へ。ルリより奥の絵（ruri_umb_shaft_up_0）に描く。
+# 頭と髪に隠れた所は見えない。頭の外（2 列の 5〜7 行）から先、傘の下の分は傘のふちの絵に入っている
+SHAFT_UP = [(2, 5), (2, 6), (2, 7), (3, 8), (3, 9), (4, 10), (4, 11), (5, 12), (5, 13), (6, 14), (6, 15), (7, 16), (7, 17)]
+# 横の柄（stone4）：奥の手（体に隠れる）から胸の前（13 列）へ出て、鼻の前（14 列）を真上へ。顔（13 列まで）には重ねない。
+# 7 行より上（ネムの後ろと傘の下）は傘のふちの絵に入っている。左向きは右向きの鏡写しの位置（15 − x）
+SHAFT_RIGHT = [(13, 14), (13, 13), (14, 12), (14, 11), (14, 10), (14, 9), (14, 8), (14, 7)]
+SHAFT_SIDE = {"right": SHAFT_RIGHT, "left": [(15 - x, y) for (x, y) in SHAFT_RIGHT]}
+
+
+def body_dir(d):
+    """背中・右・左の体。左向きは ruri.py の左向きの図（反転してから陰影を付けた物）を使うので、光は左上のまま。"""
+    if d == "down":
+        return body()
+    rows = [list(r) for r in ruri.frames("idle", d)[0]]
+    if d == "up":
+        for (x, y, ch) in ARM_EDITS_UP:
+            rows[y][x] = ch
+    img = ruri.to_image(["".join(r) for r in rows])
+    for p in SHAFT_SIDE.get(d, []):
+        img.putpixel(p, P("stone4"))
+    return img
+
+
+def shaft_up():
+    img = Image.new("RGBA", (16, 32), CLEAR)
+    for p in SHAFT_UP:
+        img.putpixel(p, P("stone4"))
+    return img
+
+
 # ---------------------------------------------------------------- 傘（L1）
-# 形は見くらべの v2〜v4（Logs/ch2_work/umbrella/）で作った：ドーム（横 11・縦 6 の半楕円）の点を 14 度回して描き直した物
+# 形は見くらべの v2〜v6（Logs/ch2_work/umbrella/）で作った：ドーム（横 11・縦 6 の半楕円）の点を 14 度回して描き直した物
 # （絵を回したのではないので 1 ドット＝1 ドット、光は左上のまま）。ここでは、できあがった画素を図にして持つ。
+# 背中・左向きは、回す中心を鏡写しの位置に置き、反対へ 14 度回して作り直した（膜の明るい所は左上のまま）。
 # 膜：a＝左上の明るい膜（fluff2）、b＝膜（stone6）
+FILM_COL = {"a": "fluff2", "b": "stone6"}
+# ふち・骨・頂点・水滴・柄：A＝ふちの光と水滴（moon3）、B＝頂点の上の石突き（stone7）、C＝ふち（stone6）、
+# D＝骨（stone3）、E＝柄（stone4。体の絵の柄の続き。膜ごしに見えるので膜より手前のこの絵に入れる）、F＝ふちの右下（stone5）
+FRAME_COL = {"A": "moon3", "B": "stone7", "C": "stone6", "D": "stone3", "E": "stone4", "F": "stone5"}
+
 FILM = [
     ".........aaa..........",
     ".....aaaaaaaaaa.......",
@@ -96,9 +185,6 @@ FILM = [
     "......bbbbbbbbbbbbbb..",
     "........bbbbbbbbbb....",
 ]
-FILM_COL = {"a": "fluff2", "b": "stone6"}
-# ふち・骨・頂点・水滴・柄：A＝ふちの光と水滴（moon3）、B＝頂点の上の石突き（stone7）、C＝ふち（stone6）、
-# D＝骨（stone3）、E＝柄（stone4。体の絵の柄の続き）、F＝ふちの右下（stone5）
 FRAME = [
     ".........AAA.B........",
     ".....AAAA...ABC.......",
@@ -117,7 +203,127 @@ FRAME = [
     "......CC.D.......DFF..",
     "........CFFFFFFFFF....",
 ]
-FRAME_COL = {"A": "moon3", "B": "stone7", "C": "stone6", "D": "stone3", "E": "stone4", "F": "stone5"}
+
+# 背中（画面左へ傾ける。20x16）。柄は頭の左上から頂点へ
+FILM_UP = [
+    "........aaa.........",
+    ".....aaaaaaaaaa.....",
+    "...aaaaaaaaaaaaa....",
+    ".aaaaaaaaaaaaaaabb..",
+    ".aaaaaaaaaaaaaabbbb.",
+    "aaaaaaaaaaaaabbbbbbb",
+    "aaaaaaaaaaaabbbbbbbb",
+    "aaaaaaaaaaabbbbbbbbb",
+    "aaaaaaaaabbbbbbbbbbb",
+    "aaaaaaaabbbbbbbbbbb.",
+    "aaaaaabbbbbbbbbbbbb.",
+    "aaaaabbbbbbbbbbbbb..",
+    "aaabbbbbbbbbbbbbbb..",
+    "aabbbbbbbbbbbbbb....",
+    ".bbbbbbbbbbbbb......",
+    "..bbbbbbbbbb........",
+]
+FRAME_UP = [
+    "......B.CCC.........",
+    ".....ABC...CCCC.....",
+    "...AA.ED.......C....",
+    ".AA..DEDD.......CC..",
+    ".A...D.E.D........C.",
+    "A....A.E..D........C",
+    "A....D.DE..D........",
+    "A...D...E...D......F",
+    "A...D...DE...D.....F",
+    "A...D...DE....A...F.",
+    "AA.D.....DE.......F.",
+    "A..D.....DE.....DF..",
+    "...D.....D.E....FF..",
+    "A..D...A.D.E...F....",
+    ".CD.......D.FF......",
+    "..CCCCCFFFFF........",
+]
+
+# 右向き（画面右へ傾ける。正面より 1 ドット左）。柄は鼻の前から頂点へ
+FILM_RIGHT = [
+    ".........aaa..........",
+    ".....aaaaaaaaaa.......",
+    "....aaaaaaaaaaaaa.....",
+    "..aaaaaaaaaaaaaaaab...",
+    ".aaaaaaaaaaaaaaaabb...",
+    "aaaaaaaaaaaaaaabbbbb..",
+    "aaaaaaaaaaaaaabbbbbbb.",
+    "aaaaaaaaaaaaabbbbbbbbb",
+    "aaaaaaaaaaabbbbbbbbbbb",
+    ".aaaaaaaaabbbbbbbbbbbb",
+    ".aaaaaaabbbbbbbbbbbbbb",
+    "..aaaaabbbbbbbbbbbbbbb",
+    "..aaabbbbbbbbbbbbbbbbb",
+    "....bbbbbbbbbbbbbbbbb.",
+    "......bbbbbbbbbbbbbb..",
+    "........bbbbbbbbbb....",
+]
+FRAME_RIGHT = [
+    ".........AAA.B........",
+    ".....AAAA...ABC.......",
+    "....A.......DE.CC.....",
+    "..AA.......DDED..CC...",
+    ".A........D.E.D...C...",
+    "A........D..E.A....C..",
+    "........D..ED.D.....C.",
+    "A......D...E...D.....C",
+    "A.....D...ED...D.....C",
+    ".A...A....ED...D.....C",
+    ".A.......ED.....D.A..C",
+    "..AD......D.....D.....",
+    "..AA.....ED.....D....F",
+    "....C....ED.A...D...F.",
+    "......CC.E.......DFF..",
+    "........CEFFFFFFFF....",
+]
+
+# 左向き（画面左へ傾ける）。右向きの鏡写しの位置で形を作り直した物で、膜の明るい所・ふちの光は左上のまま。右の 1 列は空き（縦横を偶数に）
+FILM_LEFT = [
+    ".........aaa..........",
+    "......aaaaaaaaaa......",
+    "....aaaaaaaaaaaaa.....",
+    "..aaaaaaaaaaaaaaabb...",
+    "..aaaaaaaaaaaaaabbbb..",
+    ".aaaaaaaaaaaaabbbbbbb.",
+    "aaaaaaaaaaaaabbbbbbbb.",
+    "aaaaaaaaaaabbbbbbbbbb.",
+    "aaaaaaaaaabbbbbbbbbbb.",
+    "aaaaaaaabbbbbbbbbbbb..",
+    "aaaaaaabbbbbbbbbbbbb..",
+    "aaaaaabbbbbbbbbbbbb...",
+    "aaaabbbbbbbbbbbbbbb...",
+    "aaabbbbbbbbbbbbbb.....",
+    "..bbbbbbbbbbbbb.......",
+    "...bbbbbbbbbb.........",
+]
+FRAME_LEFT = [
+    ".......B.CCC..........",
+    "......ABC...CCCC......",
+    "....AA.ED.......C.....",
+    "..AA..DEDD.......CC...",
+    "..A...D.E.D........C..",
+    ".A....A.E..D........C.",
+    "A.....D.DE..D.........",
+    "A....D...E...D......F.",
+    "A....D...E....D.....F.",
+    "A....D...DE....A...F..",
+    "A.A.D.....E........F..",
+    "A...D.....DE.....DF...",
+    "....D.....DE.....FF...",
+    "AA..D...A.DE....F.....",
+    "..CD.......E.FF.......",
+    "...CCCCCFFFEF.........",
+]
+
+CANOPY = {
+    "down": (FILM, FRAME),
+    "up": (FILM_UP, FRAME_UP),
+    "right": (FILM_RIGHT, FRAME_RIGHT),
+    "left": (FILM_LEFT, FRAME_LEFT),
+}
 
 
 def grid(rows, colors):
@@ -132,8 +338,9 @@ def grid(rows, colors):
 
 
 # ---------------------------------------------------------------- ランタンにとまったネム（N2「雨やどり」）
-# 記号は nemu.py と同じ：W 前羽、V 後ろ羽と尾、F 白い毛、a 触角、A 触角の先、C 赤茶の帯、E 目、e 目のつや（左上）、b ほおの赤み。
+# 記号は nemu.py と同じ：W 前羽、V 後ろ羽と尾、F 白い毛、f 毛の影、a 触角、A 触角の先、C 赤茶の帯、y 黄、E 目、e 目のつや（左上）、b ほおの赤み。
 # L はランタンの光が下から当たる羽のふち（glow3）。口は描かない。羽を肩から下ろし、すそはランタンのふたにかかる。
+# 正面：こちらを向いて顔を見せる
 NEMU_PERCH = [
     "A........A",
     ".a.FFFF.a.",
@@ -148,20 +355,75 @@ NEMU_PERCH = [
     ".LWWWWWWL.",
     "..LLVVLL..",
 ]
+# 背中（U1。ルリと同じ向き）：羽を平たく開き、赤茶の帯が「へ」の字。頭は丸い毛のかたまり。触角は外へ
+NEMU_PERCH_UP = [
+    "A........A",
+    ".a......a.",
+    "..aFFFFa..",
+    "..FFFFFF..",
+    ".CFFFFFFC.",
+    "CWCFFFFCWC",
+    "WWWCffCWWW",
+    "WyWWFFWWyW",
+    "LWWWffWWWL",
+    "LVWWFFWWVL",
+    ".LVVffVVL.",
+    "..LV..VL..",
+]
+# 右向き（S2「ななめ」）：右を向いたまま顔をこちらへ。両目が見え、奥の目は少し細い。羽は左右へ下ろす（奥の羽は狭い）
+NEMU_PERCH_RIGHT = [
+    "..A....A..",
+    "...a..a...",
+    "...FFFFF..",
+    "..FFFFFFF.",
+    "..FeEFeEF.",
+    "..FEEFEEF.",
+    "CCbFFFFbC.",
+    "WWCFFFFCW.",
+    "WWWWFFWWWL",
+    "LWWWWWWWWL",
+    ".LWWWWWWL.",
+    "..LLVVLL..",
+]
+
+
+def mirror_rows(rows):
+    """左向きの図：右向きの図を反転してから陰影を付ける（光は左上のまま。ruri.py の左向きと同じやり方）。
+    反転で「Ee」になった目のつやは、左上（「eE」）に置き直す。"""
+    out = [list(r[::-1]) for r in rows]
+    for y in range(len(out) - 1):
+        for x in range(len(out[0]) - 1):
+            if out[y][x] == "E" and out[y][x + 1] == "e":
+                out[y][x], out[y][x + 1] = "e", "E"
+    return ["".join(r) for r in out]
+
+
+NEMU_ROWS = {
+    "down": NEMU_PERCH,
+    "up": NEMU_PERCH_UP,
+    "right": NEMU_PERCH_RIGHT,
+    "left": mirror_rows(NEMU_PERCH_RIGHT),
+}
 PERCH_DIRECT = dict(nemu.SPRITE_DIRECT, L="glow3")
 
 
-def nemu_perch():
-    return nemu.translucent(render(NEMU_PERCH, nemu.SPRITE_MATS, PERCH_DIRECT, nemu.STYLE))
+def nemu_perch(d="down"):
+    return nemu.translucent(render(NEMU_ROWS[d], nemu.SPRITE_MATS, PERCH_DIRECT, nemu.STYLE))
+
+
+DIRS = ("down", "up", "right", "left")
 
 
 def make_all():
-    items = {
-        "ruri_umb_idle_down_0": (("Characters", "Ruri"), body()),
-        "ruri_umb_frame_down_0": (("Characters", "Ruri"), grid(FRAME, FRAME_COL)),
-        "ruri_umb_film_down_0": (("Characters", "Ruri"), grid(FILM, FILM_COL)),
-        "nemu_perch_down_0": (("Characters", "Nemu"), nemu_perch()),
-    }
+    items = {}
+    for d in DIRS:
+        film, frame = CANOPY[d]
+        items[f"ruri_umb_idle_{d}_0"] = (("Characters", "Ruri"), body_dir(d))
+        if d == "up":
+            items["ruri_umb_shaft_up_0"] = (("Characters", "Ruri"), shaft_up())
+        items[f"ruri_umb_frame_{d}_0"] = (("Characters", "Ruri"), grid(frame, FRAME_COL))
+        items[f"ruri_umb_film_{d}_0"] = (("Characters", "Ruri"), grid(film, FILM_COL))
+        items[f"nemu_perch_{d}_0"] = (("Characters", "Nemu"), nemu_perch(d))
     for name, (_, im) in items.items():
         assert im.width % 2 == 0 and im.height % 2 == 0, (name, im.size)   # STYLE.md 6：縦横は偶数
     return items
