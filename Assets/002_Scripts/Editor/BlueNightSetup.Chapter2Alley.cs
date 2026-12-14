@@ -380,7 +380,7 @@ namespace BlueNight.EditorTools
             lantern.gameObject.AddComponent<GridLightSource>().Configure(BlueNight.Logic.M1Map.LanternRadius, light);
             Part("Nemu (perched)", "Characters/Nemu/nemu_perch_down_0", UmbrellaPreview.NemuFromRuri, UmbrellaPreview.NemuOrder, lit);
             film = Part("Umbrella Film", "Characters/Ruri/ruri_umb_film_down_0", UmbrellaPreview.CanopyFromRuri, UmbrellaPreview.FilmOrder, lit);
-            film.color = new Color(1f, 1f, 1f, UmbrellaPreview.FilmAlphaC);
+            film.color = new Color(1f, 1f, 1f, UmbrellaPreview.FilmAlphaB);
             Part("Umbrella Frame", "Characters/Ruri/ruri_umb_frame_down_0", UmbrellaPreview.CanopyFromRuri, UmbrellaPreview.FrameOrder, lit);
             return go;
         }

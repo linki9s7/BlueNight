@@ -8,7 +8,7 @@ namespace BlueNight.Rendering
     /// 確認用シーン（Ch2_AlleyPreview）だけの部品：傘をさしたルリ（正面・立ち 1 枚）を、本物の灯り・雨・前後の並びの中で見るための
     /// 動かない 2 体（暗がりに 1 体、防犯灯の下に 1 体）を出したり消したりする。本番のシーンには置かない。RainPreviewSwitcher と同じ立場。
     ///
-    /// キー 7＝2 体を出す／消す（始まりは出ている）、6＝傘の膜の不透明度を 0.5（C、ユーザーの選択）と 0.3（B）で切り替える。
+    /// キー 7＝2 体を出す／消す（始まりは出ている）、6＝傘の膜の不透明度を 0.3（B。Unity で見たユーザーの選び、2026-12-15）と 0.5（C。見本での最初の選び）で切り替える。
     /// 押した時だけ、画面の左上に 2 秒ほど小さく出す。
     /// ブリッジからは invoke BlueNight.Rendering.UmbrellaPreview.Show（Hide / FilmC / FilmB / State＝今の状態を返すだけ）。
     ///
@@ -32,7 +32,7 @@ namespace BlueNight.Rendering
         [SerializeField] Font font;
         Text label;
         float labelTimer;
-        float filmAlpha = FilmAlphaC;
+        float filmAlpha = FilmAlphaB;
 
         /// <summary>絵（足元まんなかが基準、大きさ size ドット）を、ルリの足元から見て左上 topLeft（R からのドット）に置く時の、足元からのずれ（ワールド単位）。</summary>
         public static Vector3 OffsetFromFoot(Vector2Int topLeft, Vector2 size)
@@ -52,7 +52,7 @@ namespace BlueNight.Rendering
         {
             instance = this;
             BuildLabel();
-            SetFilm(FilmAlphaC, false);
+            SetFilm(FilmAlphaB, false);
         }
 
         void OnDestroy()
