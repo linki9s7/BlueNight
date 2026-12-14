@@ -85,6 +85,13 @@ namespace BlueNight.Player
             inspect = inspectFrames ?? new DirectionalFrames();
             hang = hangFrames ?? new DirectionalFrames();
             place = placeFrames ?? new DirectionalFrames();
+            // Start のあとで呼ばれたら、ふだんの絵として覚え直して着がえ直す（服の切りかえで古い絵に戻らないように）
+            if (baseSaved)
+            {
+                baseSaved = false;
+                SaveBase();
+                Dress();
+            }
         }
 
         public void ConfigureGrip(DirectionalFrames gripFrames) => grip = gripFrames ?? new DirectionalFrames();
