@@ -21,7 +21,12 @@ namespace BlueNight.Rendering
     /// 降り方は 1 つ（ユーザーが「B と C の間」に決めた。2026-12-13。数字はシーンを作る側 AlleyRain）。
     /// ルリが傘をさしている間は、傘の真下に落ちる線を傘より下では見せず、そのはねも出さない（SetShelter）。
     /// 音は出さない。
+    ///
+    /// Update の順番：傘の向き（ルリの Facing）は PlayerController の Update で変わる。Update どうしの順番は Unity が決めてくれないので、
+    /// DefaultExecutionOrder でふつうの部品（0）より後ろにして、振り向いたフレームのうちに新しい向きの傘で線を切る。
+    /// 傘の無いシーンでは順番が変わっても同じ：この Update が読むのは自分の乱数・時間・カメラ（LateUpdate で動く）・灯りだけ。
     /// </summary>
+    [DefaultExecutionOrder(100)]
     public class RainEffect : MonoBehaviour
     {
         const int PixelsPerUnit = 16;

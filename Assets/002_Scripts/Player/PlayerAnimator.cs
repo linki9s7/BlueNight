@@ -144,6 +144,18 @@ namespace BlueNight.Player
             Dress();
         }
 
+        /// <summary>
+        /// 今のフラグで服を選び直す（GameFlags.Changed を通らずにフラグが変わった時用。セーブの読み込みなど）。
+        /// Start より前に呼ばれても、ふだんの絵を先に覚えてから選ぶ。服が無ければ何もしない。
+        /// </summary>
+        public void Redress()
+        {
+            if (outfits.Length == 0)
+                return;
+            SaveBase();
+            Dress();
+        }
+
         readonly System.Collections.Generic.Dictionary<string, bool> forcedWhile = new System.Collections.Generic.Dictionary<string, bool>();
         DirectionalFrames baseIdle, baseWalk, baseRun, baseInspect, baseHang, basePlace;
         bool baseSaved;

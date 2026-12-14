@@ -1,3 +1,4 @@
+using BlueNight.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -13,10 +14,10 @@ namespace BlueNight.Rendering
     /// （動かせるルリと見本 8 体の両方）、5＝雨の線を傘で切る／切らない（見くらべ用）、4＝見本 8 体を出す／消す。
     /// 始まりは「傘あり・30%・切る・見本あり」。押した時だけ、画面の左上に 2 秒ほど小さく出す。
     /// ブリッジからは invoke BlueNight.Rendering.UmbrellaPreview.UmbrellaOn（UmbrellaOff / FilmB / FilmC / ClipOn / ClipOff /
-    /// Show / Hide＝見本 8 体 / State＝今の状態を返すだけ / Where＝見本の足元の位置 / WalkLeft・WalkRight・WalkUp・WalkDown・WalkStop＝歩かせる /
+    /// Show / Hide＝見本 8 体 / State＝今の状態を返すだけ / SilentFlag＝フラグを Changed なしで立てる・下ろす / Where＝見本の足元の位置 / WalkLeft・WalkRight・WalkUp・WalkDown・WalkStop＝歩かせる /
     /// Pause・Resume＝時間を止めて途中の 1 コマを撮る / Slow＝時間を 1/10 に）。
     ///
-    /// 置く位置と並びの番号は Tools/Art/ruri_umbrella.py の LAYOUT と同じ値（どちらかを変えたら、もう片方も同じに直すこと）。
+    /// 置く位置と並びの番号は Player/UmbrellaLayout から読む（Tools/Art/ruri_umbrella.py の LAYOUT の写し。どちらかを変えたら、もう片方も同じに直すこと）。
     /// どれも「足元のまん中から右へ何ドット・上へ何ドット」と、ルリの SortingGroup の中の並びの番号。
     /// 絵はどれも足元まんなか（下のふちのまんなか）が基準で縦横が偶数なので、足元からドット単位でずらすだけで 1 ドットの格子に乗る。
     /// </summary>
@@ -28,29 +29,33 @@ namespace BlueNight.Rendering
             public readonly string Layer;
             public readonly int Dx, Up, Order;
             public Placement(string layer, int dx, int up, int order) { Layer = layer; Dx = dx; Up = up; Order = order; }
+            public Placement(string layer, Vector2Int offset, int order) : this(layer, offset.x, offset.y, order) { }
             public Vector3 Offset => new Vector3(Dx, Up, 0f) / 16f;
         }
 
-        // ---- ruri_umbrella.py の LAYOUT と同じ（向きごと）。layer：body＝体、shaft＝背中の柄（ルリより奥）、lantern、nemu、film＝膜、frame＝ふち
-        public static readonly Placement[] Down =
-        {
-            new Placement("body", 0, 0, 0), new Placement("lantern", 7, 6, 1), new Placement("nemu", 9, 13, 2),
-            new Placement("film", 9, 25, 20), new Placement("frame", 9, 25, 21),
-        };
+        // ---- 値は UmbrellaLayout（向きごと）。layer：body＝体、shaft＝背中の柄（ルリより奥）、lantern、nemu、film＝膜、frame＝ふち
+        // 並べる順（作る子の順）は今までどおり：背中だけ、柄・ネム・ランタンの順で、ほかは ランタン・ネム の順
+        public static readonly Placement[] Down = Front(UmbrellaLayout.Down);
         public static readonly Placement[] Up =
         {
-            new Placement("body", 0, 0, 0), new Placement("shaft", 0, 0, -1), new Placement("nemu", -9, 13, -2),
-            new Placement("lantern", -7, 6, -3), new Placement("film", -8, 25, 20), new Placement("frame", -8, 25, 21),
+            new Placement("body", UmbrellaLayout.Body, UmbrellaLayout.BodyOrder),
+            new Placement("shaft", UmbrellaLayout.Shaft, UmbrellaLayout.ShaftOrder),
+            new Placement("nemu", UmbrellaLayout.Up.Nemu, UmbrellaLayout.Up.NemuOrder),
+            new Placement("lantern", UmbrellaLayout.Up.Lantern, UmbrellaLayout.Up.LanternOrder),
+            new Placement("film", UmbrellaLayout.Up.Canopy, UmbrellaLayout.FilmOrder),
+            new Placement("frame", UmbrellaLayout.Up.Canopy, UmbrellaLayout.FrameOrder),
         };
-        public static readonly Placement[] Right =
+        public static readonly Placement[] Right = Front(UmbrellaLayout.Right);
+        public static readonly Placement[] Left = Front(UmbrellaLayout.Left);
+
+        /// <summary>正面・横の並び：体、ランタン、ネム、膜、ふち。</summary>
+        static Placement[] Front(UmbrellaLayout.Pose p) => new[]
         {
-            new Placement("body", 0, 0, 0), new Placement("lantern", 6, 6, 1), new Placement("nemu", 10, 13, 2),
-            new Placement("film", 8, 25, 20), new Placement("frame", 8, 25, 21),
-        };
-        public static readonly Placement[] Left =
-        {
-            new Placement("body", 0, 0, 0), new Placement("lantern", -6, 6, 1), new Placement("nemu", -10, 13, 2),
-            new Placement("film", -7, 25, 20), new Placement("frame", -7, 25, 21),
+            new Placement("body", UmbrellaLayout.Body, UmbrellaLayout.BodyOrder),
+            new Placement("lantern", p.Lantern, p.LanternOrder),
+            new Placement("nemu", p.Nemu, p.NemuOrder),
+            new Placement("film", p.Canopy, UmbrellaLayout.FilmOrder),
+            new Placement("frame", p.Canopy, UmbrellaLayout.FrameOrder),
         };
 
         /// <summary>向き（down / up / right / left）の置き方。</summary>
@@ -65,7 +70,7 @@ namespace BlueNight.Rendering
             }
         }
 
-        public const float FilmAlphaC = 0.5f, FilmAlphaB = 0.3f;
+        public const float FilmAlphaC = 0.5f, FilmAlphaB = UmbrellaLayout.FilmAlpha;
 
         const float LabelTime = 2f;
         static UmbrellaPreview instance;
@@ -185,6 +190,27 @@ namespace BlueNight.Rendering
         public static string Show() => Call(p => p.SetShown(true));
         public static string Hide() => Call(p => p.SetShown(false));
         public static string State() => Call(p => { });
+
+        /// <summary>
+        /// 確認用：見せかけ（ForceHeld）を外して、傘のフラグを Changed を呼ばずに立てる／下ろす（押すたびに反対）。
+        /// 「つづきから」でセーブを読む時（GameFlags.Load）と同じ道で、体の絵と傘がそろうかを見る。返事の body は、呼んだ時点（次のフレームの前）の体の絵。
+        /// </summary>
+        public static string SilentFlag() => Call(p =>
+        {
+            if (p.umbrella != null)
+                p.umbrella.ForceHeld(null);
+            var flags = new System.Collections.Generic.List<string>(BlueNight.Core.GameFlags.All);
+            if (!flags.Remove(Umbrella.Flag))
+                flags.Add(Umbrella.Flag);
+            BlueNight.Core.GameFlags.Load(flags);
+        }) + $" flag={BlueNight.Core.GameFlags.Has(Umbrella.Flag)} body={BodySprite()}";
+
+        static string BodySprite()
+        {
+            var player = FindObjectOfType<PlayerController>();
+            var r = player != null ? player.GetComponent<SpriteRenderer>() : null;
+            return r != null && r.sprite != null ? r.sprite.name : "-";
+        }
 
         // ブリッジから、歩いている途中を撮るために動かせるルリを歩かせる（演出と同じ ScriptedMove。WalkStop で止めて操作に戻す）
         public static string WalkLeft() => Walk(Vector2.left);

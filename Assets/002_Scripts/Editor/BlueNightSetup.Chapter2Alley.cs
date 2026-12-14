@@ -343,7 +343,7 @@ namespace BlueNight.EditorTools
         /// 暗がり：正面 x 310 はそのまま。その右は防犯灯の組と防犯灯の光にぶつかるので、左・背中・右の 3 体は、灯りの無い右の端
         /// （裏口の灯りより右）に 左 656 → 背中 692 → 右 728 と並べる。
         /// 手にはふだんと同じランタン（同じ灯りと、暗がりを晴らす光の源）と、ふたの上にとまったネム。
-        /// 置き方は ruri_umbrella.py の LAYOUT（UmbrellaPreview.Layout に同じ値）。1 体ずつ SortingGroup にまとめ、足元の Y で前後を決める
+        /// 置き方は UmbrellaLayout（ruri_umbrella.py の LAYOUT の写し）を UmbrellaPreview.Layout が並べた物。1 体ずつ SortingGroup にまとめ、足元の Y で前後を決める
         /// （ふだんのルリと同じ。並び 0 なので暗がりのタイル −90 より手前）。中の並びは向きごと（背中だけ、柄 −1・ネム −2・ランタン −3 がルリより奥）。
         /// 当たりは足元の小さな四角だけ（ルリが横まで歩いて行って、ふだんの絵と見くらべられるように）。
         /// </summary>
@@ -390,13 +390,13 @@ namespace BlueNight.EditorTools
 
             var animator = player.GetComponent<PlayerAnimator>();
             var umbrella = umbrellaGo.AddComponent<Umbrella>();
-            // 傘の絵の下のまん中の位置＝ルリの足元のまん中から右・上へのドット数。Tools/Art/ruri_umbrella.py の LAYOUT（film / frame の位置）と同じ値
-            // （UmbrellaPreview.Down / Up / Left / Right にも同じ値）
+            // 傘の絵の下のまん中の位置＝ルリの足元のまん中から右・上へのドット数。値は UmbrellaLayout
+            // （Tools/Art/ruri_umbrella.py の LAYOUT の film / frame の位置の写し。見本の UmbrellaPreview も同じ表を読む）
             umbrella.Configure(player, animator, frame, film, shaft,
                 LoadDirectionalFrames("umb_frame"), LoadDirectionalFrames("umb_film"),
                 new PlayerAnimator.DirectionalFrames { up = LoadFrames($"{TexturesRoot}/Characters/Ruri/ruri_umb_shaft_up_") },   // 柄は背中の絵だけ
-                offsetDown: new Vector2Int(9, 25), offsetUp: new Vector2Int(-8, 25),
-                offsetLeft: new Vector2Int(-7, 25), offsetRight: new Vector2Int(8, 25), filmAlpha: UmbrellaPreview.FilmAlphaB);
+                offsetDown: UmbrellaLayout.Down.Canopy, offsetUp: UmbrellaLayout.Up.Canopy,
+                offsetLeft: UmbrellaLayout.Left.Canopy, offsetRight: UmbrellaLayout.Right.Canopy, filmAlpha: UmbrellaLayout.FilmAlpha);
 
             // 傘を持つ体の絵。歩く・走る絵はまだ無いので、それができるまでの仮に立ち姿を歩き・走りにも使う
             // （柄は体の絵に描いてあるので、ふだんの歩く絵にすると柄が消える）。調べる・掛ける・置くは空＝ふだんの絵
@@ -409,11 +409,11 @@ namespace BlueNight.EditorTools
             lantern.ConfigureUmbrella(umbrella);
 
             // ネム：傘の間はランタンのふたの上。ふたの位置＝ランタンの絵の下のまん中から右・上へのドット数
-            // （ruri_umbrella.py の LAYOUT の nemu − lantern：正面 (9,13)−(7,6)、背中 (−9,13)−(−7,6)、横 (10,13)−(6,6)。左は x を反対にして使う）。
+            // （UmbrellaLayout の Nemu − Lantern：正面 (2,7)、背中 (−2,7)、横 (4,7)。左は NemuFollower が右の x を反対にして使う）。
             // ランタンが手に無い間にルリの体に止まる絵（ride）はまだ決まっていない（ユーザーの返事待ち）ので空＝その間は飛ぶ
             var nemu = player.GetComponentInChildren<NemuFollower>();
             nemu.ConfigurePerch(umbrella, lantern, LoadDirectionalFrames("perch", "Nemu/nemu"),
-                new Vector2Int(2, 7), new Vector2Int(-2, 7), new Vector2Int(4, 7),
+                UmbrellaLayout.Down.NemuLid, UmbrellaLayout.Up.NemuLid, UmbrellaLayout.Right.NemuLid,
                 new PlayerAnimator.DirectionalFrames(), Vector2Int.zero, Vector2Int.zero, Vector2Int.zero);
             return umbrella;
         }
@@ -451,7 +451,7 @@ namespace BlueNight.EditorTools
                 }
                 else if (p.Layer == "film")
                 {
-                    r.color = new Color(1f, 1f, 1f, UmbrellaPreview.FilmAlphaB);
+                    r.color = new Color(1f, 1f, 1f, UmbrellaLayout.FilmAlpha);
                     film = r;
                 }
             }

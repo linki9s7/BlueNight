@@ -28,6 +28,9 @@ apt-get install fluidsynth ffmpeg musescore-general-soundfont
 pip install pretty_midi pyloudnorm scipy numpy
 ```
 
+- `sfx.py` は scipy が無いと、同じ計算の numpy 版（`numpy_filters.py`）を使う。結果は同じだが遅いので、scipy 無しで全部を書き出すと長くかかる。
+- ffmpeg が PATH に無いときは、環境変数 `FFMPEG` に ffmpeg の実行ファイルの場所を入れる（例 `FFMPEG=C:/tools/ffmpeg.exe`）。
+
 ## 音源
 
 - 楽器：MuseScore General SoundFont（MIT、S. Christian Collins）。

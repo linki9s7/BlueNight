@@ -31,13 +31,15 @@ namespace BlueNight.Player
         [SerializeField] PlayerAnimator.DirectionalFrames frameSprites = new PlayerAnimator.DirectionalFrames();
         [SerializeField] PlayerAnimator.DirectionalFrames filmSprites = new PlayerAnimator.DirectionalFrames();
         [SerializeField] PlayerAnimator.DirectionalFrames shaftSprites = new PlayerAnimator.DirectionalFrames();
-        [SerializeField, Tooltip("正面：足元のまん中から、傘の絵の下のまん中まで（ドット。右・上）")] Vector2Int offsetDown = new Vector2Int(9, 25);
-        [SerializeField] Vector2Int offsetUp = new Vector2Int(-8, 25);
-        [SerializeField] Vector2Int offsetLeft = new Vector2Int(-7, 25);
-        [SerializeField] Vector2Int offsetRight = new Vector2Int(8, 25);
-        [SerializeField, Range(0f, 1f)] float filmAlpha = 0.3f;
+        // 初めの値は UmbrellaLayout（ruri_umbrella.py の LAYOUT の写し）
+        [SerializeField, Tooltip("正面：足元のまん中から、傘の絵の下のまん中まで（ドット。右・上）")] Vector2Int offsetDown = UmbrellaLayout.Down.Canopy;
+        [SerializeField] Vector2Int offsetUp = UmbrellaLayout.Up.Canopy;
+        [SerializeField] Vector2Int offsetLeft = UmbrellaLayout.Left.Canopy;
+        [SerializeField] Vector2Int offsetRight = UmbrellaLayout.Right.Canopy;
+        [SerializeField, Range(0f, 1f)] float filmAlpha = UmbrellaLayout.FilmAlpha;
 
         bool? forced;
+        bool? bodyHeld;     // 体の絵に最後に伝えた Held（まだ伝えていなければ null）
 
         /// <summary>膜の不透明度（毎フレーム、膜の色に反映する）。</summary>
         public float FilmAlpha
@@ -52,7 +54,7 @@ namespace BlueNight.Player
         public void Configure(PlayerController owner, PlayerAnimator animator, SpriteRenderer frame, SpriteRenderer film,
             SpriteRenderer shaft, PlayerAnimator.DirectionalFrames frameSprites, PlayerAnimator.DirectionalFrames filmSprites,
             PlayerAnimator.DirectionalFrames shaftSprites, Vector2Int offsetDown, Vector2Int offsetUp, Vector2Int offsetLeft,
-            Vector2Int offsetRight, float filmAlpha = 0.3f)
+            Vector2Int offsetRight, float filmAlpha = UmbrellaLayout.FilmAlpha)
         {
             holder = owner;
             this.animator = animator;
@@ -68,9 +70,9 @@ namespace BlueNight.Player
             this.offsetRight = offsetRight;
             FilmAlpha = filmAlpha;
             // ルリの SortingGroup の中での前後：柄は体の奥、膜とふちは体の手前（ふちが膜の上）
-            if (film != null) film.sortingOrder = 20;
-            if (frame != null) frame.sortingOrder = 21;
-            if (shaft != null) shaft.sortingOrder = -1;
+            if (film != null) film.sortingOrder = UmbrellaLayout.FilmOrder;
+            if (frame != null) frame.sortingOrder = UmbrellaLayout.FrameOrder;
+            if (shaft != null) shaft.sortingOrder = UmbrellaLayout.ShaftOrder;
             Hide();
         }
 
@@ -111,10 +113,28 @@ namespace BlueNight.Player
             return true;
         }
 
+        // 体の絵（傘を持つ服かどうか）を、傘と同じ Held にそろえる。
+        // フラグはセーブの読み込み（GameFlags.Load。Changed を呼ばない）でも変わり、それは AreaManager の Start の中なので、
+        // PlayerAnimator の Start（ここで服を選ぶ）より後になることがある。そこで、傘のほうで Held の変わり目（最初のフレームも）を見て、
+        // 体に服を選び直させる。Update はどの LateUpdate よりも先なので、PlayerAnimator がこのフレームの絵を選ぶ前に間に合う。
+        // 変わらないフレームは bool をくらべるだけ。
+        void Update() => SyncBody();
+
+        void SyncBody()
+        {
+            bool held = Held;
+            if (bodyHeld == held)
+                return;
+            bodyHeld = held;
+            if (animator != null)
+                animator.Redress();
+        }
+
         // 体の絵は PlayerAnimator が LateUpdate で替え、ルリの位置は物理（補間）が Update より前に動かす。
         // 傘は、その両方が済んだ所に合わせればよいので LateUpdate で置く。
         void LateUpdate()
         {
+            SyncBody();     // Update の後で変わった時の念のため（ふつうは Update で済んでいて、何もしない）
             if (holder == null || !Held)
             {
                 Hide();
