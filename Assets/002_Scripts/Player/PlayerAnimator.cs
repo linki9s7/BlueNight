@@ -30,15 +30,21 @@ namespace BlueNight.Player
             }
         }
 
-        /// <summary>序章の服（パジャマ・マフラー無しのワンピース）。untilFlag が立つまで、ふだんの絵の代わりに使う。</summary>
+        /// <summary>
+        /// ふだんの絵の代わりに使う服。untilFlag の服（序章のパジャマ・マフラー無しのワンピース）は flag が立つまで、
+        /// whileFlag の服（第 2 章の傘）は flag が立っている間だけ使う。whileFlag の服のほうを先に見る。
+        /// </summary>
         [Serializable]
         public class Outfit
         {
             public string untilFlag;
+            public string whileFlag;
             public DirectionalFrames idle = new DirectionalFrames();
             public DirectionalFrames walk = new DirectionalFrames();
             public DirectionalFrames run = new DirectionalFrames();
             public DirectionalFrames inspect = new DirectionalFrames();
+            public DirectionalFrames hang = new DirectionalFrames();
+            public DirectionalFrames place = new DirectionalFrames();
         }
 
         /// <summary>1 回だけ再生する動き。</summary>
@@ -52,7 +58,7 @@ namespace BlueNight.Player
         [SerializeField] DirectionalFrames hang = new DirectionalFrames();
         [SerializeField] DirectionalFrames place = new DirectionalFrames();
         [SerializeField, Tooltip("マフラーの端を握って、すぐ離す（演出だけで使う）")] DirectionalFrames grip = new DirectionalFrames();
-        [Header("序章の服（上から順に、untilFlag が立つまでその絵を使う。どれも立てば上のふだんの絵）")]
+        [Header("服（whileFlag が立っている服が先。無ければ上から順に、untilFlag が立つまでその絵を使う。どれも当てはまらなければ上のふだんの絵）")]
         [SerializeField] Outfit[] outfits = Array.Empty<Outfit>();
         [SerializeField] float idleFps = 3f;
         [SerializeField] float walkFps = 10f;
@@ -94,24 +100,88 @@ namespace BlueNight.Player
             outfits = list.ToArray();
         }
 
-        DirectionalFrames baseIdle, baseWalk, baseRun, baseInspect;
+        /// <summary>
+        /// flag が立っている間だけ着る服を足す（序章の服より優先する）。空の絵（向きごと）は、ふだんの絵を使う。
+        /// 握る動き（Grip）は、いつもふだんの絵。
+        /// </summary>
+        public void AddOutfitWhile(string flag, DirectionalFrames idleFrames, DirectionalFrames walkFrames,
+            DirectionalFrames runFrames, DirectionalFrames inspectFrames, DirectionalFrames hangFrames, DirectionalFrames placeFrames)
+        {
+            var list = new System.Collections.Generic.List<Outfit>(outfits)
+            {
+                new Outfit
+                {
+                    whileFlag = flag,
+                    idle = idleFrames ?? new DirectionalFrames(), walk = walkFrames ?? new DirectionalFrames(),
+                    run = runFrames ?? new DirectionalFrames(), inspect = inspectFrames ?? new DirectionalFrames(),
+                    hang = hangFrames ?? new DirectionalFrames(), place = placeFrames ?? new DirectionalFrames(),
+                },
+            };
+            outfits = list.ToArray();
+        }
+
+        /// <summary>
+        /// 確認用：flag の「立っている間」の服を、GameFlags に関係なく着る（true）／着ない（false）。null で flag に従う。すぐ着がえる。
+        /// </summary>
+        public void ForceOutfitWhile(string flag, bool? value)
+        {
+            if (string.IsNullOrEmpty(flag))
+                return;
+            if (value.HasValue)
+                forcedWhile[flag] = value.Value;
+            else
+                forcedWhile.Remove(flag);
+            if (outfits.Length == 0)
+                return;
+            SaveBase();
+            Dress();
+        }
+
+        readonly System.Collections.Generic.Dictionary<string, bool> forcedWhile = new System.Collections.Generic.Dictionary<string, bool>();
+        DirectionalFrames baseIdle, baseWalk, baseRun, baseInspect, baseHang, basePlace;
+        bool baseSaved;
 
         void Start()
         {
             if (outfits.Length == 0)
                 return;
-            baseIdle = idle; baseWalk = walk; baseRun = run; baseInspect = inspect;
+            SaveBase();
             Dress();
             BlueNight.Core.GameFlags.Changed += OnFlag;
+        }
+
+        void SaveBase()
+        {
+            if (baseSaved)
+                return;
+            baseIdle = idle; baseWalk = walk; baseRun = run; baseInspect = inspect; baseHang = hang; basePlace = place;
+            baseSaved = true;
         }
 
         void OnDestroy() => BlueNight.Core.GameFlags.Changed -= OnFlag;
 
         void OnFlag(string flag) => Dress();
 
-        /// <summary>まだ flag の立っていない最初の服を着る。どれも立っていれば、ふだんの絵。</summary>
+        bool WhileOn(string flag) =>
+            forcedWhile.TryGetValue(flag, out bool forced) ? forced : BlueNight.Core.GameFlags.Has(flag);
+
+        /// <summary>
+        /// flag の立っている「間」の服があれば、それを着る（空の絵はふだんの絵で埋める）。
+        /// 無ければ、まだ flag の立っていない最初の「まで」の服。どれも当てはまらなければ、ふだんの絵。
+        /// </summary>
         void Dress()
         {
+            foreach (var outfit in outfits)
+            {
+                if (!string.IsNullOrEmpty(outfit.whileFlag) && WhileOn(outfit.whileFlag))
+                {
+                    idle = OrBase(outfit.idle, baseIdle); walk = OrBase(outfit.walk, baseWalk);
+                    run = OrBase(outfit.run, baseRun); inspect = OrBase(outfit.inspect, baseInspect);
+                    hang = OrBase(outfit.hang, baseHang); place = OrBase(outfit.place, basePlace);
+                    return;
+                }
+            }
+            hang = baseHang; place = basePlace;
             foreach (var outfit in outfits)
             {
                 if (!string.IsNullOrEmpty(outfit.untilFlag) && !BlueNight.Core.GameFlags.Has(outfit.untilFlag))
@@ -122,6 +192,24 @@ namespace BlueNight.Player
             }
             idle = baseIdle; walk = baseWalk; run = baseRun; inspect = baseInspect;
         }
+
+        /// <summary>向きごとに、服の絵が空ならふだんの絵を使う。</summary>
+        static DirectionalFrames OrBase(DirectionalFrames outfit, DirectionalFrames ordinary)
+        {
+            if (ordinary == null)
+                return outfit ?? new DirectionalFrames();
+            if (outfit == null)
+                return ordinary;
+            return new DirectionalFrames
+            {
+                down = Pick(outfit.down, ordinary.down),
+                up = Pick(outfit.up, ordinary.up),
+                right = Pick(outfit.right, ordinary.right),
+                left = Pick(outfit.left, ordinary.left),
+            };
+        }
+
+        static Sprite[] Pick(Sprite[] outfit, Sprite[] ordinary) => outfit != null && outfit.Length > 0 ? outfit : ordinary;
 
         /// <summary>調べる・ランタンを掛ける・置くの動きを 1 回だけ再生する。歩き出すと止まる。</summary>
         public void PlayAction(Action kind)
