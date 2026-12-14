@@ -4889,6 +4889,28 @@
   "reviewed": "v0.17（4 方向・丸い頭と大きな目）：前羽の赤茶の帯・目玉模様・おなかの節・目とほおは模様・形。光の向き：外へふくらむ細い尾は 1 ドット幅で全部が縁の光になり、下のほうに明るい色が集まる"
  },
  {
+  "file": "Characters/Nemu/nemu_perch_down_0.png",
+  "group": "characters",
+  "colors": 10,
+  "offPalette": [],
+  "doubles": 2,
+  "banding": 1,
+  "bandingPixels": 3,
+  "bandingColors": [
+   "#c8f5e6"
+  ],
+  "floatingAA": 2,
+  "noisePercent": 6.7,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "glow": [
+    0.5,
+    -0.6
+   ]
+  },
+  "reviewed": "v0.17（4 方向・丸い頭と大きな目）：前羽の赤茶の帯・目玉模様・おなかの節・目とほおは模様・形。光の向き：外へふくらむ細い尾は 1 ドット幅で全部が縁の光になり、下のほうに明るい色が集まる ／ ランタンにとまったネム：光の向き（glow）は、羽のすそ（L＝glow3）にランタンの光が下から当たる絵なので、明るい色が下に集まる（わざと）。帯・浮いた AA 候補は羽の筋と触角の先で、飛ぶ絵（nemu_fly_down）と同じ種類"
+ },
+ {
   "file": "Characters/Ruri/ruri_grip_down_0.png",
   "group": "characters",
   "colors": 16,
@@ -9480,6 +9502,55 @@
   "ditherPercent": 0.0,
   "lightWrong": {},
   "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_film_down_0.png",
+  "group": "characters",
+  "colors": 2,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 0.0,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_frame_down_0.png",
+  "group": "characters",
+  "colors": 6,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 0,
+  "noisePercent": 6.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている ／ 傘のふち・骨：ノイズの割合は、膜の上の水滴（moon3 の 1 点）と、とぎれた骨・ふちの 1 ドットの線を数えたもので、面のノイズではない"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_idle_down_0.png",
+  "group": "characters",
+  "colors": 20,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 7,
+  "bandingPixels": 31,
+  "bandingColors": [
+   "#d99a7c",
+   "#f2c9a8",
+   "#5a6285"
+  ],
+  "floatingAA": 7,
+  "noisePercent": 6.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている ／ 傘を持つ体：バンディングの増えた分は、斜めの 1 ドットの柄（stone4）が髪・マフラーのふちと平行に走る所と、ひじで折れた 1 ドット幅の腕（光の側を明るい肌）で、形の線。浮いた AA 候補の増えた分は手の 2x2 の角と J の先。20 色：ルリの 16 色に、傘の持ち手と柄の stone 4 色（白い J・曲がり・暗いふち・柄）が加わるため（持ち物の色）"
  },
  {
   "file": "Characters/Ruri/ruri_walk_down_0.png",

@@ -53,6 +53,7 @@ namespace BlueNight.EditorTools
             AlleyShopBacks(root, lit);
             AlleyProps(root, lit);
             AlleyPeople(root, lit);
+            AlleyUmbrella(root, lit, unlit);   // 傘をさしたルリの見本 2 体（確認用。キー 7・6、UmbrellaPreview）
             AlleyColliders(root);
 
             // 暗がり：灯りの届かない地面を暗くする（試作と同じ仕組み。ここでは影の追いかけっこは無い）
@@ -328,6 +329,60 @@ namespace BlueNight.EditorTools
                 LoadSprite($"{TexturesRoot}/Characters/Kaito/kaito_cap_puddle.png"), AlleyFrames("fx_cap_splash_", 3),
                 flying.GetComponent<SpriteRenderer>(), fallen.GetComponent<SpriteRenderer>(), splash.GetComponent<SpriteRenderer>(),
                 AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
+        }
+
+        // ------------------------------------------------------------------ 傘をさしたルリ（確認用の見本）
+
+        /// <summary>
+        /// 傘をさしたルリ（Tools/Art/ruri_umbrella.py。正面・立ち 1 枚）の、動かない見本 2 体：暗がり（x 310）と防犯灯の下（x 432）。
+        /// どちらも雨の中（軒下ではない）で、足元は G + 56。手にはふだんと同じランタン（同じ灯りと、暗がりを晴らす光の源）と、ふたの上にとまったネム。
+        /// 置き方は ruri_umbrella.py の LAYOUT（UmbrellaPreview にも同じ値）。1 体ずつ SortingGroup にまとめ、足元の Y で前後を決める
+        /// （ふだんのルリと同じ。並び 0 なので暗がりのタイル −90 より手前）。中の並び：体 0 → ランタン 1 → ネム 2 → 膜 20 → ふち 21。
+        /// 当たりは足元の小さな四角だけ（ルリが横まで歩いて行って、ふだんの絵と見くらべられるように）。
+        /// </summary>
+        static void AlleyUmbrella(GameObject root, Material lit, Material unlit)
+        {
+            var group = new GameObject("Umbrella Ruri (preview)");
+            group.transform.SetParent(root.transform, false);
+            int g = AlleyGround;
+            var figures = new[]
+            {
+                AlleyUmbrellaFigure(group, "Umbrella Ruri (dark)", AlleyFoot(310, g + 56), lit, unlit, out var filmDark),
+                AlleyUmbrellaFigure(group, "Umbrella Ruri (lamp)", AlleyFoot(432, g + 56), lit, unlit, out var filmLamp),
+            };
+            var preview = new GameObject("Umbrella Preview").AddComponent<UmbrellaPreview>();
+            preview.transform.SetParent(root.transform, false);
+            preview.Configure(figures, new[] { filmDark, filmLamp }, AssetDatabase.LoadAssetAtPath<Font>(DialogueFontPath));
+        }
+
+        static GameObject AlleyUmbrellaFigure(GameObject parent, string name, Vector3 foot, Material lit, Material unlit, out SpriteRenderer film)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent.transform, false);
+            go.transform.position = foot;
+            go.AddComponent<SortingGroup>();
+            AddFootCollider(go, new Vector2(0.6f, 0.3f));
+
+            SpriteRenderer Part(string partName, string texture, Vector2Int topLeft, int order, Material material)
+            {
+                var part = CreateSpriteObject(go, partName, texture, foot, material);
+                var r = part.GetComponent<SpriteRenderer>();
+                if (r.sprite != null)
+                    part.transform.position = foot + UmbrellaPreview.OffsetFromFoot(topLeft, r.sprite.rect.size);
+                r.sortingOrder = order;
+                return r;
+            }
+
+            Part("Body", "Characters/Ruri/ruri_umb_idle_down_0", Vector2Int.zero, UmbrellaPreview.BodyOrder, lit);
+            // ランタン：ふだん持っているランタンと同じ絵・同じ灯り（ガラスは月明かりに左右されない unlit）
+            var lantern = Part("Lantern", "Props/lantern", UmbrellaPreview.LanternFromRuri, UmbrellaPreview.LanternOrder, unlit);
+            var light = CreatePointLight(lantern.gameObject, "Lantern Light", new Vector3(0f, 0.4f, 0f), Hex("#ffb866"), 1.15f, BlueNight.Logic.M1Map.LanternRadius);
+            lantern.gameObject.AddComponent<GridLightSource>().Configure(BlueNight.Logic.M1Map.LanternRadius, light);
+            Part("Nemu (perched)", "Characters/Nemu/nemu_perch_down_0", UmbrellaPreview.NemuFromRuri, UmbrellaPreview.NemuOrder, lit);
+            film = Part("Umbrella Film", "Characters/Ruri/ruri_umb_film_down_0", UmbrellaPreview.CanopyFromRuri, UmbrellaPreview.FilmOrder, lit);
+            film.color = new Color(1f, 1f, 1f, UmbrellaPreview.FilmAlphaC);
+            Part("Umbrella Frame", "Characters/Ruri/ruri_umb_frame_down_0", UmbrellaPreview.CanopyFromRuri, UmbrellaPreview.FrameOrder, lit);
+            return go;
         }
 
         // ------------------------------------------------------------------ 当たり判定

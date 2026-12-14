@@ -35,6 +35,7 @@ import portrait  # noqa: E402
 import room  # noqa: E402
 import ui_title  # noqa: E402
 import ruri  # noqa: E402
+import ruri_umbrella  # noqa: E402
 from palette import RAMPS, color, hex_to_rgba  # noqa: E402
 from pixel_check import clean_corners  # noqa: E402
 
@@ -675,6 +676,7 @@ def main():
     kaito_sheets = build_kaito()   # 第 2 章の海斗
     kaito_shadow.build(save)       # 第 2 章：海斗の影（逃げた影）
     kaito_cap.build(save)          # 第 2 章：海斗の帽子が水たまりに落ちる場面（帽子・しぶき）
+    ruri_umbrella.build(save)      # 第 2 章：傘をさしたルリ（正面の立ち 1 枚）とランタンにとまったネム。build_ruri より後（Characters/Ruri を空にするため）
     tiles = build_tiles()
     props = build_props()
     m1 = m1_assets.build(save)
