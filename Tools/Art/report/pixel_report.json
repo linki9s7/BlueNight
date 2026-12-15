@@ -4561,7 +4561,7 @@
    "#f5c46a",
    "#f4f6fb"
   ],
-  "floatingAA": 3,
+  "floatingAA": 4,
   "noisePercent": 5.0,
   "ditherPercent": 0.0,
   "lightWrong": {
@@ -4584,7 +4584,7 @@
    "#3f8f8a",
    "#80544a"
   ],
-  "floatingAA": 2,
+  "floatingAA": 3,
   "noisePercent": 6.4,
   "ditherPercent": 0.0,
   "lightWrong": {
@@ -4607,7 +4607,7 @@
    "#80544a",
    "#d3dbe8"
   ],
-  "floatingAA": 3,
+  "floatingAA": 4,
   "noisePercent": 6.4,
   "ditherPercent": 0.0,
   "lightWrong": {
@@ -4629,7 +4629,7 @@
   "bandingColors": [
    "#c8f5e6"
   ],
-  "floatingAA": 4,
+  "floatingAA": 5,
   "noisePercent": 9.0,
   "ditherPercent": 0.0,
   "lightWrong": {
@@ -4652,7 +4652,7 @@
    "#c8f5e6",
    "#f4f6fb"
   ],
-  "floatingAA": 7,
+  "floatingAA": 8,
   "noisePercent": 7.9,
   "ditherPercent": 0.0,
   "lightWrong": {
