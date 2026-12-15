@@ -7,7 +7,7 @@ namespace BlueNight.Player
     /// 絵の置き方の元は Tools/Art/ruri_umbrella.py の LAYOUT（と FILM_ALPHA）。ここはその写し。どちらかを変えたら、もう片方も同じに直すこと。
     /// 4 つの向きは左右で同じ形ではない（左は右の鏡写しではない）ので、向きごとに書く。
     /// 使う所：シーンを作る処理（動かせるルリの傘とネムのふたの位置）、UmbrellaPreview（動かない見本 8 体）、Umbrella の初めの値。
-    /// ランタンの位置は、ふだんどおり Lantern が自分の手の位置を 1 ドットに丸めて決める（ここの Lantern は、その丸めた結果と同じ値の写し）。
+    /// 傘をさしている間のランタンの位置は、Lantern がここの Lantern を読んで決める（正面・背中・左は、手の位置を 1 ドットに丸めた値と同じ。右だけ前へ 2 ドット）。
     /// </summary>
     public static class UmbrellaLayout
     {
@@ -38,7 +38,9 @@ namespace BlueNight.Player
         // ---- ruri_umbrella.py の LAYOUT と同じ。背中だけ、ランタンとネムがルリより奥
         public static readonly Pose Down = new Pose(new Vector2Int(9, 25), new Vector2Int(7, 6), new Vector2Int(9, 13), 1, 2);
         public static readonly Pose Up = new Pose(new Vector2Int(-8, 25), new Vector2Int(-7, 6), new Vector2Int(-9, 13), -3, -2);
-        public static readonly Pose Right = new Pose(new Vector2Int(8, 25), new Vector2Int(6, 6), new Vector2Int(10, 13), 1, 2);
+        // 右向きは傘の手（RC）が胸の前に出るので、ランタンとネムを前へ 2 ドット（ランタン 6→8、ネム 10→12）。
+        // 動かせるルリのランタンも、傘をさしている間はここの Lantern を読む（Lantern.LateUpdate）
+        public static readonly Pose Right = new Pose(new Vector2Int(8, 25), new Vector2Int(8, 6), new Vector2Int(12, 13), 1, 2);
         public static readonly Pose Left = new Pose(new Vector2Int(-7, 25), new Vector2Int(-6, 6), new Vector2Int(-10, 13), 1, 2);
 
         /// <summary>体と柄（背中の絵だけ）の位置＝足元そのもの。</summary>
