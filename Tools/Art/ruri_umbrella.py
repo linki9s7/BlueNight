@@ -395,13 +395,10 @@ NEMU_PERCH_RIGHT = [
 
 def mirror_rows(rows):
     """左向きの図：右向きの図を反転してから陰影を付ける（光は左上のまま。ruri.py の左向きと同じやり方）。
-    反転で「Ee」になった目のつやは、左上（「eE」）に置き直す。"""
-    out = [list(r[::-1]) for r in rows]
-    for y in range(len(out) - 1):
-        for x in range(len(out[0]) - 1):
-            if out[y][x] == "E" and out[y][x + 1] == "e":
-                out[y][x], out[y][x + 1] = "e", "E"
-    return ["".join(r) for r in out]
+    目は反転したまま（つやは右上の「Ee」）にする。つや（moon3）は白い毛にとけて見えず、黒目は L 字に見えるので、
+    つやを左上に置き直すと L 字が右向きと同じ向きのままになり、ルリの方をふり返って見えた
+    （ユーザー「目の L 字が逆向いても同じ向きになってる」2026-12-16）。黒目の太い側が進む向きに来るのが正しい。"""
+    return [r[::-1] for r in rows]
 
 
 NEMU_ROWS = {
