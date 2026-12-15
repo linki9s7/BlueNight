@@ -158,7 +158,11 @@ SPRITE_MATS = {
 SPRITE_DIRECT = {"a": "warm4", "A": "brown2", "y": "warm4", "C": "brown2", "E": "night0", "e": "moon3",
                  "b": "blush0", "f": "fluff1"}
 
-EYE = ["eE", "EE"]   # 2x2 の目。つやは左上（向きを変えても左上のまま）
+EYE = ["eE", "EE"]   # 2x2 の目。つやは左上（正面と右向き）
+# 左向きの横顔だけ、つやを右上にする。つや（moon3）は白い毛にとけて見えず、黒目は L 字に見えるので、
+# つやを左上のままにすると L 字が右向きと同じ向きになり、後ろをふり返って見えた
+# （ユーザー「目の L 字が逆向いても同じ向きになってる」→「飛ぶ方も直す」2026-12-16）。
+EYE_LEFT = ["Ee", "EE"]
 
 
 def band(c, xs):
@@ -235,7 +239,7 @@ def ribbon(c, pts, sym):
 
 def sprite_side(pose_name, left=False):
     """横向き（体を斜めに立てて飛ぶ）。右向きの図を作り、左向きは図を反転してから陰影を付ける（光は左上のまま）。
-    目とほおは反転のあとで置く（つやを左上に保つ）。"""
+    目とほおは反転のあとで置く。左向きの目は EYE_LEFT（黒目の L 字も反転する）。"""
     pose = SIDE_POSES[pose_name]
     bob = pose["bob"]
 
@@ -271,7 +275,7 @@ def sprite_side(pose_name, left=False):
         cheek = (SPRITE_W - 1 - cheek[0], cheek[1])
     c2 = Canvas(SPRITE_W, SPRITE_H)
     c2.g = [list(r) for r in rows]
-    c2.stamp(EYE, eye_x, eye_y)
+    c2.stamp(EYE_LEFT if left else EYE, eye_x, eye_y)
     dots(c2, [cheek], "b")
     return translucent(render(c2.rows(), SPRITE_MATS, SPRITE_DIRECT, STYLE))
 

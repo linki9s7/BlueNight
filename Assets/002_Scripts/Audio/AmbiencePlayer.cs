@@ -5,7 +5,7 @@ namespace BlueNight.Audio
 {
     /// <summary>
     /// 環境音（虫・遠くのハイウェイ・雨・波）。いくつでも重ねて鳴らせ、それぞれゆっくり出し入れする。
-    /// 屋内に入ると、こもらせて（ローパス）音量を下げる（仕様書 8.3）。
+    /// 屋内に入ると、こもらせて（ローパス）音量を下げる（仕様書 8.3）。軒下のような半分だけ屋根のある所は、その途中まで（SetCover）。
     /// </summary>
     public class AmbiencePlayer : MonoBehaviour
     {
@@ -33,7 +33,7 @@ namespace BlueNight.Audio
         }
 
         readonly Dictionary<string, Bed> beds = new Dictionary<string, Bed>();
-        AudioFade indoor = new AudioFade(0f);
+        AudioFade cover = new AudioFade(0f);   // 屋根の下の度合い（0＝外、1＝屋内）
 
         public static float VolumeScale = 1f;   // 設定画面の「環境音の音量」
 
@@ -88,15 +88,21 @@ namespace BlueNight.Audio
             bed.fade.To(soundVolume > 0f ? 1f : 0f, seconds);
         }
 
-        /// <summary>屋内（こもった音）にする／戻す。</summary>
-        public void SetIndoor(bool inside, float seconds = 1f) => indoor.To(inside ? 1f : 0f, seconds);
+        /// <summary>屋内（こもった音）にする／戻す。SetCover(1)／SetCover(0) と同じ。</summary>
+        public void SetIndoor(bool inside, float seconds = 1f) => SetCover(inside ? 1f : 0f, seconds);
+
+        /// <summary>
+        /// 屋根の下の度合い（0＝外、0.5＝軒下、1＝屋内）へ seconds 秒で移る。
+        /// こもり方（ローパスの周波数と音量の下げ幅）は、屋内の値 indoorCutoff・indoorDb を amount の割合でならす。
+        /// </summary>
+        public void SetCover(float amount, float seconds = 1f) => cover.To(Mathf.Clamp01(amount), seconds);
 
         void Update()
         {
             float dt = Time.unscaledDeltaTime;
-            indoor.Step(dt);
-            float cutoff = Mathf.Lerp(22000f, indoorCutoff, indoor.Level);
-            float indoorGain = AudioFade.DbToGain(indoorDb * indoor.Level);
+            cover.Step(dt);
+            float cutoff = Mathf.Lerp(22000f, indoorCutoff, cover.Level);
+            float indoorGain = AudioFade.DbToGain(indoorDb * cover.Level);
             foreach (var bed in beds.Values)
             {
                 bed.fade.Step(dt);

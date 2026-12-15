@@ -64,6 +64,16 @@ namespace BlueNight.Audio
             return source;
         }
 
+        /// <summary>シーンに SoundEffects があり、音の一覧（AudioLibrary）も渡されているか。</summary>
+        public static bool Ready => Instance != null && Instance.library != null;
+
+        /// <summary>そのグループの音があるか（無くても警告は出さない）。一覧にまだ入れていない音を、黙って鳴らさないために。</summary>
+        public static bool Has(string group)
+        {
+            var sound = Instance != null && Instance.library != null ? Instance.library.FindSound(group) : null;
+            return sound != null && sound.clips.Length > 0;
+        }
+
         public static float LoopVolume(float soundVolume) => Instance != null ? Instance.volume * VolumeScale * soundVolume : 0f;
 
         void PlayInternal(string group, float soundVolume, float pitchJitter)

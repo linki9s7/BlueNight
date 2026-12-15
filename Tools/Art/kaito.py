@@ -42,7 +42,7 @@ DIRECTIONS = ("down", "up", "right", "left")
 ANIMS = ("idle", "walk")
 
 MATS = {
-    "H": Mat("hair2", "hair1", "hair3", group="Hhk", d=2),
+    "H": Mat("hair2", "hair1", "hair3", group="Hhkb", d=2),
     "S": Mat("skin1", "skin0", "skin2", group="SZEeIrmaUMo"),
     "U": Mat("skin1", "skin0", "skin2", group="SZEeIrmaUMo"),   # 正面の耳：顔と同じ部品（顔の右ふちに影の線を二重に出さない）
     "C": Mat("red1", "red0", "red2", group="CcwD", d=2),      # 帽子（つば d は別の部品。後ろ姿のつば D の上は影にしない＝帯に見えないように）
@@ -59,7 +59,8 @@ MATS = {
 }
 DIRECT = {"E": "hair0", "e": "moon3", "I": "amber1", "r": "blush0", "m": "brown2", "M": "rose1", "o": "skin0", "Z": "skin1", "a": "skin2",
           "n": "skin0", "h": "hair3", "k": "hair1", "c": "red2", "w": "tee3", "d": "red0", "l": "red0",
-          "f": "tee1", "x": "red2", "y": "red1"}
+          "f": "tee1", "x": "red2", "y": "red1",
+          "b": "hair2", "p": "hair2", "q": "hair1"}   # 帽子なし正面の生えぎわ用（HEAD_DOWN の nocap を参照）
 
 
 def _mirror(rows):
@@ -87,16 +88,22 @@ HEAD_DOWN = {
         "..kCCCwwwwCCCkdd",
         "..kSSSSHSSSSSk..",
     ],
+    # 帽子なしの生えぎわ（案 C、ユーザーが選んだ、2026-12-14）。参考：Wikimedia Commons の短髪の写真 4 枚
+    # （Crew Cut, Semi Short Taper／Marc Bartra 2014／Baozhong Junior High の男子／Colton Haynes 2012）。
+    # 学び：生えぎわは切れ目のない 1 本の線で、こめかみで下がる。まんなかの房の両わきに肌の切れこみを作らない（はげて見えた）。
+    # 前髪の先は 3 本（左・まんなか・右）、眉の上だけ肌を残す。6・7 行目と顔の 1 行目（FACE_DOWN_NOCAP）は色を直に指定
+    # （b/p＝中間の髪、k/q＝暗い髪。b・k は上の髪と同じ部品、p・q は別の部品＝上の行の自動の影を今のまま保つため）。
     "nocap": [
         "................",
         "................",
         "...H...HH...H...",
         "...HH.HHHH.HH...",
         "..HHhHHHHHHHHH..",
-        "..kHHSHHHHSHHk..",
-        "..kSSSSHSSSSSk..",
+        "..bkbqkbkkpkkk..",
+        "..kqqSSkqSSqqk..",
     ],
 }
+FACE_DOWN_NOCAP = ["..kqZEEZZEEZqk.."] + FACE_DOWN[1:]   # こめかみの髪を 2 ドット幅で眉の高さまで
 HEAD_UP = {
     "cap": [
         ".......cc.......",
@@ -158,17 +165,20 @@ HEAD_RIGHT = {
         "....HHHHHHHHH...",
         "...HHhHHHHHHHH..",
         "..HHHHHHHHHHHH..",
-        "..kHHHHHSSHSSS..",
+        "..kHHHHHHHHSSS..",   # 正面の生えぎわ（案 C）に合わせる：こめかみの肌の切れこみを埋め、前髪は眉の上まで
     ],
 }
+# 帽子なしの横顔の 1 行目：もみあげを眉の高さだけ 2 ドット幅に（正面のこめかみ 2 ドットと同じ）。
+# 生えぎわは前髪から耳の前のもみあげまで、ななめの 1 本の線（参考：Crew Cut, Semi Short Taper の横顔の写真）。
+FACE_RIGHT_NOCAP = ["..kHHHHkkSSEES.."] + FACE_RIGHT[1:]
 
 
 def head(view, hat):
     if view == "down":
-        return HEAD_DOWN[hat] + FACE_DOWN
+        return HEAD_DOWN[hat] + (FACE_DOWN_NOCAP if hat == "nocap" else FACE_DOWN)
     if view == "up":
         return HEAD_UP[hat]
-    rows = HEAD_RIGHT[hat] + FACE_RIGHT
+    rows = HEAD_RIGHT[hat] + (FACE_RIGHT_NOCAP if hat == "nocap" else FACE_RIGHT)
     return rows if view == "right" else _mirror(rows)
 
 
@@ -783,17 +793,21 @@ def _cap_back(c):
 
 
 def _spiky(c):
-    """帽子が脱げたときのツンツンの短い髪。"""
+    """帽子が脱げたときのツンツンの短い髪。
+    顔 P1（ユーザーが選んだ、2026-12-15。歩く絵の案 C に合わせる）：前は頭のてっぺんに肌色の弓形の帯（11〜12 行）が出て、
+    はげて見えた。生えぎわは切れ目のない 1 本の線で、こめかみで耳の上まで下がる。前髪は短い 3 房（左右の先は 15 行＝
+    笑う顔の眉 17 行の 1 行上をあける、まんなかは眉と眉のあいだで 17 行まで）。房のあいだは下へ開いた V（肌の穴にしない）。"""
     c.ellipse((12, 5, 36, 26), "H")
     for pts in ([(14, 10), (12, 0), (20, 7)], [(18, 7), (21, -2), (25, 6)], [(24, 6), (30, -1), (31, 8)],
                 [(30, 8), (38, 3), (35, 12)]):
         c.poly(pts, "H")
     c.ellipse((14, 11, 34, 36), "S", only="H")
-    c.rect((13, 13, 35, 14), "H", only="S")
-    c.poly([(17, 14), (21, 14), (19, 17)], "H")
-    c.poly([(26, 14), (30, 14), (29, 16)], "H")
+    c.poly([(13, 8), (35, 8), (36, 20), (34, 20), (33, 15), (31, 13), (29, 15), (27, 13), (25, 15), (24, 17), (23, 17),
+            (22, 15), (20, 13), (18, 15), (16, 13), (15, 15), (14, 20), (12, 20)], "H", only="S")   # 生えぎわと前髪
     c.rect((12, 15, 14, 23), "k")                               # 刈り上げのもみあげ
     c.rect((34, 15, 36, 23), "k")
+    for pts in ([(20, 12), (20, 11)], [(27, 12), (27, 11)]):    # 前髪の房の分かれ目の暗い筋
+        c.line(pts, "k", only="H")
     for pts in ([(20, 7), (22, 12)], [(25, 6), (26, 12)], [(31, 8), (31, 12)]):   # 房の間の暗い筋
         c.line(pts, "k", only="H")
     c.line([(14, 10), (14, 6)], "h", only="H")

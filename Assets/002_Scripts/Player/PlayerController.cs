@@ -22,6 +22,8 @@ namespace BlueNight.Player
         public Facing Facing { get; private set; } = Facing.Down;
         public bool IsMoving => moveInput.sqrMagnitude > 0.0001f;
         public bool IsRunning { get; private set; }
+        /// <summary>走る速さ（ワールド単位／秒）。ネムが止まる先へ追いつく速さの目安に使う。</summary>
+        public float RunSpeed => runSpeed;
 
         /// <summary>会話中・演出中などは false にして操作を止める。</summary>
         public bool InputEnabled { get; set; } = true;

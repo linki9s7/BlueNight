@@ -63,6 +63,9 @@ namespace BlueNight.Player
         }
 
         float swingTime;
+        [SerializeField, Tooltip("傘（第 2 章）。さしている間は、背中向きのランタンを傘の柄とネムより奥にする")] Umbrella umbrella;
+
+        public void ConfigureUmbrella(Umbrella umbrella) => this.umbrella = umbrella;
 
         public void Configure(PlayerController owner, SpriteRenderer sprite, GridLightSource source)
         {
@@ -132,14 +135,23 @@ namespace BlueNight.Player
                 default: offset = handOffsetDown; break;
             }
 
+            // 傘をさしている間だけ、手元のずれを UmbrellaLayout の整数ドットにする（傘の絵はこの位置に合わせて描いた）。
+            // 体と傘は「ルリの位置 + 整数ドット」なので、ランタンも合わせないとルリの位置の端数で 1 ドット横にずれる。
+            // 正面・背中・左は、上の手の位置を 1 ドットに丸めた値と同じ。右だけ、傘の手が胸の前に出るので前へ 2 ドット。
+            // 傘なしは今までどおり（これまでの章はこの位置で確かめ済み）。
+            if (umbrella != null && umbrella.Held)
+                offset = (Vector2)UmbrellaLayout.For(holder.Facing).Lantern / 16f;
+
             // 歩いているときだけ、手元で小さく揺れる
             if (holder.IsMoving)
                 swingTime += Time.deltaTime * (holder.IsRunning ? 14f : 9f);
             offset.y += Mathf.Sin(swingTime) * swingAmplitude;
 
             transform.position = holder.transform.position + (Vector3)offset;
-            // 背中を向けているときはランタンが体の向こう側になる
-            spriteRenderer.sortingOrder = holder.Facing == Facing.Up ? -1 : 1;
+            // 背中を向けているときはランタンが体の向こう側になる。
+            // 傘をさしている間は、奥から ランタン（-3）・ふたに止まるネム（-2）・傘の柄（-1）・体（0）の順
+            bool umbrellaHeld = umbrella != null && umbrella.Held;
+            spriteRenderer.sortingOrder = holder.Facing == Facing.Up ? (umbrellaHeld ? -3 : -1) : 1;
         }
     }
 }

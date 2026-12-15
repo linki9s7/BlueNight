@@ -1,6 +1,8 @@
 """BlueNight の効果音を作る。
 
 使い方: python3 Tools/Music/sfx.py
+      python3 Tools/Music/sfx.py --candidates   # 試聴用の候補だけを Tools/Music/out/se_candidates/ に WAV で（Assets には書かない）
+      python3 Tools/Music/sfx.py --promote      # 「良い」が出た候補（PROMOTED）の WAV をそのまま OGG にして Assets と一覧へ
 
 方針
 - 現実の物の音（足音・ランタン・スイッチ）は、録音（sources/、パブリックドメイン・CC0・CC BY）を材料に組み立てる。
@@ -20,24 +22,35 @@ import subprocess
 import sys
 import tempfile
 
+import wave
+
 import numpy as np
-from scipy.signal import butter, sosfilt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from blue_song import ROOT, encode, write_wav  # noqa: E402
+try:
+    from scipy.signal import butter, sosfilt
+except ImportError:  # scipy が無い所（いまのローカル環境）では、同じ計算の numpy 版を使う
+    from numpy_filters import butter, sosfilt  # noqa: E402
+try:
+    from blue_song import ROOT, encode, write_wav  # noqa: E402
+except ImportError:  # 曲の道具が入っていない所でも、候補（--candidates）だけは作れるように
+    ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+    encode = write_wav = None
 
 RATE = 48000
+FFMPEG = os.environ.get("FFMPEG", "ffmpeg")  # ffmpeg が PATH に無いときは、置き場所を環境変数 FFMPEG で渡す
 SRC = os.path.join(HERE, "sources")
 OUT = os.path.join(ROOT, "Assets", "006_Audio", "SE")
 PREVIEW = os.path.join(ROOT, "Tools", "Music", "out", "preview")
+CANDIDATES = os.path.join(ROOT, "Tools", "Music", "out", "se_candidates")
 VARIATIONS = 6
 
 
 # ---------------------------------------------------------------- 道具
 
 def load(name):
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(SRC, name), "-f", "f32le", "-ac", "1",
+    raw = subprocess.run([FFMPEG, "-loglevel", "error", "-i", os.path.join(SRC, name), "-f", "f32le", "-ac", "1",
                           "-ar", str(RATE), "-"], check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
 
@@ -277,6 +290,281 @@ def shadow_capture(m, rng):
     return fade(highpass(mono, 50), fade_out=0.15)
 
 
+# ---------------------------------------------------------------- 第 2 章：傘の雨・ランタン立て・追いかけっこの手ごたえ
+# まだ候補（ユーザーが聞いて「良い」を出したものだけ、下の CATALOG に移して Assets へ書き出す）。
+# 書き出しは build_candidates()（--candidates）で、Tools/Music/out/se_candidates/ に WAV だけ。
+
+UMBRELLA_LOOP = 10.0  # 傘の雨のループの長さ（秒）。大粒のしずくの並びが短い周期でくり返して聞こえないように長め
+
+
+def load_stereo(name):
+    raw = subprocess.run([FFMPEG, "-loglevel", "error", "-i", os.path.join(SRC, name), "-f", "f32le", "-ac", "2",
+                          "-ar", str(RATE), "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)
+
+
+def place_around(out, sound, at):
+    """輪（ループ）の上に音を置く。終わりからはみ出した分は頭へ回り込むので、継ぎ目ができない。"""
+    idx = (np.arange(len(sound)) + at) % len(out)
+    np.add.at(out, idx, sound)
+
+
+def circular_band(x, lo=None, hi=None, order=2):
+    """ループを壊さないフィルター（周波数領域で、バターワースと同じ形をかける。ambience.py と同じ考え方）。"""
+    f = np.maximum(np.fft.rfftfreq(len(x), 1.0 / RATE), 1.0)
+    shape = np.ones_like(f)
+    if lo:
+        shape /= np.sqrt(1 + (lo / f) ** (2 * order))
+    if hi:
+        shape /= np.sqrt(1 + (f / hi) ** (2 * order))
+    shape[0] = 0.0
+    cols = x if x.ndim == 2 else x[:, None]
+    out = np.stack([np.fft.irfft(np.fft.rfft(cols[:, c]) * shape, len(x)) for c in range(cols.shape[1])], axis=1)
+    return out if x.ndim == 2 else out[:, 0]
+
+
+def rain_highs(rain, n, rng, grain_seconds=0.6, lo=3000):
+    """確定の雨の録音（ambient_rain の元と同じ録音）から、高い所（粒がはじける「サー」）だけを残した輪。
+    録音のランダムな位置から断片を切り出して半分ずつ重ねる（ambience.py の texture と同じやり方）。"""
+    grain = seconds(grain_seconds)
+    window = np.sin(np.pi * (np.arange(grain) + 0.5) / grain)
+    out = np.zeros((n, 2))
+    for start in range(0, n, grain // 2):
+        for c in range(2):
+            ratio = 1.0 + rng.uniform(-0.03, 0.03)
+            need = int(grain * ratio) + 2
+            offset = int(rng.integers(0, len(rain) - need))
+            seg = rain[offset:offset + need, int(rng.integers(0, 2))]
+            seg = np.interp(np.arange(grain) * ratio, np.arange(need), seg) * window
+            column = np.zeros((n, 1))
+            place_around(column, seg[:, None], start)
+            out[:, c] += column[:, 0]
+    return circular_band(out, lo=lo)
+
+
+def vinyl_drop(m, rng, size=1.0):
+    """ビニールの膜に当たる雨粒 1 粒：粒がはじける「チッ」（雨の録音のごく短い切れはし）＋
+    張った膜が鳴る「ぱ」（木を叩く録音をうんと高く・短くした、プラスチックっぽい音）。size が大きいほど低く長く大きい。"""
+    click = highpass(random_slice(m.rain, 0.006, rng), 3000) * decay(seconds(0.006), 0.0009)
+    body = speed(m.pick(m.knocks, rng), rng.uniform(3.5, 5.5) / size ** 0.6)
+    body = bandpass(body[: seconds(0.05 * size)], 700, 8000)
+    body *= decay(len(body), rng.uniform(0.003, 0.006) * size)
+    click = click / (np.max(np.abs(click)) + 1e-12)
+    body = body / (np.max(np.abs(body)) + 1e-12)
+    out = np.zeros(max(len(click), len(body)))
+    out[: len(click)] += click * 0.7
+    out[: len(body)] += body * (0.5 + 0.25 * min(size, 2.0))
+    return fade(out, fade_in=0.0003, fade_out=0.002)
+
+
+def umbrella_rain(m, rng, heavy=False):
+    """傘（透明なビニール傘）に当たる雨。ループ（ルリが傘をさして、屋根の外にいる間）。
+    ① 確定の雨の録音の高い所（3 kHz より上）を薄く敷く。
+    ② 膜に当たる粒の「ぱたぱた」を、輪の上にでたらめな時刻で並べる（左右にも少し散らす）。
+    ③ heavy：粒を少なく大きくし、骨の先から落ちる大粒のしずく（「ぽたっ」）と、膜全体の低い鳴り（「ぼぼぼ」）を足す。"""
+    n = seconds(UMBRELLA_LOOP)
+    rate, size_mu, bed_gain = (38.0, 1.25, 0.32) if heavy else (70.0, 0.85, 0.5)
+    patter = np.zeros((n, 2))
+    count = rng.poisson(rate * UMBRELLA_LOOP)
+    for _ in range(count):
+        size = float(np.clip(rng.lognormal(np.log(size_mu), 0.25), 0.5, 2.0))
+        drop = vinyl_drop(m, rng, size) * min(rng.lognormal(0.0, 0.35), 2.0) * size
+        patter_pan = rng.uniform(-0.55, 0.55)
+        place_around(patter, stereo(drop, patter_pan), int(rng.integers(0, n)))
+    if heavy:
+        for _ in range(rng.poisson(0.8 * UMBRELLA_LOOP)):
+            drip = vinyl_drop(m, rng, rng.uniform(1.8, 2.4))
+            plop = lowpass(speed(m.plop, rng.uniform(1.6, 2.0)), 5000)
+            both = np.zeros(max(len(drip), len(plop)))
+            both[: len(drip)] += drip
+            both[: len(plop)] += plop / (np.max(np.abs(plop)) + 1e-12) * 0.35
+            place_around(patter, stereo(both * 2.2, rng.choice([-0.6, 0.6])), int(rng.integers(0, n)))
+    patter /= np.sqrt(np.mean(patter ** 2)) + 1e-12
+    bed = rain_highs(m.rain_stereo, n, rng)
+    bed /= np.sqrt(np.mean(bed ** 2)) + 1e-12
+    loop = patter + bed * bed_gain
+    if heavy:
+        drum = circular_band(patter, lo=150, hi=450)  # 膜全体が太鼓のように鳴る低い所（粒の音そのものから取る）
+        loop += drum / (np.sqrt(np.mean(drum ** 2)) + 1e-12) * 0.25
+    return loop
+
+
+def lantern_place(m, rng):
+    """ランタン立て（たたむ金属の三脚）を石畳に置く：3 本の脚の先が少しずつずれて当たる「カカッ」
+    （時計の「カチ」を高くした金属の先＋木を叩く録音を硬くした石の芯）→ 濡れた石の小さなはね →
+    フックのランタンが揺れて金具が鳴る（lantern_hang と同じ金属の録音）。"""
+    parts, at = [], 0.0
+    for k in range(3):
+        tip = highpass(speed(m.pick(m.ticks, rng), rng.uniform(1.1, 1.4)), 1200)[: seconds(0.04)]
+        tip *= decay(len(tip), 0.006)
+        stone = lowpass(speed(m.pick(m.knocks, rng), rng.uniform(1.5, 1.8)), 2500)[: seconds(0.06)]
+        stone *= decay(len(stone), 0.01)
+        parts += [(tip, at, 0.7 - 0.15 * k), (stone, at, 0.5 - 0.1 * k)]
+        at += rng.uniform(0.012, 0.03)
+    grit = bandpass(random_slice(m.rain, 0.08, rng), 2500, 9000) * decay(seconds(0.08), 0.02)
+    wet = bandpass(speed(m.plop, rng.uniform(2.2, 2.8)), 1500, 8000)
+    sound = mix(0.75, *parts, (grit, 0.0, 0.25), (wet, 0.005, 0.12),
+                (clink(m, rng, rng.uniform(1.4, 1.6), tau=0.07), 0.07, 0.35),
+                (clink(m, rng, rng.uniform(1.8, 2.1), tau=0.05), rng.uniform(0.22, 0.28), 0.14))
+    return fade(highpass(sound, 120))
+
+
+def shadow_notice(m, rng):
+    """影がルリに気づいて、こちらを向く（気づく距離の 2 マス手前）。影の気配（shadow_presence）と同じ「逆さの川の音」を、
+    息を吸うようにふくらませて、ふっと止める。下に滝の録音の低い所を逆さにして薄く足す。"""
+    n = seconds(0.7)
+    t = np.linspace(0, 1, n)
+    env = np.where(t < 0.8, (t / 0.8) ** 2.5, np.clip(1 - (t - 0.8) / 0.2, 0, 1) ** 2)
+    breath = bandpass(random_slice(m.river, 0.7, rng)[::-1], 400, 2200)
+    low = bandpass(random_slice(m.waterfall, 0.7, rng)[::-1], 150, 500)
+    breath /= np.max(np.abs(breath)) + 1e-12
+    low /= np.max(np.abs(low)) + 1e-12
+    return fade((breath + low * 0.35) * env, fade_out=0.03)
+
+
+def shadow_cornered(m, rng):
+    """追いつめた（「もう逃げ場はないだろ〜♪」）：影がびくっと震える（滝の録音を細くして 1 秒に 15 回ふるわせる）＋
+    影の上で小さく光る（同じ金属の響きを高くして 2 つ。2 つ目は 5 度上＝速さ 1.5 倍）。"""
+    n = seconds(0.4)
+    t = np.arange(n) / RATE
+    shiver = bandpass(random_slice(m.waterfall, 0.4, rng), 700, 3000)
+    shiver *= (0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * math.pi * 15 * t))) * np.minimum(1, t / 0.01) * np.exp(-t / 0.12)
+    shiver /= np.max(np.abs(shiver)) + 1e-12
+    metal = m.pick(m.clangs, rng)
+
+    def ping(ratio, tau):
+        s = highpass(lowpass(speed(metal, ratio), 9000), 1500)[: seconds(0.6)]
+        return s * decay(len(s), tau) / (np.max(np.abs(s)) + 1e-12)
+
+    sound = mix(0.9, (shiver, 0.0, 0.7), (ping(2.2, 0.18), 0.05, 0.8), (ping(3.3, 0.15), 0.13, 0.6))
+    return fade(highpass(sound, 100), fade_out=0.1)
+
+
+def exit_blocked(m, rng):
+    """抜け道がふさがった（水色のゆらめきが灰色に落ち着く）：やわらかく閉まる「とん」（木を叩く録音を低く、こもらせる）＋
+    光が落ち着く小さな響き（金属の録音を少し高く、短く、こもらせて）。"""
+    thud = lowpass(speed(m.pick(m.knocks, rng), 0.9), 2000)[: seconds(0.2)]
+    thud *= decay(len(thud), 0.035)
+    glow = lowpass(speed(m.pick(m.clangs, rng), 1.3), 4000)[: seconds(0.5)]
+    glow *= decay(len(glow), 0.12)
+    thud /= np.max(np.abs(thud)) + 1e-12
+    glow /= np.max(np.abs(glow)) + 1e-12
+    sound = mix(0.6, (thud, 0.0, 1.0), (glow, 0.01, 0.5))
+    return fade(highpass(sound, 150), fade_out=0.08)  # 低すぎる所を切って、小さなスピーカーでも「とん」が聞こえるように
+
+
+def chase_retry(m, rng):
+    """やり直し（ふっと暗くなって、全部最初に戻る）：低くした金属の余韻を逆さにして吸いこみ（巻き戻す感じ。shadow_capture の
+    前半と同じ作り方を、弱く短く）→ 小さな「とん」で戻る → 雨の高い所がすっと戻ってくる。"""
+    tail = lowpass(speed(m.pick(m.clangs, rng), 0.7), 2500)[: seconds(0.6)]
+    swell = tail[::-1] * np.linspace(0, 1, len(tail)) ** 2
+    swell /= np.max(np.abs(swell)) + 1e-12
+    reset = lowpass(speed(m.pick(m.knocks, rng), 0.7), 900)[: seconds(0.2)]
+    reset *= decay(len(reset), 0.04)
+    reset /= np.max(np.abs(reset)) + 1e-12
+    air = bandpass(random_slice(m.rain, 0.6, rng), 2500, 9000) * np.sin(np.linspace(0, math.pi, seconds(0.6))) ** 2
+    air /= np.max(np.abs(air)) + 1e-12
+    sound = mix(1.3, (swell, 0.0, 0.7), (reset, 0.58, 0.6), (air, 0.62, 0.25))
+    return fade(highpass(sound, 60), fade_out=0.1)
+
+
+def place_denied(m, rng):
+    """置けない所で F：こもった小さな「コッ、コ」（2 回目を低く弱く）。たたんだ三脚の金具が小さく鳴る音（時計の「カチ」）を
+    少し混ぜて、足音（木を叩く録音）と聞き分けられるようにする。"""
+    def tap(ratio, cutoff):
+        knock = lowpass(speed(m.pick(m.knocks, rng), ratio), cutoff)[: seconds(0.09)]
+        knock *= decay(len(knock), 0.02)
+        tick = lowpass(speed(m.pick(m.ticks, rng), ratio * 0.9), 3000)[: seconds(0.05)]
+        tick *= decay(len(tick), 0.01)
+        knock /= np.max(np.abs(knock)) + 1e-12
+        tick /= np.max(np.abs(tick)) + 1e-12
+        return mix(0.09, (knock, 0.0, 1.0), (tick, 0.0, 0.35))
+
+    sound = mix(0.26, (tap(0.9, 1300), 0.0, 1.0), (tap(0.75, 1100), 0.1, 0.6))
+    return fade(highpass(sound, 150))
+
+
+# (ファイル名, 作り方, ピーク dBFS（ループは None＝RMS でそろえる）, 鳴らす所)
+# 注意：ユーザーが聞いて「良い」を出した WAV（out/se_candidates/）が正本。CATALOG に移して作り直してはいけない
+# （乱数の種はファイル名から、大きさのそろえ方も音ごとに違うので、作り直すと別の音になる）。
+# ゲームに入れるときは、下の PROMOTED に 1 行足して `--promote`（WAV をそのまま OGG にして、一覧に足す）。手順は se_plan.md。
+CANDIDATE_LIST = [
+    ("umbrella_rain_a", lambda m, rng: umbrella_rain(m, rng, heavy=False), None, "傘に当たる雨（ループ）：細かい粒が多い"),
+    ("umbrella_rain_b", lambda m, rng: umbrella_rain(m, rng, heavy=True), None, "傘に当たる雨（ループ）：粒が大きく、しずくと膜の低い鳴りつき"),
+    ("lantern_place", lantern_place, -12, "ランタン立てを石畳に置く"),
+    ("shadow_notice", shadow_notice, -18, "影がルリに気づいて、こちらを向く"),
+    ("shadow_cornered", shadow_cornered, -11, "影を追いつめた"),
+    ("exit_blocked", exit_blocked, -14, "抜け道がふさがった"),
+    ("chase_retry", chase_retry, -13, "やり直し（全部最初に戻る）"),
+    ("place_denied", place_denied, -15, "置けない所で F"),
+]
+UMBRELLA_RMS_DB = -36.0  # 傘の雨のループの平均の大きさ（環境音の雨 ambient_rain より少し小さく、上に重ねる）
+
+
+def write_wav16(path, x):
+    """16 bit の WAV（モノラルかステレオ）。blue_song が無くても書けるように、標準の wave で。"""
+    data = (np.clip(x, -1, 1) * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1 if x.ndim == 1 else x.shape[1])
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(data.tobytes())
+
+
+def build_candidates():
+    """試聴用の候補を Tools/Music/out/se_candidates/ に WAV で書く。Assets と se_manifest.json には触らない。"""
+    os.makedirs(CANDIDATES, exist_ok=True)
+    m = Materials()
+    m.rain_stereo = load_stereo("rain_mike_koenig.ogg")
+    promoted = {entry[0] for entry in PROMOTED}
+    for name, make, peak_db, title in CANDIDATE_LIST:
+        if name in promoted and os.path.exists(os.path.join(CANDIDATES, f"{name}.wav")):
+            print(f"{name:18s} ゲームに入れた正本なので、書き直さない")
+            continue
+        rng = np.random.default_rng(sum(map(ord, name)) * 7919)
+        sound = make(m, rng)
+        if peak_db is None:
+            sound = sound * (10 ** (UMBRELLA_RMS_DB / 20.0) / (np.sqrt(np.mean(sound ** 2)) + 1e-12))
+        else:
+            sound = peak_to(sound, peak_db)
+        write_wav16(os.path.join(CANDIDATES, f"{name}.wav"), sound)
+        print(f"{name:18s} {len(sound) / RATE:5.2f} 秒  {title}")
+
+
+# ユーザーの「良い」が出て、ゲームに入れた候補。WAV（正本）をそのまま OGG にする（作り直さない・大きさも変えない）。
+# (候補の WAV の名前, ゲームでのグループ名, Assets/006_Audio/SE/ の中のフォルダ, くり返し再生か, 説明)
+# 例：("umbrella_rain_a", "umbrella_rain", "umbrella", True, "傘に当たる雨（傘をさして屋根の外にいる間くり返す）")
+PROMOTED = []
+
+
+def promote_entry(candidate, name, group, loop, title, out_dir=OUT):
+    """候補の WAV を、音を一切変えずに out_dir/<group>/<name>.ogg にし、se_manifest.json の 1 項目を返す。"""
+    wav = os.path.join(CANDIDATES, f"{candidate}.wav")
+    with wave.open(wav, "rb") as w:
+        frames = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+    peak_db = round(20 * math.log10(max(1, int(np.max(np.abs(frames)))) / 32767), 1)
+    path = os.path.join(out_dir, group, f"{name}.ogg")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    # blue_song.encode と同じ設定（ほかの効果音と同じ Vorbis q6）
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", wav, "-c:a", "libvorbis", "-q:a", "6", path], check=True)
+    return {"name": name, "title": title, "files": [f"{group}/{name}.ogg"], "loop": loop,
+            "randomOrder": False, "peakDb": peak_db}
+
+
+def promote(out_dir=OUT):
+    """PROMOTED の候補を OGG にして、se_manifest.json の同じ名前の項目を入れかえる（無ければ足す）。ほかの項目はそのまま。"""
+    manifest_path = os.path.join(out_dir, "se_manifest.json")
+    with open(manifest_path, encoding="utf-8") as f:
+        manifest = json.load(f)
+    for entry in PROMOTED:
+        group = promote_entry(*entry, out_dir=out_dir)
+        manifest["groups"] = [g for g in manifest["groups"] if g["name"] != group["name"]] + [group]
+        print(f"{group['name']:16s} ← out/se_candidates/{entry[0]}.wav  ピーク {group['peakDb']} dB")
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
 # ---------------------------------------------------------------- UI（uisfx dreamy、CC0）
 
 UI_CUES = {
@@ -347,6 +635,10 @@ def main():
             ui_sounds.append(sound)
             print(f"{name:16s} 1 パターン  {title}")
 
+        for entry in PROMOTED:  # ゲームに入れた候補は、作り直さずに WAV（正本）から
+            manifest["groups"].append(promote_entry(*entry))
+            print(f"{entry[1]:16s} 1 パターン  {entry[4]}（out/se_candidates/{entry[0]}.wav から）")
+
         with open(os.path.join(OUT, "se_manifest.json"), "w", encoding="utf-8") as f:
             json.dump(manifest, f, ensure_ascii=False, indent=2)
             f.write("\n")
@@ -379,7 +671,7 @@ def write_previews(tmp, m, preview, ui_sounds):
     encode(os.path.join(tmp, "all.wav"), os.path.join(PREVIEW, "se_all.mp3"), mp3_kbps=160)
 
     # 雨の夜：濡れた路面を歩き、ランタンを掛け、影が逃げ、捕まえる
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "Assets", "006_Audio", "Ambient", "ambient_rain.ogg"),
+    raw = subprocess.run([FFMPEG, "-loglevel", "error", "-i", os.path.join(ROOT, "Assets", "006_Audio", "Ambient", "ambient_rain.ogg"),
                           "-f", "f32le", "-ac", "2", "-ar", str(RATE), "-"], check=True, capture_output=True).stdout
     rain = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)[: seconds(14)]
     scene = rain.copy()
@@ -405,4 +697,9 @@ def write_previews(tmp, m, preview, ui_sounds):
 
 
 if __name__ == "__main__":
-    main()
+    if "--candidates" in sys.argv:
+        build_candidates()
+    elif "--promote" in sys.argv:
+        promote()
+    else:
+        main()
