@@ -54,6 +54,28 @@ namespace BlueNight.Player
         /// <summary>膜の不透明度（ruri_umbrella.py の FILM_ALPHA。ユーザーが Unity で見て選んだ 30%）。</summary>
         public const float FilmAlpha = 0.3f;
 
+        // 歩く絵（ruri_umb_walk_{向き}_{0..3}）のコマごとに、上半身と傘（膜・ふち・背中の柄）が上がるドット数。
+        // ruri_umbrella.py の WALK_LIFT の写し（変える時は両方）。ふつうのルリの歩き（ruri.py の FRAMES）と同じで、どの向きも同じ。
+        // ランタンとネムは、この値では動かさない。
+        static readonly int[] WalkLiftDown = { 0, 1, 0, 1 };
+        static readonly int[] WalkLiftUp = { 0, 1, 0, 1 };
+        static readonly int[] WalkLiftRight = { 0, 1, 0, 1 };
+        static readonly int[] WalkLiftLeft = { 0, 1, 0, 1 };
+
+        /// <summary>歩く絵の frame コマ目で、傘を上げるドット数（範囲の外なら 0）。</summary>
+        public static int WalkLift(Facing facing, int frame)
+        {
+            int[] lifts;
+            switch (facing)
+            {
+                case Facing.Up: lifts = WalkLiftUp; break;
+                case Facing.Left: lifts = WalkLiftLeft; break;
+                case Facing.Right: lifts = WalkLiftRight; break;
+                default: lifts = WalkLiftDown; break;
+            }
+            return frame >= 0 && frame < lifts.Length ? lifts[frame] : 0;
+        }
+
         public static Pose For(Facing facing)
         {
             switch (facing)

@@ -33,6 +33,7 @@
 | ファイル | 大きさ | 役割 |
 | --- | --- | --- |
 | Ruri/ruri_umb_idle_{d}_0.png | 16x32 | ルリの体（正面は H1 の腕・手・J・体にかかる柄、背中は U1 の腕、横は体にかかる柄）。ふつうのルリの絵と同じ大きさ・同じ基準 |
+| Ruri/ruri_umb_walk_{d}_{0..3}.png | 16x32 | 歩く 4 コマ。脚と上下はふつうの歩き（ruri_walk_*）と同じ、腕・手・J・柄は振らずに上半身と一緒に上がる。傘は WALK_LIFT だけ上げて重ねる |
 | Ruri/ruri_umb_shaft_up_0.png | 16x32 | 背中だけ：ルリより奥に置く柄（体と同じ大きさ・同じ位置） |
 | Ruri/ruri_umb_frame_{d}_0.png | 22x16（背中は 20x16） | 傘のふち・骨・頂点・水滴と、膜の下に見える柄（不透明） |
 | Ruri/ruri_umb_film_{d}_0.png | 22x16（背中は 20x16） | 傘の膜（不透明な画素だけ。Unity で色の不透明度 0.3） |
@@ -41,6 +42,7 @@
 合わせ方は下の LAYOUT（足元のまん中から右へ何ドット・上へ何ドット、ルリの SortingGroup の中の並びの番号）。
 ランタン（Props/lantern.png 8x12）は今のゲームの絵と位置をそのまま使う（Lantern.cs の handOffset を 1 ドットに丸めた位置）。
 傘はどの向きでもルリの頭より手前（膜 20・ふち 21）。背中だけ、ランタンとネムと柄がルリより奥。
+歩くあいだは、コマごとに傘（膜・ふち・背中の柄）を WALK_LIFT のドット数だけ上げる（体の上半身と同じだけ。下の「歩く絵」）。
 """
 
 from PIL import Image
@@ -89,6 +91,17 @@ LAYOUT = {
 }
 
 
+# 歩く絵（ruri_umb_walk_{d}_{0..3}）のコマごとに、上半身と傘（膜・ふち・背中の柄）が上がるドット数。
+# ruri.FRAMES の歩きの lift と同じ（walk_frames の assert で確かめる）。足元・ランタン・ネムの位置は変えない。
+# 変える時は Assets/002_Scripts/Player/UmbrellaLayout.cs の WalkLift も同じに直す。
+WALK_LIFT = {
+    "down": (0, 1, 0, 1),
+    "up": (0, 1, 0, 1),
+    "right": (0, 1, 0, 1),
+    "left": (0, 1, 0, 1),
+}
+
+
 def top_left(d, layer, size):
     """LAYOUT の値から、R（ルリの絵の左上）を (0, 0) とした、その絵の左上を出す（見本の画像を組むとき用）。"""
     dx, up, _ = LAYOUT[d][layer]
@@ -113,15 +126,16 @@ SHAFT = [(7, 15), (8, 15), (9, 14), (10, 14), (11, 13), (12, 13), (12, 12), (13,
          (14, 8), (14, 7), (14, 6), (15, 5), (15, 4)]
 
 
-def body():
-    """正面の体（H1）。"""
-    rows = [list(r) for r in ruri.compose("down", "stand", 0)]
+def body(rows=None, lift=0):
+    """正面の体（H1）。rows＝ruri の図（無ければ立ち絵）、lift＝上半身が上がっているドット数（歩きの上下）。
+    腕・手・J・柄は上半身の物なので、lift だけ上へずらして描く。"""
+    rows = [list(r) for r in (rows or ruri.compose("down", "stand", 0))]
     for (x, y, ch) in ARM_EDITS:
-        rows[y][x] = ch
+        rows[y - lift][x] = ch
     img = ruri.to_image(["".join(r) for r in rows])
     for pts, col in ((SHAFT, "stone4"), (HANDLE, "stone7"), (HANDLE_CURL, "stone6"), (HANDLE_EDGE, "stone3")):
-        for p in pts:
-            img.putpixel(p, P(col))
+        for (x, y) in pts:
+            img.putpixel((x, y - lift), P(col))
     return img
 
 
@@ -137,18 +151,40 @@ SHAFT_RIGHT = [(13, 14), (13, 13), (14, 12), (14, 11), (14, 10), (14, 9), (14, 8
 SHAFT_SIDE = {"right": SHAFT_RIGHT, "left": [(15 - x, y) for (x, y) in SHAFT_RIGHT]}
 
 
-def body_dir(d):
-    """背中・右・左の体。左向きは ruri.py の左向きの図（反転してから陰影を付けた物）を使うので、光は左上のまま。"""
+def body_dir(d, rows=None, lift=0):
+    """向き d の体。rows＝ruri の図（無ければ立ち絵 ruri.frames("idle", d)[0]）、lift＝上半身が上がっているドット数。
+    左向きは ruri.py の左向きの図（反転してから陰影を付けた物）を使うので、光は左上のまま。
+    腕の直しと体にかかる柄は上半身の物なので、lift だけ上へずらす（脚は ruri の図のまま）。"""
+    if rows is None:
+        rows = ruri.frames("idle", d)[0]
     if d == "down":
-        return body()
-    rows = [list(r) for r in ruri.frames("idle", d)[0]]
+        return body(rows, lift)
+    rows = [list(r) for r in rows]
     if d == "up":
         for (x, y, ch) in ARM_EDITS_UP:
-            rows[y][x] = ch
+            rows[y - lift][x] = ch
     img = ruri.to_image(["".join(r) for r in rows])
-    for p in SHAFT_SIDE.get(d, []):
-        img.putpixel(p, P("stone4"))
+    for (x, y) in SHAFT_SIDE.get(d, []):
+        img.putpixel((x, y - lift), P("stone4"))
     return img
+
+
+# ---------------------------------------------------------------- 歩く絵（4 コマ）
+# 実物の写真（夜の雨の中を歩く人：横・背中）では、傘を持つ腕も荷物の腕も振らない。動くのは脚と体の上下だけで、
+# 傘は頭とほぼ一緒に動く（ふちと頭の間がいつも同じ）。そこで：
+# - 脚と上下：ふつうのルリの歩き（ruri.FRAMES の ("walk", view)）と同じ 4 コマ・同じ順。
+# - 腕・手・J・体にかかる柄：立ち絵のまま振らない。上半身が上がるコマでは、上半身と一緒に上がる。
+# - 傘（膜・ふち）と背中の奥の柄：絵はそのまま、置く位置を WALK_LIFT だけ上げる（Unity は Player/UmbrellaLayout.cs の写しを使う）。
+#   傘だけ止めると、手と柄が 1 ドットずれるため。ランタンとネムの動きはここでは変えない。
+# 上がり幅は LAYOUT の下の WALK_LIFT。
+
+
+def walk_frames(d):
+    """向き d の歩く 4 コマの体（16x32）。"""
+    view = "side" if d in ("left", "right") else d
+    lifts = tuple(lift for _, lift in ruri.FRAMES[("walk", view)])
+    assert lifts == WALK_LIFT[d], (d, lifts)
+    return [body_dir(d, rows, lift) for rows, lift in zip(ruri.frames("walk", d), lifts)]
 
 
 def shaft_up():
@@ -422,6 +458,8 @@ def make_all():
     for d in DIRS:
         film, frame = CANOPY[d]
         items[f"ruri_umb_idle_{d}_0"] = (("Characters", "Ruri"), body_dir(d))
+        for i, im in enumerate(walk_frames(d)):
+            items[f"ruri_umb_walk_{d}_{i}"] = (("Characters", "Ruri"), im)
         if d == "up":
             items["ruri_umb_shaft_up_0"] = (("Characters", "Ruri"), shaft_up())
         items[f"ruri_umb_frame_{d}_0"] = (("Characters", "Ruri"), grid(frame, FRAME_COL))

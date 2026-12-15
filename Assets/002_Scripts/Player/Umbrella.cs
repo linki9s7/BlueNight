@@ -12,8 +12,13 @@ namespace BlueNight.Player
     /// 位置：ルリの位置（足元のまん中）から、決まったドット数だけずらした所に、傘の絵の下のまん中を置く。
     /// 体の絵もルリの位置そのものに描かれる（体の位置は格子に丸めていない）ので、傘もルリの位置に「ドットの整数倍」を足すだけにする。
     /// こうすると、体と傘のずれはいつも同じドット数になり、歩いても 1 ドットずつちらつかない（傘だけ丸めると、体とずれてしまう）。
+    /// 歩く間：体の歩く絵（ruri_umb_walk_*）は 2 コマに 1 回、上半身（腕・手・柄も）が 1 ドット上がる。傘もそのコマだけ
+    /// 同じドット数（UmbrellaLayout.WalkLift）上げて、手と柄がずれないようにする。どのコマかは PlayerAnimator.WalkFrame で読む。
+    /// PlayerAnimator が LateUpdate で絵を替えた後に置くため、DefaultExecutionOrder でふつうの部品（0）より後ろにする
+    /// （同じフレームのうちに体と傘がそろう）。雨を切る範囲（TryGetShelter）は上下させない。
     /// 音は出さない。
     /// </summary>
+    [DefaultExecutionOrder(50)]
     public class Umbrella : MonoBehaviour
     {
         /// <summary>傘を持っているフラグ（第 2 章）。</summary>
@@ -131,7 +136,7 @@ namespace BlueNight.Player
         }
 
         // 体の絵は PlayerAnimator が LateUpdate で替え、ルリの位置は物理（補間）が Update より前に動かす。
-        // 傘は、その両方が済んだ所に合わせればよいので LateUpdate で置く。
+        // 傘は、その両方が済んだ所に合わせればよいので LateUpdate で置く（DefaultExecutionOrder で PlayerAnimator より後）。
         void LateUpdate()
         {
             SyncBody();     // Update の後で変わった時の念のため（ふつうは Update で済んでいて、何もしない）
@@ -144,11 +149,14 @@ namespace BlueNight.Player
             Facing facing = holder.Facing;
             Vector3 foot = holder.transform.position;
             Vector2Int offset = OffsetFor(facing);
-            Vector3 canopyAt = foot + new Vector3((float)offset.x / PixelsPerUnit, (float)offset.y / PixelsPerUnit, 0f);
+            // 歩く絵で上半身が上がっているコマは、傘と背中の柄も同じドット数だけ上げる
+            int lift = animator != null ? UmbrellaLayout.WalkLift(facing, animator.WalkFrame) : 0;
+            Vector3 up = new Vector3(0f, (float)lift / PixelsPerUnit, 0f);
+            Vector3 canopyAt = foot + new Vector3((float)offset.x / PixelsPerUnit, (float)offset.y / PixelsPerUnit, 0f) + up;
 
             Show(film, First(filmSprites.For(facing)), canopyAt);
             Show(frame, First(frameSprites.For(facing)), canopyAt);
-            Show(shaft, First(shaftSprites.For(facing)), foot);       // 柄は体と同じ位置（背中の絵だけにある）
+            Show(shaft, First(shaftSprites.For(facing)), foot + up);       // 柄は体と同じ位置（背中の絵だけにある）
             if (film != null)
                 film.color = new Color(1f, 1f, 1f, FilmAlpha);
         }

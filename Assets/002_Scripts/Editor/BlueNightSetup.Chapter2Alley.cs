@@ -398,10 +398,11 @@ namespace BlueNight.EditorTools
                 offsetDown: UmbrellaLayout.Down.Canopy, offsetUp: UmbrellaLayout.Up.Canopy,
                 offsetLeft: UmbrellaLayout.Left.Canopy, offsetRight: UmbrellaLayout.Right.Canopy, filmAlpha: UmbrellaLayout.FilmAlpha);
 
-            // 傘を持つ体の絵。歩く・走る絵はまだ無いので、それができるまでの仮に立ち姿を歩き・走りにも使う
-            // （柄は体の絵に描いてあるので、ふだんの歩く絵にすると柄が消える）。調べる・掛ける・置くは空＝ふだんの絵
-            var umbIdle = LoadDirectionalFrames("umb_idle");
-            animator.AddOutfitWhile(Umbrella.Flag, umbIdle, umbIdle, umbIdle,
+            // 傘を持つ体の絵：立ち姿（umb_idle）と歩く 4 コマ（umb_walk。上半身が上がるコマは Umbrella が傘も同じだけ上げる）。
+            // 小走りの絵はまだ無いので空＝走る間は傘の歩く絵を速く再生する（PlayerAnimator が、服に歩く絵があれば
+            // ふだんの小走りの絵に替えない。替えると体の絵に描いた柄が消える）。調べる・掛ける・置くは空＝ふだんの絵
+            animator.AddOutfitWhile(Umbrella.Flag, LoadDirectionalFrames("umb_idle"), LoadDirectionalFrames("umb_walk"),
+                new PlayerAnimator.DirectionalFrames(),
                 new PlayerAnimator.DirectionalFrames(), new PlayerAnimator.DirectionalFrames(), new PlayerAnimator.DirectionalFrames());
 
             // ランタン：背中向きで傘をさしている間は、柄とネムより奥に

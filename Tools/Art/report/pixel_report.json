@@ -9767,6 +9767,302 @@
   "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
  },
  {
+  "file": "Characters/Ruri/ruri_umb_walk_down_0.png",
+  "group": "characters",
+  "colors": 20,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 7,
+  "bandingPixels": 31,
+  "bandingColors": [
+   "#d99a7c",
+   "#f2c9a8",
+   "#5a6285"
+  ],
+  "floatingAA": 7,
+  "noisePercent": 6.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_down_1.png",
+  "group": "characters",
+  "colors": 20,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 7,
+  "bandingPixels": 31,
+  "bandingColors": [
+   "#d99a7c",
+   "#f2c9a8",
+   "#5a6285"
+  ],
+  "floatingAA": 7,
+  "noisePercent": 6.7,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_down_2.png",
+  "group": "characters",
+  "colors": 20,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 7,
+  "bandingPixels": 31,
+  "bandingColors": [
+   "#d99a7c",
+   "#f2c9a8",
+   "#5a6285"
+  ],
+  "floatingAA": 7,
+  "noisePercent": 6.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_down_3.png",
+  "group": "characters",
+  "colors": 20,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 7,
+  "bandingPixels": 31,
+  "bandingColors": [
+   "#d99a7c",
+   "#f2c9a8",
+   "#5a6285"
+  ],
+  "floatingAA": 7,
+  "noisePercent": 6.7,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_left_0.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 12,
+  "bandingColors": [
+   "#f2c9a8",
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_left_1.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 12,
+  "bandingColors": [
+   "#f2c9a8",
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.3,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_left_2.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 12,
+  "bandingColors": [
+   "#f2c9a8",
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.2,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_left_3.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 3,
+  "bandingPixels": 12,
+  "bandingColors": [
+   "#f2c9a8",
+   "#d99a7c"
+  ],
+  "floatingAA": 3,
+  "noisePercent": 2.3,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_right_0.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 4,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 2,
+  "noisePercent": 3.7,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "pj": [
+    2.1,
+    -1.4
+   ]
+  },
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_right_1.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 4,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 2,
+  "noisePercent": 3.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "pj": [
+    2.1,
+    -1.4
+   ]
+  },
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_right_2.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 4,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 1,
+  "noisePercent": 3.3,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "pj": [
+    2.1,
+    -1.4
+   ]
+  },
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_right_3.png",
+  "group": "characters",
+  "colors": 17,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 1,
+  "bandingPixels": 4,
+  "bandingColors": [
+   "#d99a7c"
+  ],
+  "floatingAA": 2,
+  "noisePercent": 3.8,
+  "ditherPercent": 0.0,
+  "lightWrong": {
+   "pj": [
+    2.1,
+    -1.4
+   ]
+  },
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_up_0.png",
+  "group": "characters",
+  "colors": 10,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 3,
+  "noisePercent": 2.5,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_up_1.png",
+  "group": "characters",
+  "colors": 10,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_up_2.png",
+  "group": "characters",
+  "colors": 10,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 3,
+  "noisePercent": 2.5,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
+  "file": "Characters/Ruri/ruri_umb_walk_up_3.png",
+  "group": "characters",
+  "colors": 10,
+  "offPalette": [],
+  "doubles": 0,
+  "banding": 0,
+  "bandingPixels": 0,
+  "bandingColors": [],
+  "floatingAA": 3,
+  "noisePercent": 2.4,
+  "ditherPercent": 0.0,
+  "lightWrong": {},
+  "reviewed": "v0.16（輪郭線なし・月明かりの縁取り）：目・ほおの赤み・天使の輪・前髪のすき間・すそのレース・ギャザーの線は形の細部で、陰影の帯や AA ではない。1 ドット幅の腕・脚は、光の側（画面左）を明るい肌、反対側を影の肌にしている"
+ },
+ {
   "file": "Characters/Ruri/ruri_walk_down_0.png",
   "group": "characters",
   "colors": 16,

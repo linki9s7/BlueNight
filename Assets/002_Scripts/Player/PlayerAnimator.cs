@@ -74,6 +74,13 @@ namespace BlueNight.Player
         Action action;
         float actionTime;
 
+        /// <summary>
+        /// 今出している絵が歩きの何コマ目か（0 から）。歩きの絵でなければ −1（立ち・小走りの絵・1 回だけの動き）。
+        /// 小走りの絵が無くて歩きを速く再生している間も、歩きのコマとして数える。LateUpdate で絵を替えた時に決まる。
+        /// 傘（Umbrella）が、体の上下に合わせて傘を上げるのに使う。
+        /// </summary>
+        public int WalkFrame { get; private set; } = -1;
+
         public void Configure(PlayerController owner, DirectionalFrames idleFrames, DirectionalFrames walkFrames,
             DirectionalFrames runFrames = null, DirectionalFrames inspectFrames = null,
             DirectionalFrames hangFrames = null, DirectionalFrames placeFrames = null)
@@ -195,7 +202,7 @@ namespace BlueNight.Player
                 if (!string.IsNullOrEmpty(outfit.whileFlag) && WhileOn(outfit.whileFlag))
                 {
                     idle = OrBase(outfit.idle, baseIdle); walk = OrBase(outfit.walk, baseWalk);
-                    run = OrBase(outfit.run, baseRun); inspect = OrBase(outfit.inspect, baseInspect);
+                    run = RunOrWalkFaster(outfit.run, outfit.walk, baseRun); inspect = OrBase(outfit.inspect, baseInspect);
                     hang = OrBase(outfit.hang, baseHang); place = OrBase(outfit.place, basePlace);
                     return;
                 }
@@ -229,6 +236,26 @@ namespace BlueNight.Player
         }
 
         static Sprite[] Pick(Sprite[] outfit, Sprite[] ordinary) => outfit != null && outfit.Length > 0 ? outfit : ordinary;
+
+        /// <summary>
+        /// 服の小走り：服に小走りの絵があればそれ。無くても服に歩く絵があれば、小走りを空にする（＝服の歩く絵を速く再生する）。
+        /// ふだんの小走りの絵に替えると、服の絵だけに描いた物（傘の柄など）が走る間だけ消えるため。どちらも無い向きは、ふだんの小走り。
+        /// </summary>
+        static DirectionalFrames RunOrWalkFaster(DirectionalFrames outfitRun, DirectionalFrames outfitWalk, DirectionalFrames ordinaryRun)
+        {
+            Sprite[] One(Sprite[] run, Sprite[] walk, Sprite[] ordinary) =>
+                run != null && run.Length > 0 ? run : walk != null && walk.Length > 0 ? Array.Empty<Sprite>() : ordinary ?? Array.Empty<Sprite>();
+            outfitRun = outfitRun ?? new DirectionalFrames();
+            outfitWalk = outfitWalk ?? new DirectionalFrames();
+            ordinaryRun = ordinaryRun ?? new DirectionalFrames();
+            return new DirectionalFrames
+            {
+                down = One(outfitRun.down, outfitWalk.down, ordinaryRun.down),
+                up = One(outfitRun.up, outfitWalk.up, ordinaryRun.up),
+                right = One(outfitRun.right, outfitWalk.right, ordinaryRun.right),
+                left = One(outfitRun.left, outfitWalk.left, ordinaryRun.left),
+            };
+        }
 
         /// <summary>調べる・ランタンを掛ける・置くの動きを 1 回だけ再生する。歩き出すと止まる。</summary>
         public void PlayAction(Action kind)
@@ -282,6 +309,7 @@ namespace BlueNight.Player
                     if (frame < actionFrames.Length)
                     {
                         spriteRenderer.sprite = actionFrames[frame];
+                        WalkFrame = -1;
                         return;
                     }
                     action = Action.None;
@@ -300,13 +328,17 @@ namespace BlueNight.Player
             bool useRun = running && runFrames != null && runFrames.Length > 0;
             Sprite[] frames = useRun ? runFrames : (moving ? walk : idle).For(facing);
             if (frames == null || frames.Length == 0)
+            {
+                WalkFrame = -1;
                 return;
+            }
 
             float fps = useRun ? runFps : moving ? walkFps * (running ? runFpsScale : 1f) : idleFps;
             time += Time.deltaTime;
             int index = (int)(time * fps) % frames.Length;
 
             spriteRenderer.sprite = frames[index];
+            WalkFrame = moving && !useRun ? index : -1;
         }
     }
 }
